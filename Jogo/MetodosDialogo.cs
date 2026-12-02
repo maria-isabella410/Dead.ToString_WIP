@@ -184,12 +184,12 @@ public class MetodosDialogo
                 {
                     Console.WriteLine($"{jogador.Nome}:\n— Conclui o que eu estava fazendo.");
 
-                    if (npc.Dialogo.AgradecimentoMissao != null)
+                    Boolean ehPossivelAtualizarMissao = gerenciadorMissoes.AtualizarMissao();
+
+                    if (npc.Dialogo.AgradecimentoMissao != null && ehPossivelAtualizarMissao)
                     {
                         Console.WriteLine($"{npc.Nome}:\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", jogador.Nome)}");
                     }
-
-                    Boolean ehPossivelAtualizarMissao = gerenciadorMissoes.AtualizarMissao();
 
                     if (ehPossivelAtualizarMissao)
                     {

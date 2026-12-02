@@ -15,11 +15,14 @@ class Navegacao
     private Jogador jogador;
     private Random random;
     private ValidacaoInput validacaoInput = new ValidacaoInput();
+    private Exploracao exploracao;
     
     public Navegacao(Jogador jogador, Random random)
     {
         this.jogador = jogador;
         this.random = random;
+
+        this.exploracao = new Exploracao(jogador, random);
     }
     private enum opcoesDirecao
     {
@@ -89,7 +92,7 @@ class Navegacao
                 case opcoesDirecao.Norte:
                     if(jogador.LocalAtual.Norte != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Norte);
+                        TentarEntrarNoLocal(jogador.LocalAtual.Norte, exploracao);
 
                         return;
                     }
@@ -100,7 +103,7 @@ class Navegacao
                 case opcoesDirecao.Leste:
                     if(jogador.LocalAtual.Leste != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Leste);
+                        TentarEntrarNoLocal(jogador.LocalAtual.Leste, exploracao);
 
                         return;
                     }
@@ -111,7 +114,7 @@ class Navegacao
                 case opcoesDirecao.Oeste:
                     if(jogador.LocalAtual.Oeste != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Oeste);
+                        TentarEntrarNoLocal(jogador.LocalAtual.Oeste, exploracao);
                         
                         return;
                     }
@@ -121,7 +124,7 @@ class Navegacao
                 case opcoesDirecao.Sul:
                     if(jogador.LocalAtual.Sul != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Sul);
+                        TentarEntrarNoLocal(jogador.LocalAtual.Sul, exploracao);
                         
                         return;
                     }
@@ -134,7 +137,7 @@ class Navegacao
             }
         }
     } 
-    private void TentarEntrarNoLocal(Local destino)
+    private void TentarEntrarNoLocal(Local destino, Exploracao exploracao)
     {
         Porta? portaDoLocal = destino.PortaTrancada;
 
@@ -176,7 +179,6 @@ class Navegacao
 
         if (jogador.LocalAtual.Salas.Count > 0)
         {
-            var exploracao = new Exploracao(jogador, random);
             exploracao.Explorar();
         }
     }

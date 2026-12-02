@@ -133,11 +133,26 @@ public class InteracaoInventario
                         
                         break;
                     }
-                    if (jogador.Vida.Equals(jogador.VidaMaxima))
+                    
+                    Boolean contemAntidoto = false;
+
+                    foreach(Consumivel consumivel in consumiveis)
+                    {
+                        if(consumivel.tipoItemConsumivel == rpgTipoItem.TipoItem.ConsumivelAntidoto)
+                        {
+                            contemAntidoto = true;
+                        }
+                    }
+
+                    if (jogador.Vida.Equals(jogador.VidaMaxima) && !contemAntidoto)
                     {
                         Console.WriteLine("\nSua vida está cheia, você não precisa consumir nenhum item.");
 
                         break;
+                    }
+                    else
+                    {
+                        Console.WriteLine("\nSua vida está cheia, mas você ainda pode usar o antidoto.");
                     }
 
                     for(int i = 0; i < consumiveis.Count; i++)
@@ -156,13 +171,23 @@ public class InteracaoInventario
 
                     Consumivel consumivelEscolhido = consumiveis[escolhaConsumivel - 1];
 
+                    if(consumivelEscolhido.tipoItemConsumivel != rpgTipoItem.TipoItem.ConsumivelAntidoto)
+                    {
+                        Console.WriteLine("Você não precisa consumir isso agora.");
+
+                        break;
+                    }
+
                     int vidaRecuperada = jogador.SeCurar(consumivelEscolhido);
 
                     if(vidaRecuperada == 100)
                     {
                         jogador.ConseguiuCura = true;
 
-                        return true;
+                        jogador.VidaMaxima = 100;
+                        jogador.Vida = jogador.VidaMaxima;
+
+                        if(jogador.Inventario.DescartarItemPorNome("Antidoto")) return true;                        
                     }
 
                     if(vidaRecuperada > 0)

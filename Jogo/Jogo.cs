@@ -69,7 +69,11 @@ public class Jogo
 
         while (emExecucao)
         {
-            if(Jogador.FinalizouJogo(Jogador.MatouBoss, Jogador.ConseguiuCura)) emExecucao = false;
+            if(Jogador.FinalizouJogo(Jogador.MatouBoss, Jogador.ConseguiuCura))
+            {
+                emExecucao = false;
+                break;                
+            }
 
             menuPrincipal.MostrarMenuPrincipal();
 
@@ -113,10 +117,10 @@ public class Jogo
     public void Introducao(Jogador Jogador)
     {        
         Console.WriteLine("\nO mundo como conhecíamos acabou...");
-        Console.WriteLine("Mortos-vivos tomaram as ruas da cidade, devorando todos as pessoas que encontravam!");
+        Console.WriteLine("Mortos-vivos tomaram as ruas da cidade, devorando todas as pessoas que encontravam!");
         Console.WriteLine("Algumas pessoas conseguiram escapar e se esconderam em abrigos improvisados, mas os recursos são escassos e as ruas são perigosas...");
         Console.WriteLine($"Você, {Jogador.Nome}, é uma dessas pessoas. Você sobreviveu até aqui, porém, mais do que sobreviver, você quer descobrir o que causou tudo isso e como resolver!");
-        Console.WriteLine("Busque recursos, ajude outros sobreviventes, encontre respostas e claro, sobreviva.");
+        Console.WriteLine("Busque recursos, ajude outros sobreviventes, encontre respostas e, claro, sobreviva.");
 
         Mapa.MostrarLocalAtual(Jogador);
     }

@@ -1,6 +1,6 @@
 # 🧟 Dead.ToString()
 
-**RPG de sobrevivência em um apocalipse zumbi, desenvolvido em C# e executado diretamente no Console.**
+**RPG de sobrevivência em um apocalipse zombie, desenvolvido em C# e executado diretamente no Console.**
 
 > 🚧 **WIP — Projeto em desenvolvimento!**
 >
@@ -25,7 +25,7 @@ O projeto foi desenvolvido com o objetivo de praticar e aprofundar conhecimentos
 ### ⚙️ Funcionalidades
 
 - Exploração de diferentes locais e ambientes.
-- Sistema de combate por turnos contra zumbis.
+- Sistema de combate por turnos contra zombies.
 - Inventário com capacidade limitada.
 - Coleta, inspeção, utilização e descarte de itens.
 - Equipamento e gerenciamento de armas e munições.
@@ -48,7 +48,7 @@ Não são utilizadas APIs externas, bancos de dados ou frameworks adicionais.
 
 O desenvolvimento do projeto tem como foco a prática de Programação Orientada a Objetos (POO), incluindo:
 
-- **Classes e objetos:** representação dos elementos do jogo, como jogador, zumbis, NPCs, armas e itens.
+- **Classes e objetos:** representação dos elementos do jogo, como jogador, zombies, NPCs, armas e itens.
 - **Encapsulamento:** organização e controle do acesso aos atributos e métodos das classes.
 - **Herança:** reutilização de características e comportamentos entre classes relacionadas.
 - **Composição:** relacionamento entre diferentes objetos para construir os sistemas do jogo.
@@ -65,7 +65,7 @@ O código está dividido em pastas de acordo com as responsabilidades de cada co
 |---|---|
 | `Enums/` | Enumerações utilizadas pelo jogo. |
 | `Itens/` | Classes de itens, armas, munições, consumíveis e inventário. |
-| `Seres/` | Classes relacionadas ao jogador, NPCs, pessoas e zumbis. |
+| `Seres/` | Classes relacionadas ao jogador, NPCs, pessoas e zombies. |
 | `Local/` | Representação dos locais, salas, portas e mapa. |
 | `Jogo/` | Gerenciamento do jogo e seus sistemas. |
 | `Jogo/Dados/` | Criação e configuração dos elementos utilizados no jogo. |
