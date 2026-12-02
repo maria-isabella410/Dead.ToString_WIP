@@ -18,7 +18,7 @@ public class Zombie : SerVivo
 
     public string ObterDescAtaque(Random random)
     {
-        if (DescricoesAtaque.Count == 0) return $"O zombie te ataca";
+        if (DescricoesAtaque.Count == 0) return "O zombie te ataca";
         return DescricoesAtaque[random.Next(DescricoesAtaque.Count)];
     }
 }

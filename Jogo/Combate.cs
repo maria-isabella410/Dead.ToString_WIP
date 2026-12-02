@@ -43,6 +43,10 @@ public class Combate
                 if(Zombie.ClasseZombie == TipoZombie.Final)
                 {
                     Jogador.MatouBoss = true;
+                    
+                    Console.WriteLine("Você matou o Zombie Final!");
+
+                    return true;                
                 }
                 Console.WriteLine("Você matou o zombie!");
 
@@ -50,11 +54,6 @@ public class Combate
             }
 
             TurnoZombie(Zombie);
-        }
-                    
-        if (!Jogador.EstaVivo())
-        {
-            Console.WriteLine("\nVocê está morto!");
         }
 
         return false;

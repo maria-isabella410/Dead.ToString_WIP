@@ -107,7 +107,7 @@ public class Inventario
 
             jogador.Defesa += 10;
 
-            Console.WriteLine("Agora, você possui um colete. (Defesa: [10] -> [20])");
+            Console.WriteLine($"Agora, você possui um colete. (Defesa: [{jogador.Defesa - 10}] -> [{jogador.Defesa}])");
         }
     }
     public void EquiparArma(Arma arma, Jogador jogador)

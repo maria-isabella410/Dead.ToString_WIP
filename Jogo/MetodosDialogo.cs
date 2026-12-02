@@ -178,7 +178,7 @@ public class MetodosDialogo
                 }
             }
 
-            if (Missao.MissaoConcluida(jogador) && !ehCrianca)
+            if (Missao.MissaoConcluida(jogador) && !ehCrianca && jogador.MissaoAtual == npc.Missao)
             {
                 Console.WriteLine($"[{indice}] Conclui a missão.");
 
@@ -188,13 +188,12 @@ public class MetodosDialogo
 
                     Boolean ehPossivelAtualizarMissao = gerenciadorMissoes.AtualizarMissao();
 
-                    if (npc.Dialogo.AgradecimentoMissao != null && ehPossivelAtualizarMissao)
-                    {
-                        Console.WriteLine($"{npc.Nome}:\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", jogador.Nome)}");
-                    }
-
                     if (ehPossivelAtualizarMissao)
                     {
+                        if (npc.Dialogo.AgradecimentoMissao != null && ehPossivelAtualizarMissao)
+                        {
+                            Console.WriteLine($"{npc.Nome}:\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", jogador.Nome)}");
+                        }
                         if (npc.Missao?.Id == IdMissao.Policial)
                         {
                             var salaArmas = jogador.LocalAtual.Salas.FirstOrDefault(sala => sala.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase));
@@ -207,6 +206,17 @@ public class MetodosDialogo
                             }
                         }
 
+                        if(jogador.MissaoAtual != null)
+                        {
+                            gerenciadorMissoes.EntregarRecompensa(jogador.MissaoAtual);
+
+                            jogador.MissaoAtual.Concluida = true;
+
+                            jogador.MissoesConcluidas.Add(jogador.MissaoAtual);
+
+                            jogador.MissaoAtual = null;
+                        }
+                        
                         npc.MissaoJaFoiConcluida = true;
                     }
                 });        

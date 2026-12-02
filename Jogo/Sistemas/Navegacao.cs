@@ -6,6 +6,7 @@ using rpgValidacaoInput;
 using rpgPorta;
 using rpgItem;
 using rpgExploracao;
+using rpgTipoZombie;
 
 namespace rpgNavegacao;
 
@@ -61,7 +62,7 @@ public class Navegacao
         }
         Console.WriteLine($"[V] Voltar");
     }    
-    public void IrParaOutroLocal()
+    public Boolean IrParaOutroLocal()
     {
         MostrarDirecoes(jogador.LocalAtual);
 
@@ -93,9 +94,7 @@ public class Navegacao
                 case opcoesDirecao.Norte:
                     if(jogador.LocalAtual.Norte != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Norte);
-
-                        return;
+                        return TentarEntrarNoLocal(jogador.LocalAtual.Norte);
                     }
 
                     Console.WriteLine("Não há caminho ao Norte.\n");
@@ -104,9 +103,7 @@ public class Navegacao
                 case opcoesDirecao.Leste:
                     if(jogador.LocalAtual.Leste != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Leste);
-
-                        return;
+                        return TentarEntrarNoLocal(jogador.LocalAtual.Leste);
                     }
 
                     Console.WriteLine("Não há caminho ao Leste.\n");
@@ -115,9 +112,7 @@ public class Navegacao
                 case opcoesDirecao.Oeste:
                     if(jogador.LocalAtual.Oeste != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Oeste);
-                        
-                        return;
+                        return TentarEntrarNoLocal(jogador.LocalAtual.Oeste);
                     }
                     Console.WriteLine("Não há caminho ao Oeste.\n");
 
@@ -125,20 +120,18 @@ public class Navegacao
                 case opcoesDirecao.Sul:
                     if(jogador.LocalAtual.Sul != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Sul);
-                        
-                        return;
+                        return TentarEntrarNoLocal(jogador.LocalAtual.Sul);
                     }
                     Console.WriteLine("Não há caminho ao Sul.\n");
 
                     break;                
                 case opcoesDirecao.Voltar:
                     Console.WriteLine("Você decidiu permanecer no local atual.");
-                return;
+                    return true;
             }
         }
     } 
-    private void TentarEntrarNoLocal(Local destino)
+    private Boolean TentarEntrarNoLocal(Local destino)
     {
         Porta? portaDoLocal = destino.PortaTrancada;
 
@@ -165,7 +158,7 @@ public class Navegacao
             {
                 Console.WriteLine($"A porta da {destino.Nome} está bloqueada. Você precisa do {portaDoLocal.ItemNecessario.Nome} para abrir.\nVocê voltou para o local em que estava anteriormente...");
                 
-                return;
+                return true;
             }
         }
 
@@ -180,11 +173,13 @@ public class Navegacao
 
         if (jogador.LocalAtual.Salas.Count > 0)
         {
-            exploracao.Explorar();
+            return exploracao.Explorar();
         }
+
+        return true;
     }
     public void EscolherSala()
-    {       
+    {
         if(jogador.SalaAtual != null)
         {
             Console.WriteLine($"Sala atual: {jogador.SalaAtual.Nome}");
@@ -271,6 +266,19 @@ public class Navegacao
                     continue;
                 }
             }
+
+            Boolean temChefe = salaEscolhida.Zombies.Any(z => z.ClasseZombie == TipoZombie.Final);
+
+            if (temChefe && !jogador.ConseguiuCura)
+            {
+                Console.WriteLine("Você sente que esse é o confronto final, e você ainda não possui a cura.");
+                Console.WriteLine("Se derrotar o chefão agora, a história termina aqui.\n");
+                Console.WriteLine("[1] Entrar mesmo assim");
+                Console.WriteLine("[0] Voltar");
+
+                if (validacaoInput.OpcaoValidada(1) == 0) continue;
+            }
+
             jogador.SalaAtual = salaEscolhida;
 
             Console.WriteLine($"Agora, você está em: < {jogador.SalaAtual.Nome} >");

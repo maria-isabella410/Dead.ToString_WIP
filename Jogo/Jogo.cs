@@ -13,7 +13,7 @@ public class Jogo
     private Jogador Jogador = null!;
     private Boolean emExecucao; 
     private Mapa Mapa = null!;
-    private Random random = new Random();
+    private Random random = new Random(42);
     private MenuPrincipal menuPrincipal = null!;
     private Exploracao exploracao = null!;
     private InteracaoInventario interacaoInventario = null!;
@@ -72,7 +72,7 @@ public class Jogo
 
         while (emExecucao)
         {
-            if(Jogador.FinalizouJogo(Jogador.MatouBoss, Jogador.ConseguiuCura))
+            if(Jogador.MatouBoss)
             {
                 emExecucao = false;
                 break;                
@@ -87,7 +87,8 @@ public class Jogo
                 case opcoesMenu.Explorar:
                     Boolean jogadorVivo = exploracao.Explorar();
 
-                    if(!jogadorVivo) emExecucao = false;
+                    if (!jogadorVivo || Jogador.MatouBoss) emExecucao = false;
+    
                 break;
 
                 case opcoesMenu.AbrirMapa:
@@ -103,7 +104,7 @@ public class Jogo
                 break;
 
                 case opcoesMenu.IrParaOutroLocal:
-                    navegacao.IrParaOutroLocal();
+                    if (!navegacao.IrParaOutroLocal() || Jogador.MatouBoss) emExecucao = false;
                 break;
 
                 case opcoesMenu.EncerrarJogo:
@@ -129,6 +130,20 @@ public class Jogo
     }
     public void Encerrar()
     {
+        if (!Jogador.EstaVivo())
+        {
+            Console.WriteLine("\nVocê não sobreviveu...\n");
+            Console.WriteLine("[ GAME OVER ]");
+        }
+        else if(Jogador.MatouBoss && Jogador.ConseguiuCura)
+        {
+            Console.WriteLine("\nParabéns! Você concluiu o jogo pelo final bom.\n\nVocê conseguiu a cura e tem uma nova expectativa de vida.\n\nAos poucos, conforme o mundo vai se ajeitando, você estará presente para testemunhar a humanidade se reerguer.\n\nVocê foi bem! Obrigada por jogar << Dead.ToString() >>!!");
+        }
+        else if(Jogador.MatouBoss && !Jogador.ConseguiuCura)
+        {
+            Console.WriteLine("\nVocê conseguiu derrotar o chefão... mas será que foi o suficiente?\n\nSem uma cura, não há esperança de dias melhores.\n\nEspero que você sobreviva ao menos mais alguns dias.\n\nÉ como dizem, certo? Um dia após o outro...\n\nObrigada por jogar << Dead.ToString() >>!!");
+        }
+
         Console.WriteLine("\nJogo finalizado...\n");
     }
 }

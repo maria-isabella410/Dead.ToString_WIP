@@ -10,6 +10,7 @@ using rpgValidacaoInput;
 using rpgTipoItem;
 using rpgNpcsDoJogo;
 using rpgMapa;
+using rpgTipoZombie;
 
 namespace rpgExploracao;
 
@@ -50,6 +51,8 @@ public class Exploracao
             {
                 if(jogador.SalaAtual == null)
                 {
+                    if (jogador.MatouBoss) return true;
+                    
                     navegacao.EscolherSala();
 
                     if (jogador.SalaAtual == null) return true;
@@ -84,17 +87,19 @@ public class Exploracao
                 {
                     case opcoesExplorar.ProcurarItens:
                         ProcurarItens(itensLocal); 
-                    break;
 
+                        break;
                     case opcoesExplorar.ChecarArredores:
-                        Boolean jogadorVivo = ExplorarArredores(zombiesLocal); 
+                        Boolean jogadorVivo = ExplorarArredores(zombiesLocal);
+
+                        if(jogador.MatouBoss) return true;
 
                         if(!jogadorVivo) return false;
-                    break;
 
+                        break;
                     case opcoesExplorar.ProcurarSobreviventes:
                         ProcurarSobreviventes(npcsLocal);
-                    break;
+                        break;
                 }                                      
             } 
         }
@@ -169,6 +174,7 @@ public class Exploracao
             if(zombiesLocal.Count > 0)
             {
                 var zombieNoLocal = zombiesLocal[0];
+                Boolean ehChefe = zombieNoLocal.ClasseZombie == TipoZombie.Final;
 
                 if(zombiesLocal.Count == 1)
                 {
@@ -202,6 +208,11 @@ public class Exploracao
 
                 Combate combate = new Combate(jogador, zombieNoLocal, random);
                 Boolean jogadorVivo = combate.IniciarCombate();
+
+                if(jogador.MatouBoss)
+                {
+                    return true;
+                }
 
                 if (!jogadorVivo)
                 {

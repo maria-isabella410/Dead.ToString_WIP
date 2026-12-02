@@ -58,7 +58,7 @@ public class InteracaoInventario
 
             if(jogador.ArmaEquipada != null)
             {
-                if(armas[opcaoArma - 1].Tipo == jogador.ArmaEquipada.Tipo)
+                if(armas[opcaoArma - 1] == jogador.ArmaEquipada)
                 {
                     Console.WriteLine("Essa arma já está equipada!");
 
@@ -138,7 +138,7 @@ public class InteracaoInventario
 
                     foreach(Consumivel consumivel in consumiveis)
                     {
-                        if(consumivel.tipoItemConsumivel == rpgTipoItem.TipoItem.ConsumivelAntidoto)
+                        if(consumivel.tipoItem == rpgTipoItem.TipoItem.ConsumivelAntidoto)
                         {
                             contemAntidoto = true;
                         }
@@ -171,38 +171,33 @@ public class InteracaoInventario
                     }
 
                     Consumivel consumivelEscolhido = consumiveis[escolhaConsumivel - 1];
+                    Boolean ehAntidoto = consumivelEscolhido.tipoItem == rpgTipoItem.TipoItem.ConsumivelAntidoto;
 
-                    if(consumivelEscolhido.tipoItemConsumivel != rpgTipoItem.TipoItem.ConsumivelAntidoto)
+                    if (!ehAntidoto && jogador.Vida == jogador.VidaMaxima)
                     {
-                        Console.WriteLine("Você não precisa consumir isso agora.");
-
+                        Console.WriteLine("\nSua vida está cheia, você não precisa consumir esse item agora.");
                         break;
                     }
 
-                    int vidaRecuperada = jogador.SeCurar(consumivelEscolhido);
-
-                    if(vidaRecuperada == 100)
+                    if (ehAntidoto)
                     {
                         jogador.ConseguiuCura = true;
-
                         jogador.VidaMaxima = 100;
                         jogador.Vida = jogador.VidaMaxima;
 
-                        if(jogador.Inventario.DescartarItemPorNome("Antidoto")) return true;                        
-                    }
-
-                    if(vidaRecuperada > 0)
-                    {
-                        jogador.Inventario.DescartarItem(consumivelEscolhido);
-
-                        Console.WriteLine($"Você consumiu: {consumivelEscolhido.Nome} (+{vidaRecuperada} HP!)");
-
+                        Console.WriteLine($"Você usou o {consumivelEscolhido.Nome}!");
                         Console.WriteLine($"\nVida atual: [{jogador.Vida} / {jogador.VidaMaxima}]");
 
-                        return true;
+                        return true;          
                     }
 
-                    break;
+                    int vidaRecuperada = jogador.SeCurar(consumivelEscolhido);
+                    jogador.Inventario.DescartarItem(consumivelEscolhido);
+
+                    Console.WriteLine($"Você consumiu: {consumivelEscolhido.Nome} (+{vidaRecuperada} HP!)");
+                    Console.WriteLine($"\nVida atual: [{jogador.Vida} / {jogador.VidaMaxima}]");
+
+                    return true;
                 case opcoesInventario.DescartarItem:
                     for(int i = 0; i < itens.Count; i++)
                     {

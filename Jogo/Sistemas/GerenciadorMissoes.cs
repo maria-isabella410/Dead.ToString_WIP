@@ -40,7 +40,12 @@ public class GerenciadorMissoes
         {
             jogador.Inventario.DescartarItemPorNome(missao.ItemNecessario!.Nome);
         }
-        
+
+        return true;
+    }
+
+    public void EntregarRecompensa(Missao missao)
+    {
         if(missao.Recompensa != null)
         {
             jogador.Inventario.GuardarItem(missao.Recompensa, jogador);
@@ -64,13 +69,5 @@ public class GerenciadorMissoes
             
             Console.WriteLine($"\nHP: [{jogador.Vida} / {jogador.VidaMaxima}]");
         }
-
-        missao.Concluida = true;
-
-        jogador.MissoesConcluidas.Add(missao);
-
-        jogador.MissaoAtual = null;
-
-        return true;
     }
 }

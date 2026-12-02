@@ -39,10 +39,6 @@ public class Jogador : Pessoa
     }
     public int SeCurar(Consumivel consumivel)
     {
-        if(consumivel.tipoItem == rpgTipoItem.TipoItem.ConsumivelAntidoto)
-        {
-            return 100;
-        }
         int vidaAnterior = Vida;
 
         this.Vida = Math.Min(Vida + consumivel.QtdVidaRecuperada, VidaMaxima);
@@ -55,18 +51,6 @@ public class Jogador : Pessoa
     }
     public bool FinalizouJogo(Boolean matouBoss, Boolean conseguiuCura)
     {
-        if (matouBoss && conseguiuCura)
-        {
-            Console.WriteLine("\nParabéns! Você concluiu o jogo pelo final bom.\nVocê conseguiu a cura e tem uma nova expectativa de vida.\nAos poucos, conforme o mundo vai se ajeitando, você estará presente para testemunhar a humanidade se reerguer.\nVocê foi bem! Obrigada por jogar << Dead.ToString() >>!!\n");
-            return true;
-        }
-
-        if(matouBoss && !conseguiuCura)
-        {
-            Console.WriteLine("\nVocê conseguiu derrotar o chefão... mas será que foi o suficiente?\nSem uma cura, não há esperança de dias melhores.\nEspero que você sobreviva ao menos mais alguns dias.\nÉ como dizem, certo? Um dia após o outro...\nObrigada por jogar << Dead.ToString() >>!!\n");
-            return true;
-        }
-        
-        return false;
+        return matouBoss;
     }
 }
