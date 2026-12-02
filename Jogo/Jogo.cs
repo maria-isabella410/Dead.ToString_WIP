@@ -13,7 +13,7 @@ public class Jogo
     private Jogador Jogador = null!;
     private Boolean emExecucao; 
     private Mapa Mapa = null!;
-    private Random random = new Random(42);
+    private Random random = new Random();
     private MenuPrincipal menuPrincipal = null!;
     private Exploracao exploracao = null!;
     private InteracaoInventario interacaoInventario = null!;
