@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\RPG-Zombies.csproj",
-      "projectName": "RPG-Zombies",
-      "projectPath": "C:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\RPG-Zombies.csproj",
+      "projectUniqueName": "c:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\Dead.ToString().csproj",
+      "projectName": "Dead.ToString()",
+      "projectPath": "c:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\Dead.ToString().csproj",
       "packagesPath": "C:\\Users\\maria.franca\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\obj\\",
+      "outputPath": "c:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

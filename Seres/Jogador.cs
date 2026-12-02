@@ -37,6 +37,20 @@ public class Jogador : Pessoa
     {
         this.ArmaEquipada = arma;
     }
+    public void EquiparMochila()
+    {
+        this.MochilaEquipada = true;
+    }
+    public void EquiparColete()
+    {
+        this.ColeteEquipado = true;
+
+        Defesa += 10;
+    }
+    public void GuardarMapa()
+    {
+        this.ContemMapa = true;
+    }
     public int SeCurar(Consumivel consumivel)
     {
         int vidaAnterior = Vida;
@@ -49,7 +63,7 @@ public class Jogador : Pessoa
     {
         NpcsConhecidos.Add(npc);
     }
-    public bool FinalizouJogo(Boolean matouBoss, Boolean conseguiuCura)
+    public bool FinalizouJogo(Boolean matouBoss)
     {
         return matouBoss;
     }

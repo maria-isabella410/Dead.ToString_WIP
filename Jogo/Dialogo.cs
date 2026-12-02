@@ -2,16 +2,16 @@ namespace rpgDialogo;
 
 public class Dialogo
 {
-    public String Saudacao;
-    public String Cumprimento;
-    public String? Introducao;
-    public String Historia;
-    public String? HistoriaContinuacao;
-    public String? Missao;
-    public String? DespedidaMissaoAceitada;
-    public String? DespedidaMissaoRecusada;
-    public String? AgradecimentoMissao;
-    public String? MissaoConcluida;
+    public String Saudacao {get; private set;}
+    public String Cumprimento {get; private set;}
+    public String? Introducao {get; private set;}
+    public String Historia {get; private set;}
+    public String? HistoriaContinuacao {get; private set;}
+    public String? Missao {get; private set;}
+    public String? DespedidaMissaoAceitada {get; private set;}
+    public String? DespedidaMissaoRecusada {get; private set;}
+    public String? AgradecimentoMissao {get; private set;}
+    public String? MissaoConcluida {get; private set;}
 
     public Dialogo(String saudacao, String cumprimento, String? introducao, String historia, String? historiacontinuacao, String? missao, String? despedidamissaoaceitada, String? despedidamissaorecusada, String? agrecimentomissao, String? missaococluida)
     {

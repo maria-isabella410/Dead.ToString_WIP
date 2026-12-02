@@ -87,14 +87,14 @@ public class Inventario
     {
         if(item.tipoItem == rpgTipoItem.TipoItem.Mapa)
         {
-            jogador.ContemMapa = true;
+            jogador.GuardarMapa();
 
             Console.WriteLine("Agora, você possui o mapa da cidade.");
         }
 
         if(item.tipoItem == rpgTipoItem.TipoItem.Mochila)
         {
-            jogador.MochilaEquipada = true;
+            jogador.EquiparMochila();
 
             this.Capacidade = 15;
 
@@ -103,9 +103,7 @@ public class Inventario
 
         if(item.tipoItem == rpgTipoItem.TipoItem.Colete)
         {
-            jogador.ColeteEquipado = true;
-
-            jogador.Defesa += 10;
+            jogador.EquiparColete();
 
             Console.WriteLine($"Agora, você possui um colete. (Defesa: [{jogador.Defesa - 10}] -> [{jogador.Defesa}])");
         }
