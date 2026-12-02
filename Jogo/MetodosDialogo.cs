@@ -1,10 +1,10 @@
 using rpgJogador;
-using rpgJogo;
 using rpgNpc;
 using rpgMissao;
 using rpgValidacaoInput;
 using rpgNpcsDoJogo;
 using rpgGerenciadorMissoes;
+using rpgMapa;
 
 namespace rpgMetodosDialogo;
 
@@ -14,11 +14,13 @@ public class MetodosDialogo
     private Npc npc;
     private ValidacaoInput validacaoInput = new ValidacaoInput();
     private GerenciadorMissoes gerenciadorMissoes;
+    private Mapa? mapa = null;
 
-    public MetodosDialogo(Jogador jogador, Npc npc)
+    public MetodosDialogo(Jogador jogador, Npc npc, Mapa mapa)
     {
         this.jogador = jogador;
         this.npc = npc;
+        this.mapa = mapa;
 
         gerenciadorMissoes = new GerenciadorMissoes(jogador);
     }
@@ -326,7 +328,12 @@ public class MetodosDialogo
             
             npc.AceitouMissao = true;
 
-            Missao.MissaoAceita(jogador);            
+            Missao.MissaoAceita(jogador);
+
+            if (npc.Missao.Id == IdMissao.Cientista)
+            {
+                mapa?.LiberarDiarioCientista();
+            }  
         }
 
         if (ehCrianca)

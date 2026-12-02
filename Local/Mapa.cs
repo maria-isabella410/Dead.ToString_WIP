@@ -123,17 +123,15 @@ public class Mapa
     private void AdicionarItens()
     {
         //floresta
-        if(Chance(20))
+        floresta.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+
+        if (Chance(35))
         {
             floresta.AdicionarItens(ItensDoJogo.CriarAgua());
         }
-        if(Chance(15))
+        if (Chance(25))
         {
             floresta.AdicionarItens(ItensDoJogo.CriarBandagem());
-        }
-        if(Chance(50))
-        {
-            floresta.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
         }
         
 
@@ -142,13 +140,13 @@ public class Mapa
         ruaPrincipal.AdicionarItens(ItensDoJogo.CriarBandagem());
         ruaPrincipal.AdicionarItens(ItensDoJogo.CriarFaca());
 
-        if(Chance(40))
+        if (Chance(50))
         {
-            ruaPrincipal.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());    
+            ruaPrincipal.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
         }
-        if(Chance(5))
+        if (Chance(30))
         {
-            ruaPrincipal.AdicionarItens(ItensDoJogo.CriarMochila());    
+            ruaPrincipal.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
         }
     }
     private void AdicionarNpcs()
@@ -197,5 +195,9 @@ public class Mapa
     {
         Console.WriteLine($"\nAtualmente, você está em: < {jogador.LocalAtual.Nome} >");
         Console.WriteLine($"< {jogador.LocalAtual.Descricao} >");
+    }
+    public void LiberarDiarioCientista()
+    {
+        salasDoJogo?.LiberarDiarioMissaoCientista();
     }
 }

@@ -1,6 +1,5 @@
 using rpgJogador;
 using rpgMissao;
-using rpgMissoesDoJogo;
 using rpgTipoItem;
 
 namespace rpgGerenciadorMissoes;

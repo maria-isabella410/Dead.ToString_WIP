@@ -67,9 +67,9 @@ public class SalasDoJogo
 
         CriarInstanciaSalas(mapa);
         AdicionarSalas(mapa);
-        AdicionarNpcs(mapa);
-        AdicionarItens(mapa);
-        AdicionarZombies(mapa);
+        AdicionarNpcs();
+        AdicionarItens();
+        AdicionarZombies();
     }
 
     //salas trancadas
@@ -347,7 +347,7 @@ public class SalasDoJogo
     }
 
     //add itens, npcs e zombies
-    private void AdicionarNpcs(Mapa mapa)
+    private void AdicionarNpcs()
     {
         presbiterioIgreja.AdicionarNpc(NpcsDoJogo.CriaPadre());
 
@@ -360,184 +360,161 @@ public class SalasDoJogo
         utiHospital.AdicionarNpc(NpcsDoJogo.CriaEnfermeira()); 
 
         salaDeSegurancaLaboratorio.AdicionarNpc(NpcsDoJogo.CriaCientista());
-    }      
-    private void AdicionarItens(Mapa mapa)
+    }
+    private void AdicionarItens()
     {
         //delegacia
         recepcaoDelegacia.AdicionarItens(ItensDoJogo.CriarPistola());
+        recepcaoDelegacia.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
         salaDeArmas.AdicionarItens(ItensDoJogo.CriarColete());
+        salaDeArmas.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
 
-        if(Chance(80))
-        {
-            recepcaoDelegacia.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
-        }
-        if(Chance(40))
-        {
-            salaDeArmas.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
-        }
-        if(Chance(30))
+        if (Chance(40))
         {
             vestiarioDelegacia.AdicionarItens(ItensDoJogo.CriarBandagem());
-        }        
+        }      
 
         //biblioteca
         salaEstudosBiblioteca.AdicionarItens(ItensDoJogo.CriarChaveSalaBiblioteca());
-        salaDeArquivosBiblioteca.AdicionarItens(ItensDoJogo.CriarDiario());
+        // salaDeArquivosBiblioteca.AdicionarItens(ItensDoJogo.CriarDiario());
 
-        if(Chance(20))
+        if(Chance(30))
         {
             salaEstudosBiblioteca.AdicionarItens(ItensDoJogo.CriarAgua());
         }
-        if(Chance(20))
+        if(Chance(30))
         {
             recepcaoBiblioteca.AdicionarItens(ItensDoJogo.CriarBandagem());
         }     
 
         //mercado
-        corredoresMercado.AdicionarItens(ItensDoJogo.CriarAgua());
         corredoresMercado.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
+        estoqueMercado.AdicionarItens(ItensDoJogo.CriarAgua());
 
-        if(Chance(70))
+        if (Chance(65))
         {
             estoqueMercado.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
         }
-        if(Chance(70))
-        {
-            estoqueMercado.AdicionarItens(ItensDoJogo.CriarAgua());
-        }
-        if(Chance(30))
+        if (Chance(40))
         {
             estoqueMercado.AdicionarItens(ItensDoJogo.CriarKitMed());
-        }        
-        if(Chance(40))
+        }
+        if (Chance(45))
         {
             corredoresMercado.AdicionarItens(ItensDoJogo.CriarBandagem());
         }
-        if(Chance(25))
-        {
-            escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriarSpray());
-        }
-        if(Chance(50))
+        if (Chance(50))
         {
             escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
         }
-        if(Chance(40))
+        if (Chance(35))
+        {
+            escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriarSpray());
+        }
+        if (Chance(35))
         {
             escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
-        }        
+        }      
 
         //escola
         enfermariaEscola.AdicionarItens(ItensDoJogo.CriarChaveSalaDeAula());
+        enfermariaEscola.AdicionarItens(ItensDoJogo.CriarBandagem());
         corredoresEscola.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
 
-        if(Chance(60))
-        {
-            enfermariaEscola.AdicionarItens(ItensDoJogo.CriarBandagem());
-        }
-        if(Chance(20))
+        if (Chance(35))
         {
             enfermariaEscola.AdicionarItens(ItensDoJogo.CriarAgua());
         }
-        if(Chance(30))
-        {
-            corredoresEscola.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
-        }
-        if(Chance(20))
+        if (Chance(35))
         {
             corredoresEscola.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
         }
-        if(Chance(20))
+        if (Chance(25))
         {
             patioEscola.AdicionarItens(ItensDoJogo.CriarAgua());
         }
 
         //laboratorio
         salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriarChaveAreaExperimentos());
+        hallEntradaLaboratorio.AdicionarItens(ItensDoJogo.CriarSpray());
 
-        if(Chance(40))
-        {
-            hallEntradaLaboratorio.AdicionarItens(ItensDoJogo.CriarSpray());
-        }
-        if(Chance(30))
+        if (Chance(35))
         {
             hallEntradaLaboratorio.AdicionarItens(ItensDoJogo.CriarKitMed());
-        }   
-        if(Chance(40))
-        {
-            salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriarSpray());
         }
-        if(Chance(30))
+        if (Chance(35))
         {
             salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriarKitMed());
-        } 
-        if(Chance(30))
+        }
+        if (Chance(35))
         {
             salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
         }     
 
         //casa abandonada
         salaCasa.AdicionarItens(ItensDoJogo.CriarAgua());
+        quartoCasa.AdicionarItens(ItensDoJogo.CriarMochila());
 
-        if(Chance(60))
-        {
-            cozinhaCasa.AdicionarItens(ItensDoJogo.CriarBandagem());
-        }
-        if(Chance(85))
+        if (Chance(60))
         {
             cozinhaCasa.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
         }
-        if(Chance(30))
+        if (Chance(50))
+        {
+            cozinhaCasa.AdicionarItens(ItensDoJogo.CriarBandagem());
+        }
+        if (Chance(35))
         {
             quartoCasa.AdicionarItens(ItensDoJogo.CriarSpray());
         }
-        if(Chance(60))
+        if (Chance(50))
         {
             poraoCasa.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
         }
-        if(Chance(40))
+        if (Chance(35))
         {
             poraoCasa.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
-        }        
+        }   
 
         //igreja
         presbiterioIgreja.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
         
-        if(Chance(50))
+        if (Chance(50))
         {
             sacristiaIgreja.AdicionarItens(ItensDoJogo.CriarBandagem());
         }
-        if(Chance(40))
+        if (Chance(40))
         {
             sacristiaIgreja.AdicionarItens(ItensDoJogo.CriarAgua());
         }
-        if(Chance(10))
+        if (Chance(15))
         {
             sacristiaIgreja.AdicionarItens(ItensDoJogo.CriarKitMed());
         }
-        if(Chance(50))
+        if (Chance(50))
         {
             presbiterioIgreja.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
-        }    
+        }  
 
         //posto de gasolina
         lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarAgua());
+        lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarChaveSalaDeArmas());
         patioPosto.AdicionarItens(ItensDoJogo.CriarMapaDaCidade());
         garagemPosto.AdicionarItens(ItensDoJogo.CriarPeDeCabra());
-        lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarChaveSalaDeArmas());
-
-        if(Chance(90))
+        
+        if (Chance(70))
         {
             lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
         }
-        if(Chance(50))
+        if (Chance(45))
         {
             lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarBandagem());
         }
-        if(Chance(30))
+        if (Chance(30))
         {
             patioPosto.AdicionarItens(ItensDoJogo.CriarSpray());
         }
-        if(Chance(60))
+        if (Chance(50))
         {
             garagemPosto.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
         }        
@@ -545,33 +522,37 @@ public class SalasDoJogo
         //hospital
         recepcaoHospital.AdicionarItens(ItensDoJogo.CriarChaveEstoqueHospital());
         estoqueHospital.AdicionarItens(ItensDoJogo.CriarCaixaBandagens());
+        utiHospital.AdicionarItens(ItensDoJogo.CriarBandagem());
 
-        if(Chance(50))
-        {
-            necroterioHospital.AdicionarItens(ItensDoJogo.CriarSpray());
-        }
-        if(Chance(40))
-        {
-            utiHospital.AdicionarItens(ItensDoJogo.CriarAgua());
-        }
-        if(Chance(90))
+        if (Chance(65))
         {
             utiHospital.AdicionarItens(ItensDoJogo.CriarSpray());
         }
-        if(Chance(90))
+        if (Chance(45))
         {
-            utiHospital.AdicionarItens(ItensDoJogo.CriarBandagem());
+            necroterioHospital.AdicionarItens(ItensDoJogo.CriarSpray());
         }
-        if(Chance(30))
+        if (Chance(40))
+        {
+            utiHospital.AdicionarItens(ItensDoJogo.CriarAgua());
+        }
+        if (Chance(35))
         {
             utiHospital.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
-        }             
-        if(Chance(40))
+        }
+        if (Chance(40))
         {
             recepcaoHospital.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
-        }   
+        } 
     }
-    private void AdicionarZombies(Mapa mapa)
+    public void LiberarDiarioMissaoCientista()
+    {
+        if (!salaDeArquivosBiblioteca.Itens.Any(i => i.tipoItem == rpgTipoItem.TipoItem.Diario))
+        {
+            salaDeArquivosBiblioteca.AdicionarItens(ItensDoJogo.CriarDiario());
+        }
+    }
+    private void AdicionarZombies()
     {
         //delegacia
         recepcaoDelegacia.AdicionarZombie(ZombiesDoJogo.CriaZombieComumForte());

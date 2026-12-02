@@ -63,7 +63,10 @@ public class Jogo
         interacaoInventario = new InteracaoInventario(Jogador);
         statusDisplay = new StatusDisplay(Jogador);
         navegacao = new Navegacao(Jogador, random);
-        exploracao = new Exploracao(Jogador, random);
+        exploracao = new Exploracao(Jogador, random, Mapa);
+
+        navegacao.DefinirExploracao(exploracao);
+        exploracao.DefinirNavegacao(navegacao);
 
         Introducao(Jogador);
 

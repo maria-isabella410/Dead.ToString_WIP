@@ -1,4 +1,3 @@
-using System.Data;
 using rpgSerVivo;
 using rpgTipoZombie;
 

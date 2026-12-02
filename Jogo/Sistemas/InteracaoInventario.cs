@@ -150,7 +150,8 @@ public class InteracaoInventario
 
                         break;
                     }
-                    else
+                    
+                    if (jogador.Vida.Equals(jogador.VidaMaxima) && contemAntidoto)
                     {
                         Console.WriteLine("\nSua vida está cheia, mas você ainda pode usar o antidoto.");
                     }

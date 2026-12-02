@@ -1,4 +1,3 @@
-using System.Runtime.Intrinsics.Arm;
 using rpgArma;
 using rpgInventario;
 using rpgPessoa;

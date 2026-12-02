@@ -2,7 +2,6 @@ using rpgItem;
 using rpgJogador;
 using rpgNpc;
 using rpgZombie;
-using rpgItensDoJogo;
 using rpgMenuExploracao;
 using rpgCombate;
 using rpgMetodosDialogo;
@@ -10,6 +9,7 @@ using rpgNavegacao;
 using rpgValidacaoInput;
 using rpgTipoItem;
 using rpgNpcsDoJogo;
+using rpgMapa;
 
 namespace rpgExploracao;
 
@@ -17,17 +17,23 @@ public class Exploracao
 {
     private Jogador jogador;
     private MenuExploracao menuExploracao;
-    private Navegacao navegacao;
+    private Navegacao navegacao = null!;
     private ValidacaoInput validacaoInput;
     private Random random;
+    private Mapa mapa;
 
-    public Exploracao(Jogador jogador, Random random)
+    public Exploracao(Jogador jogador, Random random, Mapa mapa)
     {
         this.jogador = jogador;
         this.random = random;
+        this.mapa = mapa;
+
         menuExploracao = new MenuExploracao();
-        navegacao = new Navegacao(jogador, random);
         validacaoInput = new ValidacaoInput();
+    }
+    public void DefinirNavegacao(Navegacao navegacao)
+    {
+        this.navegacao = navegacao;
     }
     public Boolean Explorar()
     {
@@ -223,7 +229,7 @@ public class Exploracao
             return;
         }
         var npcNoLocal = npcsLocal[0];
-        var metodosDialogo = new MetodosDialogo(jogador, npcNoLocal);
+        var metodosDialogo = new MetodosDialogo(jogador, npcNoLocal, mapa);
 
         Boolean ehCachorro = npcsLocal[0].Nome == NpcsDoJogo.CriaCachorro().Nome;
 

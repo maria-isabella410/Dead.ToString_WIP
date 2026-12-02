@@ -6,23 +6,24 @@ using rpgValidacaoInput;
 using rpgPorta;
 using rpgItem;
 using rpgExploracao;
-using rpgPortasDoJogo;
 
 namespace rpgNavegacao;
 
-class Navegacao
+public class Navegacao
 {
     private Jogador jogador;
     private Random random;
     private ValidacaoInput validacaoInput = new ValidacaoInput();
-    private Exploracao exploracao;
+    private Exploracao exploracao = null!;
     
     public Navegacao(Jogador jogador, Random random)
     {
         this.jogador = jogador;
         this.random = random;
-
-        this.exploracao = new Exploracao(jogador, random);
+    }
+    public void DefinirExploracao(Exploracao exploracao)
+    {
+        this.exploracao = exploracao;
     }
     private enum opcoesDirecao
     {
@@ -92,7 +93,7 @@ class Navegacao
                 case opcoesDirecao.Norte:
                     if(jogador.LocalAtual.Norte != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Norte, exploracao);
+                        TentarEntrarNoLocal(jogador.LocalAtual.Norte);
 
                         return;
                     }
@@ -103,7 +104,7 @@ class Navegacao
                 case opcoesDirecao.Leste:
                     if(jogador.LocalAtual.Leste != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Leste, exploracao);
+                        TentarEntrarNoLocal(jogador.LocalAtual.Leste);
 
                         return;
                     }
@@ -114,7 +115,7 @@ class Navegacao
                 case opcoesDirecao.Oeste:
                     if(jogador.LocalAtual.Oeste != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Oeste, exploracao);
+                        TentarEntrarNoLocal(jogador.LocalAtual.Oeste);
                         
                         return;
                     }
@@ -124,7 +125,7 @@ class Navegacao
                 case opcoesDirecao.Sul:
                     if(jogador.LocalAtual.Sul != null)
                     {
-                        TentarEntrarNoLocal(jogador.LocalAtual.Sul, exploracao);
+                        TentarEntrarNoLocal(jogador.LocalAtual.Sul);
                         
                         return;
                     }
@@ -137,7 +138,7 @@ class Navegacao
             }
         }
     } 
-    private void TentarEntrarNoLocal(Local destino, Exploracao exploracao)
+    private void TentarEntrarNoLocal(Local destino)
     {
         Porta? portaDoLocal = destino.PortaTrancada;
 

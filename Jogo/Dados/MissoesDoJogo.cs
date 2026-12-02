@@ -11,7 +11,7 @@ public class MissoesDoJogo
     }
     public static Missao CriaMissaoEnfermeira()
     {
-        return new Missao(IdMissao.Enfermeira, "'Traga-me bandagens'", "Você deve entregar 3 bandagens para a enfermeira Grace, assim ela poderá tratar seus ferimentos.\n(Recompensa: Cura completa)", ItensDoJogo.CriarCaixaBandagens(), null);
+        return new Missao(IdMissao.Enfermeira, "'Traga-me bandagens'", "Você deve entregar uma caixa de bandagens para a enfermeira Grace, assim ela poderá tratar seus ferimentos.\n(Recompensa: Cura completa)", ItensDoJogo.CriarCaixaBandagens(), null);
     }
     public static Missao CriaMissaoCientista()
     {

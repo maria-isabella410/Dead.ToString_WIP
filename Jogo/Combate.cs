@@ -54,7 +54,7 @@ public class Combate
                     
         if (!Jogador.EstaVivo())
         {
-            Console.WriteLine("\nVocê está morto... que tal tentar de novo?");
+            Console.WriteLine("\nVocê está morto!");
         }
 
         return false;
@@ -127,7 +127,7 @@ public class Combate
                     return true;
                 }
 
-                Console.WriteLine("Você não conseguiu fugir!");
+                Console.WriteLine("Você não conseguiu fugir!\n");
 
                 acaoValida = true;
 

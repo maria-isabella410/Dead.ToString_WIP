@@ -1,8 +1,4 @@
-using rpgArma;
-using rpgItensDoJogo;
 using rpgJogador;
-using rpgMissao;
-using rpgTipoArma;
 
 namespace rpgStatusDisplay;
 

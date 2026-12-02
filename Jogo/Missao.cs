@@ -1,6 +1,5 @@
 using rpgItem;
 using rpgJogador;
-using rpgMissoesDoJogo;
 
 namespace rpgMissao;
 
