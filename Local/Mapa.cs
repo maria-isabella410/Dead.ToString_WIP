@@ -30,7 +30,7 @@ public class Mapa
         Locais = new List<Local>();
         this.random = random;
 
-        CriarLocais();
+        CriaLocais();
         ConectarLocais();
         AdicionarItens();
         AdicionarNpcs();
@@ -43,7 +43,7 @@ public class Mapa
         return random.Next(100) < porcentagem;
     }
 
-    private void CriarLocais()
+    private void CriaLocais()
     {
      //locais
         ruaPrincipal = new Local("Rua principal", "A rua que conecta os principais pontos da cidade.", null);
@@ -70,7 +70,7 @@ public class Mapa
         Locais.Add(biblioteca);
         Locais.Add(laboratorio);
 
-        casaAbandonada.PortaTrancada = PortasDoJogo.CriarPortaCasaAbandonada(casaAbandonada);
+        casaAbandonada.AdicionarPortaTrancada(PortasDoJogo.CriaPortaCasaAbandonada(casaAbandonada));
     }
     private void ConectarLocais()
     {
@@ -125,30 +125,30 @@ public class Mapa
     private void AdicionarItens()
     {
         //floresta
-        floresta.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+        floresta.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
 
         if (Chance(35))
         {
-            floresta.AdicionarItens(ItensDoJogo.CriarAgua());
+            floresta.AdicionarItens(ItensDoJogo.CriaAgua());
         }
         if (Chance(25))
         {
-            floresta.AdicionarItens(ItensDoJogo.CriarBandagem());
+            floresta.AdicionarItens(ItensDoJogo.CriaBandagem());
         }
         
 
         //rua principal
-        ruaPrincipal.AdicionarItens(ItensDoJogo.CriarAgua());
-        ruaPrincipal.AdicionarItens(ItensDoJogo.CriarBandagem());
-        ruaPrincipal.AdicionarItens(ItensDoJogo.CriarFaca());
+        ruaPrincipal.AdicionarItens(ItensDoJogo.CriaAgua());
+        ruaPrincipal.AdicionarItens(ItensDoJogo.CriaBandagem());
+        ruaPrincipal.AdicionarItens(ItensDoJogo.CriaFaca());
 
         if (Chance(50))
         {
-            ruaPrincipal.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
+            ruaPrincipal.AdicionarItens(ItensDoJogo.CriaComidaEnlatada());
         }
         if (Chance(30))
         {
-            ruaPrincipal.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+            ruaPrincipal.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
         }
     }
     private void AdicionarNpcs()

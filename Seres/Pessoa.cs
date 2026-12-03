@@ -4,9 +4,9 @@ namespace rpgPessoa;
 
 public class Pessoa : SerVivo
 {
-    public String Nome {get; set;}
+    public string Nome {get; private set;}
 
-    public Pessoa(int vidamaxima, int vida, int ataque, int defesa, int agilidade, String? descricaofisica, String nome) : base(vidamaxima, vida, ataque, defesa, agilidade, descricaofisica)
+    public Pessoa(int vidamaxima, int vida, int ataque, int defesa, int agilidade, string? descricaofisica, string nome) : base(vidamaxima, vida, ataque, defesa, agilidade, descricaofisica)
     {
         this.Nome = nome;
     }

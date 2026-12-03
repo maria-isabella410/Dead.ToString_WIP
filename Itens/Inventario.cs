@@ -11,7 +11,7 @@ namespace rpgInventario;
 public class Inventario
 {
     private List<Item> Itens {get; set;}
-    public int Capacidade {get; set;} = 10;
+    public int Capacidade {get; private set;} = 10;
     public int EspacosOcupados {get {return Itens.Count;}}
 
     public Inventario(int capacidade)
@@ -27,54 +27,23 @@ public class Inventario
     {
         Console.WriteLine($"\n[{item.Nome}] — {item.Descricao}\n");
     }
-
     public List<Arma> ListarArmas()
     {
-        List<Arma> armas = new List<Arma>();
-        
-        foreach(Item item in Itens)
-        {
-            if(item is Arma arma)
-            {
-                armas.Add(arma);
-            }
-        }
-
-        return armas;   
+        return Itens.OfType<Arma>().ToList();
     }
     public List<Consumivel> ListarConsumiveis()
     {
-        List<Consumivel> consumiveis = new List<Consumivel>();
-
-        foreach(Item item in Itens)
-        {
-            if(item is Consumivel consumivel)
-            {
-                consumiveis.Add(consumivel);
-            }
-        }
-
-        return consumiveis;
+        return Itens.OfType<Consumivel>().ToList();
     }
     public List<Chave> ListarChaves()
     {
-        List<Chave> chaves = new List<Chave>();
-
-        foreach(Item item in Itens)
-        {
-            if(item is Chave chave)
-            {
-                chaves.Add(chave);
-            }
-        }
-
-        return chaves;
+        return Itens.OfType<Chave>().ToList();;
     }
-    public Boolean GuardarItem(Item item, Jogador jogador)
+    public bool GuardarItem(Item item, Jogador _jogador)
     {
         if(Itens.Count >= Capacidade)
         {
-            Console.WriteLine($"Seu inventário está cheio. Descarte um item para coletar o outro. [{jogador.Inventario.EspacosOcupados} / {jogador.Inventario.Capacidade}]");
+            Console.WriteLine($"Seu inventário está cheio. Descarte um item para coletar o outro. [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]");
 
             return false;
         }
@@ -83,18 +52,18 @@ public class Inventario
 
         return true;
     }
-    public void EquiparItem(Item item, Jogador jogador)
+    public void EquiparItem(Item item, Jogador _jogador)
     {
         if(item.tipoItem == rpgTipoItem.TipoItem.Mapa)
         {
-            jogador.GuardarMapa();
+            _jogador.GuardarMapa();
 
             Console.WriteLine("Agora, você possui o mapa da cidade.");
         }
 
         if(item.tipoItem == rpgTipoItem.TipoItem.Mochila)
         {
-            jogador.EquiparMochila();
+            _jogador.EquiparMochila();
 
             this.Capacidade = 15;
 
@@ -103,14 +72,16 @@ public class Inventario
 
         if(item.tipoItem == rpgTipoItem.TipoItem.Colete)
         {
-            jogador.EquiparColete();
+            int defesaAnterior = _jogador.Defesa;
 
-            Console.WriteLine($"Agora, você possui um colete. (Defesa: [{jogador.Defesa - 10}] -> [{jogador.Defesa}])");
+            _jogador.EquiparColete();
+
+            Console.WriteLine($"Agora, você possui um colete. (Defesa: [{defesaAnterior}] -> [{_jogador.Defesa}])");
         }
     }
-    public void EquiparArma(Arma arma, Jogador jogador)
+    public void EquiparArma(Arma arma, Jogador _jogador)
     {
-        jogador.ArmaEquipada = arma;
+        _jogador.EquiparArma(arma);
 
         Console.WriteLine($"Você equipou: {arma.Nome}");
     }

@@ -2,7 +2,7 @@ using rpgValidacaoInput;
 
 namespace rpgMenuExploracao;
 
-public enum opcoesExplorar
+public enum OpcoesExplorar
 {
     ProcurarItens = 1,
     ChecarArredores = 2,
@@ -10,7 +10,7 @@ public enum opcoesExplorar
 }
 public class MenuExploracao
 {
-    private ValidacaoInput validacaoInput = new ValidacaoInput();
+    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     public void MostrarMenuExploracao()
     {
         Console.WriteLine("\nO que quer fazer?\n");
@@ -20,10 +20,10 @@ public class MenuExploracao
         Console.WriteLine("[0] Voltar");
     }
 
-    public opcoesExplorar ReceberOpcao()
+    public OpcoesExplorar ReceberOpcao()
     {
-        int opcao = validacaoInput.OpcaoValidada(3);
+        int opcao = _validacaoInput.OpcaoValidada(3);
 
-        return (opcoesExplorar)opcao;
+        return (OpcoesExplorar)opcao;
     }
 }

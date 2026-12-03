@@ -2,14 +2,14 @@ namespace rpgSerVivo;
 
 public class SerVivo
 {
-    public int VidaMaxima {get; set;}
-    public int Vida {get; set;}
-    public int Ataque {get; set;}
-    public int Defesa {get; set;}
-    public int Agilidade {get; set;}
-    public String? DescricaoFisica;
+    public int VidaMaxima {get; protected set;}
+    public int Vida {get; protected set;}
+    public int Ataque {get; protected set;}
+    public int Defesa {get; protected set;}
+    public int Agilidade {get; protected set;}
+    public string? DescricaoFisica {get; protected set;}
 
-    public SerVivo(int vidamaxima, int vida, int ataque, int defesa, int agilidade, String? descricaofisica)
+    public SerVivo(int vidamaxima, int vida, int ataque, int defesa, int agilidade, string? descricaofisica)
     {
         this.VidaMaxima = vidamaxima;
         this.Vida = vida;
@@ -23,7 +23,7 @@ public class SerVivo
     {
         Vida = Math.Max(0, Vida - dano);
     }
-    public Boolean EstaVivo()
+    public bool EstaVivo()
     {
         if (Vida <= 0)
         {

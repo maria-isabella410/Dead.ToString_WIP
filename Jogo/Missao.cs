@@ -14,13 +14,13 @@ public enum IdMissao
 public class Missao
 {
     public IdMissao Id;
-    public String NomeDaMissao;
+    public string NomeDaMissao;
     public Item? ItemNecessario;
-    public String Descricao;
+    public string Descricao;
     public Item? Recompensa;
     public bool Concluida = false;
 
-    public Missao(IdMissao id, String nomedamissao, String descricao, Item? itemnecessario, Item? recompensa)
+    public Missao(IdMissao id, string nomedamissao, string descricao, Item? itemnecessario, Item? recompensa)
     {
         this.Id = id;
         this.NomeDaMissao = nomedamissao;
@@ -29,7 +29,7 @@ public class Missao
         this.Recompensa = recompensa;        
     }
 
-    public static Boolean MissaoConcluida(Jogador jogador)
+    public static bool MissaoConcluida(Jogador jogador)
     {
         var missao = jogador.MissaoAtual;
 

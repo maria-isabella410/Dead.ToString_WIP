@@ -10,34 +10,34 @@ namespace rpgMetodosDialogo;
 
 public class MetodosDialogo
 {
-    private Jogador jogador;
-    private Npc npc;
-    private ValidacaoInput validacaoInput = new ValidacaoInput();
+    private readonly Jogador _jogador;
+    private readonly Npc npc;
+    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     private GerenciadorMissoes gerenciadorMissoes;
-    private Mapa? mapa = null;
+    private readonly Mapa? _mapa = null;
 
     public MetodosDialogo(Jogador jogador, Npc npc, Mapa mapa)
     {
-        this.jogador = jogador;
+        this._jogador = jogador;
         this.npc = npc;
-        this.mapa = mapa;
+        this._mapa = mapa;
 
-        gerenciadorMissoes = new GerenciadorMissoes(jogador);
+        gerenciadorMissoes = new GerenciadorMissoes(_jogador);
     }
-    public Boolean DialogoComCachorro()
+    public bool DialogoComCachorro()
     {
         Console.WriteLine("Cachorro:\n— Auau!!");
 
         Console.WriteLine("\n[1] Pegar Billy no colo");
         Console.WriteLine("[0] Voltar");
 
-        int respostaPegarBilly = validacaoInput.OpcaoValidada(1);
+        int respostaPegarBilly = _validacaoInput.OpcaoValidada(1);
 
         if(respostaPegarBilly == 0) return false;
 
         Console.WriteLine("Billy fica feliz ao estar no seu colo.");
 
-        jogador.BillyEncontrado = true;
+        _jogador.MarcarBillyEncontrado();
 
         return true;
     }
@@ -50,17 +50,17 @@ public class MetodosDialogo
 
             Console.WriteLine("\n[0] Voltar");
 
-            int escolhaMissaoConcluida = validacaoInput.OpcaoValidada(0);
+            int escolhaMissaoConcluida = _validacaoInput.OpcaoValidada(0);
 
             return;
         }
 
-        Boolean ehCrianca = npc.Nome == NpcsDoJogo.CriaCrianca().Nome;
+        bool ehCrianca = npc.Nome == NpcsDoJogo.CriaCrianca().Nome;
 
         Console.WriteLine(npc.DisseQuemEra ? npc.Nome : "Pessoa desconhecida: ");
         Console.Write(npc.DisseQuemEra ? "— Ah, é você de novo!" : $"— {npc.Dialogo.Saudacao}");
 
-        Boolean encerrarConversa = false;
+        bool encerrarConversa = false;
         
         while (true)
         {
@@ -77,7 +77,7 @@ public class MetodosDialogo
                 {
                     if (QuemEvoce(ehCrianca))
                     {
-                        npc.DisseQuemEra = true; 
+                        npc.MarcarDisseQuemEra();
                     }                   
                 });
 
@@ -93,7 +93,7 @@ public class MetodosDialogo
                 {
                     OqueAconteceu(false); 
 
-                    npc.ContouOqAconteceu = true;                      
+                    npc.MarcarContouOqAconteceu();
                 }); 
 
                 indice++;
@@ -119,7 +119,7 @@ public class MetodosDialogo
                 {
                     if(PrecisaDeAjuda(false, ehCrianca))
                     {
-                        npc.OfereceuMissao = true;
+                        npc.MarcarOfereceuMissao();
 
                         encerrarConversa = true;
                     } 
@@ -146,7 +146,7 @@ public class MetodosDialogo
 
                 acoesDisponiveis.Add(() => 
                 {
-                    Console.WriteLine($"{jogador.Nome}:\n— Estou trabalhando no que você pediu.");
+                    Console.WriteLine($"{_jogador.Nome}:\n— Estou trabalhando no que você pediu.");
                     Console.Write($"\n{npc.Nome}:\n— Ok, estou esperando...");
                 });
 
@@ -159,12 +159,12 @@ public class MetodosDialogo
 
                 acoesDisponiveis.Add(() => 
                 {
-                    Console.WriteLine($"{jogador.Nome}:\n— Desculpe, não posso mais te ajudar.");
+                    Console.WriteLine($"{_jogador.Nome}:\n— Desculpe, não posso mais te ajudar.");
                     Console.Write($"\n{npc.Nome}:\n— Ah, certo...");
 
-                    npc.AceitouMissao = false;
+                    npc.CancelouMissao();
 
-                    jogador.MissaoAtual = null;
+                    _jogador.MissaoAtual = null;
                 });
 
                 indice++;
@@ -172,59 +172,59 @@ public class MetodosDialogo
 
             if (npc.DisseQuemEra && npc.ContouOqAconteceu && npc.OfereceuMissao)
             {
-                if (!jogador.NpcsConhecidos.Contains(npc))
+                if (!_jogador.NpcsConhecidos.Contains(npc))
                 {
-                    jogador.NpcsConhecidos.Add(npc);
+                    _jogador.NpcsConhecidos.Add(npc);
                 }
             }
 
-            if (Missao.MissaoConcluida(jogador) && !ehCrianca && jogador.MissaoAtual == npc.Missao)
+            if (Missao.MissaoConcluida(_jogador) && !ehCrianca && _jogador.MissaoAtual == npc.Missao)
             {
                 Console.WriteLine($"[{indice}] Conclui a missão.");
 
                 acoesDisponiveis.Add(() =>
                 {
-                    Console.WriteLine($"{jogador.Nome}:\n— Conclui o que eu estava fazendo.");
+                    Console.WriteLine($"{_jogador.Nome}:\n— Conclui o que eu estava fazendo.");
 
-                    Boolean ehPossivelAtualizarMissao = gerenciadorMissoes.AtualizarMissao();
+                    bool ehPossivelAtualizarMissao = gerenciadorMissoes.AtualizarMissao();
 
                     if (ehPossivelAtualizarMissao)
                     {
                         if (npc.Dialogo.AgradecimentoMissao != null && ehPossivelAtualizarMissao)
                         {
-                            Console.WriteLine($"{npc.Nome}:\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", jogador.Nome)}");
+                            Console.WriteLine($"{npc.Nome}:\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", _jogador.Nome)}");
                         }
                         if (npc.Missao?.Id == IdMissao.Policial)
                         {
-                            var salaArmas = jogador.LocalAtual.Salas.FirstOrDefault(sala => sala.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase));
+                            var salaArmas = _jogador.LocalAtual.Salas.FirstOrDefault(sala => sala.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase));
 
                             if (salaArmas?.PortaTrancada != null)
                             {
-                                salaArmas.PortaTrancada.Aberta = true;
+                                salaArmas.PortaTrancada.MarcarPortaAberta();
 
                                 Console.WriteLine("\nA porta da Sala de armas agora está aberta!");
                             }
                         }
 
-                        if(jogador.MissaoAtual != null)
+                        if(_jogador.MissaoAtual != null)
                         {
-                            gerenciadorMissoes.EntregarRecompensa(jogador.MissaoAtual);
+                            gerenciadorMissoes.EntregarRecompensa(_jogador.MissaoAtual);
 
-                            jogador.MissaoAtual.Concluida = true;
+                            _jogador.MissaoAtual.Concluida = true;
 
-                            jogador.MissoesConcluidas.Add(jogador.MissaoAtual);
+                            _jogador.MissoesConcluidas.Add(_jogador.MissaoAtual);
 
-                            jogador.MissaoAtual = null;
+                            _jogador.MissaoAtual = null;
                         }
                         
-                        npc.MissaoJaFoiConcluida = true;
+                        npc.MarcarMissaoJaFoiConcluida();
                     }
                 });        
             }
 
             Console.WriteLine("[0] Sair da conversa");
 
-            int escolhaDialogo = validacaoInput.OpcaoValidada(acoesDisponiveis.Count);
+            int escolhaDialogo = _validacaoInput.OpcaoValidada(acoesDisponiveis.Count);
 
             if(escolhaDialogo == 0) return;
 
@@ -234,9 +234,9 @@ public class MetodosDialogo
         }
     }
 
-    public Boolean QuemEvoce(Boolean ehCrianca)
+    public bool QuemEvoce(bool ehCrianca)
     {
-        Console.WriteLine($"{jogador.Nome}:");
+        Console.WriteLine($"{_jogador.Nome}:");
         Console.WriteLine(ehCrianca ? "— Calma! Quem é você?" : "— Quem é você?");
 
         Console.WriteLine("\nPessoa desconhecida:");
@@ -245,29 +245,29 @@ public class MetodosDialogo
         Console.WriteLine("\n[1] Me chamo...");
         Console.WriteLine("[0] Voltar");
 
-        int escolhaResponderNome = validacaoInput.OpcaoValidada(1);
+        int escolhaResponderNome = _validacaoInput.OpcaoValidada(1);
 
         if (escolhaResponderNome == 0)
         {
             return false;
         }
         
-        Console.WriteLine($"{jogador.Nome}:");
-        Console.WriteLine($"— Me chamo {jogador.Nome}.");
+        Console.WriteLine($"{_jogador.Nome}:");
+        Console.WriteLine($"— Me chamo {_jogador.Nome}.");
 
         if(npc.Dialogo.Introducao != null)
         {
             Console.WriteLine("\n" + npc.Nome);
-            Console.Write("— " + npc.Dialogo.Introducao.Replace("{nome}", jogador.Nome ));
+            Console.Write("— " + npc.Dialogo.Introducao.Replace("{nome}", _jogador.Nome ));
         }
 
         return true;
     }
-    public void OqueAconteceu(Boolean JaPerguntado)
+    public void OqueAconteceu(bool JaPerguntado)
     {
         if(npc.Dialogo.Historia == null) return;
 
-        Console.WriteLine($"{jogador.Nome}:");
+        Console.WriteLine($"{_jogador.Nome}:");
         Console.WriteLine(JaPerguntado ? "— Pode me lembrar o que aconteceu?" : "— O que aconteceu?");
 
         Console.WriteLine("\n" + npc.Nome);
@@ -278,11 +278,11 @@ public class MetodosDialogo
             Console.WriteLine("\n[1] Não sei se confio no que você diz.");
             Console.WriteLine("[0] Voltar");
 
-            int escolhaResponderConfianca = validacaoInput.OpcaoValidada(1);
+            int escolhaResponderConfianca = _validacaoInput.OpcaoValidada(1);
 
             if(escolhaResponderConfianca == 0) return;
 
-            Console.WriteLine($"{jogador.Nome}:");
+            Console.WriteLine($"{_jogador.Nome}:");
             Console.WriteLine("— Não sei se confio no que você diz.");
 
             Console.WriteLine("\n" + npc.Nome);
@@ -290,11 +290,11 @@ public class MetodosDialogo
         }
     }
       
-    public Boolean PrecisaDeAjuda(Boolean JaPerguntado, Boolean ehCrianca)
+    public bool PrecisaDeAjuda(bool JaPerguntado, bool ehCrianca)
     {
         if(npc.Dialogo.Missao == null) return false;
 
-        Console.WriteLine($"{jogador.Nome}:");
+        Console.WriteLine($"{_jogador.Nome}:");
         Console.WriteLine(JaPerguntado ? "— Do que você precisa mesmo?" : "— Precisa de ajuda?");       
 
         Console.WriteLine("\n" + npc.Nome);
@@ -304,7 +304,7 @@ public class MetodosDialogo
         Console.WriteLine("[2] Desculpa, não posso ajudar.");
         Console.WriteLine("[0] Voltar");
 
-        switch (validacaoInput.OpcaoValidada(2))
+        switch (_validacaoInput.OpcaoValidada(2))
         {
             case 1: return AceitarMissao(ehCrianca);
             case 2: return RecusarMissao();
@@ -312,50 +312,50 @@ public class MetodosDialogo
         }
     }
 
-    public Boolean AceitarMissao(Boolean ehCrianca)
+    public bool AceitarMissao(bool ehCrianca)
     {   
         if(!ehCrianca && npc.Missao == null) return false; 
                 
-        if(!ehCrianca && jogador.MissaoAtual != null)
+        if(!ehCrianca && _jogador.MissaoAtual != null)
         {
             Console.WriteLine("Você não pode aceitar outra missão enquanto a atual ainda não foi concluída.");
 
             return false;
         }
 
-        Console.WriteLine($"{jogador.Nome}:");
+        Console.WriteLine($"{_jogador.Nome}:");
         Console.WriteLine("— Certo, posso ajudar.");
 
         if(npc.Dialogo.DespedidaMissaoAceitada != null)
         {
             Console.WriteLine("\n" + npc.Nome);
-            Console.Write("— " + npc.Dialogo.DespedidaMissaoAceitada.Replace("{nome}", jogador.Nome));
+            Console.Write("— " + npc.Dialogo.DespedidaMissaoAceitada.Replace("{nome}", _jogador.Nome));
         }
         
         if(npc.Missao != null)
         {
-            jogador.MissaoAtual = npc.Missao;
+            _jogador.MissaoAtual = npc.Missao;
             
-            npc.AceitouMissao = true;
+            npc.MarcarAceitouMissao();
 
-            Missao.MissaoAceita(jogador);
+            Missao.MissaoAceita(_jogador);
 
             if (npc.Missao.Id == IdMissao.Cientista)
             {
-                mapa?.LiberarDiarioCientista();
+                _mapa?.LiberarDiarioCientista();
             }  
         }
 
         if (ehCrianca)
         {
-            jogador.MaryEncontrada = true;
+            _jogador.MarcarMaryEncontrada();
         }
 
         return true;
     }
-    public Boolean RecusarMissao()
+    public bool RecusarMissao()
     {
-        Console.WriteLine($"{jogador.Nome}:");
+        Console.WriteLine($"{_jogador.Nome}:");
         Console.WriteLine("— Desculpa, não posso ajudar.");
 
         Console.WriteLine("\n" + npc.Nome);

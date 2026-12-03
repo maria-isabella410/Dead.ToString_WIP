@@ -65,7 +65,7 @@ public class SalasDoJogo
         this.random = random;
         this.Mapa = mapa;
 
-        CriarInstanciaSalas(mapa);
+        CriaInstanciaSalas(mapa);
         AdicionarSalas(mapa);
         AdicionarNpcs();
         AdicionarItens();
@@ -73,142 +73,142 @@ public class SalasDoJogo
     }
 
     //salas trancadas
-    private static Sala criarSalaDeArmas(Mapa mapa)
+    private static Sala CriaSalaDeArmas(Mapa mapa)
     {
         return new Sala("Sala de armas", "Uma porta reforçada dá acesso a suportes de metal com escopetas, munições e coletes táticos. O arsenal que o policial Ethan precisava para resistir.", mapa.delegacia, null);
     }
-    private static Sala criarSalaDeAula(Mapa mapa)
+    private static Sala CriaSalaDeAula(Mapa mapa)
     {
         return new Sala("Sala de aula", "Carteiras empilhadas contra a porta e desenhos infantis na parede. No fundo do cômodo, a pequena Mary se esconde encolhida, assustada com o barulho dos infectados.", mapa.escola, null);
     }
-    private static Sala criarSalaDeArquivosBiblioteca(Mapa mapa)
+    private static Sala CriaSalaDeArquivosBiblioteca(Mapa mapa)
     {
         return new Sala("Sala de arquivos", "Prateleiras altas repletas de pastas confidenciais e documentos antigos. Em uma das mesas, há arquivos cruciais para as pesquisas do cientista Freddie.", mapa.biblioteca, null);
     }
-    private static Sala criarEstoqueHospital(Mapa mapa)
+    private static Sala CriaEstoqueHospital(Mapa mapa)
     {
         return new Sala("Estoque do hospital", "Prateleiras organizadas e caixas lacradas contendo antissépticos, gazes, seringas e itens de cura essenciais para socorrer os feridos.", mapa.hospital, null);
     }
-    private static Sala criarAreaExperimentosLaboratorio(Mapa mapa)
+    private static Sala CriaAreaExperimentosLaboratorio(Mapa mapa)
     {
         return new Sala("Sala do laboratório", "Tubos de ensaio quebrados, centrífugas ainda ligadas e equipamentos de ponta. É aqui que o antídoto definitivo pode ser finalizado.", mapa.laboratorio, null);
     }
     //salas comuns
 
     //delegacia
-    private static Sala criarRecepcaoDelegacia(Mapa mapa)
+    private static Sala CriaRecepcaoDelegacia(Mapa mapa)
     {
         return new Sala("Recepção", "A recepção da delegacia. Está virada de cabeça para baixo, com papéis jogados e sangue espalhado pelo chão...", mapa.delegacia, null);
     }      
-    private static Sala criarVestiarioDelegacia(Mapa mapa)
+    private static Sala CriaVestiarioDelegacia(Mapa mapa)
     {
         return new Sala("Vestiário", "Armários de metal arrombados e fardamentos rasgados pelo chão. Um forte cheiro de suor e mofo impregna o ar.", mapa.delegacia, null);
     } 
 
     //biblioteca
-    private static Sala criarRecepcaoBiblioteca(Mapa mapa)
+    private static Sala CriaRecepcaoBiblioteca(Mapa mapa)
     {
         return new Sala("Recepção", "Apesar do sangue manchando as paredes, a recepção antiquada ainda tem seu charme.", mapa.biblioteca, null);
     } 
-    private static Sala criarSalaEstudosBiblioteca(Mapa mapa)
+    private static Sala CriaSalaEstudosBiblioteca(Mapa mapa)
     {
         return new Sala("Sala de estudos", "Feita para estudantes aproveitarem melhor o silêncio da biblioteca.", mapa.biblioteca, null);
     } 
 
     //mercado
-    private static Sala criarCorredoresMercado(Mapa mapa)
+    private static Sala CriaCorredoresMercado(Mapa mapa)
     {
         return new Sala("Corredores", "Prateleiras tombadas e embalagens rasgadas cobrem o chão. O cheiro de comida estragada é insuportável.", mapa.mercado, null);
     }      
-    private static Sala criarEstoqueMercado(Mapa mapa)
+    private static Sala CriaEstoqueMercado(Mapa mapa)
     {
         return new Sala("Estoque", "Caixas de papelão rasgadas e pallets vazios. Quem passou por aqui levou quase tudo.", mapa.mercado, null);
     }     
-    private static Sala criarEscritorioGerenteMercado(Mapa mapa)
+    private static Sala CriaEscritorioGerenteMercado(Mapa mapa)
     {
         return new Sala("Escritório do gerente", "Documentos espalhados sobre a mesa de madeira e monitores quebrados.", mapa.mercado, null);
     }     
 
     //escola
-    private static Sala criarPatioEscola(Mapa mapa)
+    private static Sala CriaPatioEscola(Mapa mapa)
     {
         return new Sala("Pátio", "Mochilas infantis e brinquedos espalhados no gramado cinzento, manchado por poças de sangue seco.", mapa.escola, null);
     }     
-    private static Sala criarCorredoresEscola(Mapa mapa)
+    private static Sala CriaCorredoresEscola(Mapa mapa)
     {
         return new Sala("Corredores", "Armários amassados e pichações de socorro nas paredes.", mapa.escola, null);
     }     
-    private static Sala criarRefeitorioEscola(Mapa mapa)
+    private static Sala CriaRefeitorioEscola(Mapa mapa)
     {
         return new Sala("Refeitório", "Mesas compridas viradas como barricadas improvisadas.", mapa.escola, null);
     }     
-    private static Sala criarEnfermariaEscola(Mapa mapa)
+    private static Sala CriaEnfermariaEscola(Mapa mapa)
     {
         return new Sala("Enfermaria", "Macas dobráveis com lençóis manchados e frascos de antisséptico vazios espalhados pelo piso de linóleo.", mapa.escola, null);
     }     
 
     //laboratorio
-    private static Sala criarHallEntradaLaboratorio(Mapa mapa)
+    private static Sala CriaHallEntradaLaboratorio(Mapa mapa)
     {
         return new Sala("Hall de entrada", "Luzes de emergência piscando em vermelho. O vidro da catraca de acesso está completamente estilhaçado.", mapa.laboratorio, null);
     }     
-    private static Sala criarSalaDeSegurancaLaboratorio(Mapa mapa)
+    private static Sala CriaSalaDeSegurancaLaboratorio(Mapa mapa)
     {
         return new Sala("Sala de segurança", "Múltiplos monitores exibindo estática e botões de alarme piscando.", mapa.laboratorio, null);
     }      
 
     //casa abandonada
-    private static Sala criarSalaCasa(Mapa mapa)
+    private static Sala CriaSalaCasa(Mapa mapa)
     {
         return new Sala("Sala", "Móveis cobertos por lençóis encardidos e uma camada espessa de poeira. Fotos de família continuam na parede.", mapa.casaAbandonada, null);
     }     
-    private static Sala criarQuartoCasa(Mapa mapa)
+    private static Sala CriaQuartoCasa(Mapa mapa)
     {
         return new Sala("Quarto", "A cama está desarrumada e as gavetas das cômodas foram arrancadas e viradas no chão.", mapa.casaAbandonada, null);
     }     
-    private static Sala criarCozinhaCasa(Mapa mapa)
+    private static Sala CriaCozinhaCasa(Mapa mapa)
     {
         return new Sala("Cozinha", "Pratos quebrados na pia e moscas sobre os restos da última refeição que nunca foi terminada.", mapa.casaAbandonada, null);
     }     
-    private static Sala criarPoraoCasa(Mapa mapa)
+    private static Sala CriaPoraoCasa(Mapa mapa)
     {
         return new Sala("Porão", "Um cômodo escuro e úmido, abarrotado de caixas velhas. A luz que vem da escada mal consegue iluminar os cantos.", mapa.casaAbandonada, null);
     }     
 
     //igreja
-    private static Sala criarPresbiterioIgreja(Mapa mapa)
+    private static Sala CriaPresbiterioIgreja(Mapa mapa)
     {
         return new Sala("Presbitério", "Bancos de madeira alinhados em direção ao altar, com velas queimadas até o fim e bíblias rasgadas.", mapa.igreja, null);
     }     
-    private static Sala criarSacristiaIgreja(Mapa mapa)
+    private static Sala CriaSacristiaIgreja(Mapa mapa)
     {
         return new Sala("Sacristia", "Armários de madeira nobre abertos, com túnicas sagradas jogadas no chão e cálices de metal amassados.", mapa.igreja, null);
     }      
 
     //posto de gasolina
-    private static Sala criarLojaConvenienciaPosto(Mapa mapa)
+    private static Sala CriaLojaConvenienciaPosto(Mapa mapa)
     {
         return new Sala("Loja de conveniência", "Geladeiras abertas e prateleiras vazias. O balcão do caixa está manchado de sangue.", mapa.postoDeGasolina, null);
     }     
-    private static Sala criarPatioPosto(Mapa mapa)
+    private static Sala CriaPatioPosto(Mapa mapa)
     {
         return new Sala("Pátio", "Bombas de combustível desligadas e veículos abandonados com as portas abertas.", mapa.postoDeGasolina, null);
     }     
-    private static Sala criarGaragemPosto(Mapa mapa)
+    private static Sala CriaGaragemPosto(Mapa mapa)
     {
         return new Sala("Garagem", "Carros erguidos nos elevadores hidráulicos e ferramentas espalhadas pela bancada. Manchas recentes de óleo cobrem o chão.", mapa.postoDeGasolina, null);
     }     
 
     //hospital
-    private static Sala criarRecepcaoHospital(Mapa mapa)
+    private static Sala CriaRecepcaoHospital(Mapa mapa)
     {
         return new Sala("Recepção", "Cadeiras de rodas abandonadas e fichas médicas espalhadas. A fita de isolamento ainda cerca o balcão.", mapa.hospital, null);
     }     
-    private static Sala criarUTIHospital(Mapa mapa)
+    private static Sala CriaUTIHospital(Mapa mapa)
     {
         return new Sala("UTI", "Monitores desligados e macas cobertas de sangue seco. O cheiro de produtos químicos ainda é forte.", mapa.hospital, null);
     }     
-    private static Sala criarNecroterioHospital(Mapa mapa)
+    private static Sala CriaNecroterioHospital(Mapa mapa)
     {
         return new Sala("Necrotério", "Gavetas de aço inoxidável abertas e fétidas. A temperatura ambiente subiu bastante desde que a energia caiu.", mapa.hospital, null);
     }      
@@ -217,81 +217,81 @@ public class SalasDoJogo
     {
         return random.Next(100) < porcentagem;
     }
-    private void CriarInstanciaSalas(Mapa mapa)
+    private void CriaInstanciaSalas(Mapa mapa)
     {
-        salaDeArmas = criarSalaDeArmas(mapa);
+        salaDeArmas = CriaSalaDeArmas(mapa);
 
-        Porta portaSalaDeArmas = PortasDoJogo.CriarPortaSalaDeArmas(salaDeArmas);
+        Porta portaSalaDeArmas = PortasDoJogo.CriaPortaSalaDeArmas(salaDeArmas);
 
         salaDeArmas.AdicionarPorta(portaSalaDeArmas);
 
         ///////////////////////
 
-        salaDeAula = criarSalaDeAula(mapa);
+        salaDeAula = CriaSalaDeAula(mapa);
 
-        Porta portaSalaDeAula = PortasDoJogo.CriarPortaSalaDeAula(salaDeAula);
+        Porta portaSalaDeAula = PortasDoJogo.CriaPortaSalaDeAula(salaDeAula);
 
         salaDeAula.AdicionarPorta(portaSalaDeAula);
 
         ///////////////////////
 
-        salaDeArquivosBiblioteca = criarSalaDeArquivosBiblioteca(mapa);
+        salaDeArquivosBiblioteca = CriaSalaDeArquivosBiblioteca(mapa);
 
-        Porta portaSalaDeArquivosBiblioteca = PortasDoJogo.CriarPortaSalaArquivos(salaDeArquivosBiblioteca);
+        Porta portaSalaDeArquivosBiblioteca = PortasDoJogo.CriaPortaSalaArquivos(salaDeArquivosBiblioteca);
 
         salaDeArquivosBiblioteca.AdicionarPorta(portaSalaDeArquivosBiblioteca);
 
         ///////////////////////
         
-        estoqueHospital = criarEstoqueHospital(mapa);
+        estoqueHospital = CriaEstoqueHospital(mapa);
 
-        Porta portaEstoqueHospital = PortasDoJogo.CriarPortaEstoqueHospital(estoqueHospital);
+        Porta portaEstoqueHospital = PortasDoJogo.CriaPortaEstoqueHospital(estoqueHospital);
 
         estoqueHospital.AdicionarPorta(portaEstoqueHospital);
 
         ///////////////////////
         
-        areaExperimentosLaboratorio = criarAreaExperimentosLaboratorio(mapa);
+        areaExperimentosLaboratorio = CriaAreaExperimentosLaboratorio(mapa);
 
-        Porta portaAreaExperimentosLaboratorio = PortasDoJogo.CriarPortaAreaExperimentos(areaExperimentosLaboratorio);
+        Porta portaAreaExperimentosLaboratorio = PortasDoJogo.CriaPortaAreaExperimentos(areaExperimentosLaboratorio);
 
         areaExperimentosLaboratorio.AdicionarPorta(portaAreaExperimentosLaboratorio);
 
         ///////////////////////
 
-        recepcaoDelegacia = criarRecepcaoDelegacia(mapa);
-        vestiarioDelegacia = criarVestiarioDelegacia(mapa);
+        recepcaoDelegacia = CriaRecepcaoDelegacia(mapa);
+        vestiarioDelegacia = CriaVestiarioDelegacia(mapa);
 
-        recepcaoBiblioteca = criarRecepcaoBiblioteca(mapa);
-        salaEstudosBiblioteca = criarSalaEstudosBiblioteca(mapa);
+        recepcaoBiblioteca = CriaRecepcaoBiblioteca(mapa);
+        salaEstudosBiblioteca = CriaSalaEstudosBiblioteca(mapa);
 
-        corredoresMercado = criarCorredoresMercado(mapa);
-        estoqueMercado = criarEstoqueMercado(mapa);
-        escritorioGerenteMercado = criarEscritorioGerenteMercado(mapa);
+        corredoresMercado = CriaCorredoresMercado(mapa);
+        estoqueMercado = CriaEstoqueMercado(mapa);
+        escritorioGerenteMercado = CriaEscritorioGerenteMercado(mapa);
 
-        patioEscola = criarPatioEscola(mapa);
-        corredoresEscola = criarCorredoresEscola(mapa);
-        refeitorioEscola = criarRefeitorioEscola(mapa);
-        enfermariaEscola = criarEnfermariaEscola(mapa);
+        patioEscola = CriaPatioEscola(mapa);
+        corredoresEscola = CriaCorredoresEscola(mapa);
+        refeitorioEscola = CriaRefeitorioEscola(mapa);
+        enfermariaEscola = CriaEnfermariaEscola(mapa);
 
-        hallEntradaLaboratorio = criarHallEntradaLaboratorio(mapa);
-        salaDeSegurancaLaboratorio = criarSalaDeSegurancaLaboratorio(mapa);
+        hallEntradaLaboratorio = CriaHallEntradaLaboratorio(mapa);
+        salaDeSegurancaLaboratorio = CriaSalaDeSegurancaLaboratorio(mapa);
 
-        salaCasa = criarSalaCasa(mapa);
-        quartoCasa = criarQuartoCasa(mapa);
-        cozinhaCasa = criarCozinhaCasa(mapa);
-        poraoCasa = criarPoraoCasa(mapa);
+        salaCasa = CriaSalaCasa(mapa);
+        quartoCasa = CriaQuartoCasa(mapa);
+        cozinhaCasa = CriaCozinhaCasa(mapa);
+        poraoCasa = CriaPoraoCasa(mapa);
 
-        presbiterioIgreja = criarPresbiterioIgreja(mapa);
-        sacristiaIgreja = criarSacristiaIgreja(mapa);
+        presbiterioIgreja = CriaPresbiterioIgreja(mapa);
+        sacristiaIgreja = CriaSacristiaIgreja(mapa);
 
-        lojaConvenienciaPosto = criarLojaConvenienciaPosto(mapa);
-        patioPosto = criarPatioPosto(mapa);
-        garagemPosto = criarGaragemPosto(mapa);
+        lojaConvenienciaPosto = CriaLojaConvenienciaPosto(mapa);
+        patioPosto = CriaPatioPosto(mapa);
+        garagemPosto = CriaGaragemPosto(mapa);
 
-        recepcaoHospital = criarRecepcaoHospital(mapa);
-        utiHospital = criarUTIHospital(mapa);
-        necroterioHospital = criarNecroterioHospital(mapa);
+        recepcaoHospital = CriaRecepcaoHospital(mapa);
+        utiHospital = CriaUTIHospital(mapa);
+        necroterioHospital = CriaNecroterioHospital(mapa);
     }
 
     //add salas
@@ -364,192 +364,192 @@ public class SalasDoJogo
     private void AdicionarItens()
     {
         //delegacia
-        recepcaoDelegacia.AdicionarItens(ItensDoJogo.CriarPistola());
-        recepcaoDelegacia.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
-        salaDeArmas.AdicionarItens(ItensDoJogo.CriarColete());
-        salaDeArmas.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
+        recepcaoDelegacia.AdicionarItens(ItensDoJogo.CriaPistola());
+        recepcaoDelegacia.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
+        salaDeArmas.AdicionarItens(ItensDoJogo.CriaColete());
+        salaDeArmas.AdicionarItens(ItensDoJogo.CriaMunicaoShotgun());
 
         if (Chance(40))
         {
-            vestiarioDelegacia.AdicionarItens(ItensDoJogo.CriarBandagem());
+            vestiarioDelegacia.AdicionarItens(ItensDoJogo.CriaBandagem());
         }      
 
         //biblioteca
-        salaEstudosBiblioteca.AdicionarItens(ItensDoJogo.CriarChaveSalaBiblioteca());
-        // salaDeArquivosBiblioteca.AdicionarItens(ItensDoJogo.CriarDiario());
+        salaEstudosBiblioteca.AdicionarItens(ItensDoJogo.CriaChaveSalaBiblioteca());
+        // salaDeArquivosBiblioteca.AdicionarItens(ItensDoJogo.CriaDiario());
 
         if(Chance(30))
         {
-            salaEstudosBiblioteca.AdicionarItens(ItensDoJogo.CriarAgua());
+            salaEstudosBiblioteca.AdicionarItens(ItensDoJogo.CriaAgua());
         }
         if(Chance(30))
         {
-            recepcaoBiblioteca.AdicionarItens(ItensDoJogo.CriarBandagem());
+            recepcaoBiblioteca.AdicionarItens(ItensDoJogo.CriaBandagem());
         }     
 
         //mercado
-        corredoresMercado.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
-        estoqueMercado.AdicionarItens(ItensDoJogo.CriarAgua());
+        corredoresMercado.AdicionarItens(ItensDoJogo.CriaComidaEnlatada());
+        estoqueMercado.AdicionarItens(ItensDoJogo.CriaAgua());
 
         if (Chance(65))
         {
-            estoqueMercado.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
+            estoqueMercado.AdicionarItens(ItensDoJogo.CriaComidaEnlatada());
         }
         if (Chance(40))
         {
-            estoqueMercado.AdicionarItens(ItensDoJogo.CriarKitMed());
+            estoqueMercado.AdicionarItens(ItensDoJogo.CriaKitMed());
         }
         if (Chance(45))
         {
-            corredoresMercado.AdicionarItens(ItensDoJogo.CriarBandagem());
+            corredoresMercado.AdicionarItens(ItensDoJogo.CriaBandagem());
         }
         if (Chance(50))
         {
-            escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+            escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
         }
         if (Chance(35))
         {
-            escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriarSpray());
+            escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriaSpray());
         }
         if (Chance(35))
         {
-            escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
+            escritorioGerenteMercado.AdicionarItens(ItensDoJogo.CriaMunicaoShotgun());
         }      
 
         //escola
-        enfermariaEscola.AdicionarItens(ItensDoJogo.CriarChaveSalaDeAula());
-        enfermariaEscola.AdicionarItens(ItensDoJogo.CriarBandagem());
-        corredoresEscola.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
+        enfermariaEscola.AdicionarItens(ItensDoJogo.CriaChaveSalaDeAula());
+        enfermariaEscola.AdicionarItens(ItensDoJogo.CriaBandagem());
+        corredoresEscola.AdicionarItens(ItensDoJogo.CriaComidaEnlatada());
 
         if (Chance(35))
         {
-            enfermariaEscola.AdicionarItens(ItensDoJogo.CriarAgua());
+            enfermariaEscola.AdicionarItens(ItensDoJogo.CriaAgua());
         }
         if (Chance(35))
         {
-            corredoresEscola.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+            corredoresEscola.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
         }
         if (Chance(25))
         {
-            patioEscola.AdicionarItens(ItensDoJogo.CriarAgua());
+            patioEscola.AdicionarItens(ItensDoJogo.CriaAgua());
         }
 
         //laboratorio
-        salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriarChaveAreaExperimentos());
-        hallEntradaLaboratorio.AdicionarItens(ItensDoJogo.CriarSpray());
+        salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriaChaveAreaExperimentos());
+        hallEntradaLaboratorio.AdicionarItens(ItensDoJogo.CriaSpray());
 
         if (Chance(35))
         {
-            hallEntradaLaboratorio.AdicionarItens(ItensDoJogo.CriarKitMed());
+            hallEntradaLaboratorio.AdicionarItens(ItensDoJogo.CriaKitMed());
         }
         if (Chance(35))
         {
-            salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriarKitMed());
+            salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriaKitMed());
         }
         if (Chance(35))
         {
-            salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
+            salaDeSegurancaLaboratorio.AdicionarItens(ItensDoJogo.CriaMunicaoShotgun());
         }     
 
         //casa abandonada
-        salaCasa.AdicionarItens(ItensDoJogo.CriarAgua());
-        quartoCasa.AdicionarItens(ItensDoJogo.CriarMochila());
+        salaCasa.AdicionarItens(ItensDoJogo.CriaAgua());
+        quartoCasa.AdicionarItens(ItensDoJogo.CriaMochila());
 
         if (Chance(60))
         {
-            cozinhaCasa.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
+            cozinhaCasa.AdicionarItens(ItensDoJogo.CriaComidaEnlatada());
         }
         if (Chance(50))
         {
-            cozinhaCasa.AdicionarItens(ItensDoJogo.CriarBandagem());
+            cozinhaCasa.AdicionarItens(ItensDoJogo.CriaBandagem());
         }
         if (Chance(35))
         {
-            quartoCasa.AdicionarItens(ItensDoJogo.CriarSpray());
+            quartoCasa.AdicionarItens(ItensDoJogo.CriaSpray());
         }
         if (Chance(50))
         {
-            poraoCasa.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+            poraoCasa.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
         }
         if (Chance(35))
         {
-            poraoCasa.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
+            poraoCasa.AdicionarItens(ItensDoJogo.CriaMunicaoShotgun());
         }   
 
         //igreja
-        presbiterioIgreja.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
+        presbiterioIgreja.AdicionarItens(ItensDoJogo.CriaComidaEnlatada());
         
         if (Chance(50))
         {
-            sacristiaIgreja.AdicionarItens(ItensDoJogo.CriarBandagem());
+            sacristiaIgreja.AdicionarItens(ItensDoJogo.CriaBandagem());
         }
         if (Chance(40))
         {
-            sacristiaIgreja.AdicionarItens(ItensDoJogo.CriarAgua());
+            sacristiaIgreja.AdicionarItens(ItensDoJogo.CriaAgua());
         }
         if (Chance(15))
         {
-            sacristiaIgreja.AdicionarItens(ItensDoJogo.CriarKitMed());
+            sacristiaIgreja.AdicionarItens(ItensDoJogo.CriaKitMed());
         }
         if (Chance(50))
         {
-            presbiterioIgreja.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+            presbiterioIgreja.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
         }  
 
         //posto de gasolina
-        lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarAgua());
-        lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarChaveSalaDeArmas());
-        patioPosto.AdicionarItens(ItensDoJogo.CriarMapaDaCidade());
-        garagemPosto.AdicionarItens(ItensDoJogo.CriarPeDeCabra());
+        lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriaAgua());
+        lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriaChaveSalaDeArmas());
+        patioPosto.AdicionarItens(ItensDoJogo.CriaMapaDaCidade());
+        garagemPosto.AdicionarItens(ItensDoJogo.CriaPeDeCabra());
         
         if (Chance(70))
         {
-            lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarComidaEnlatada());
+            lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriaComidaEnlatada());
         }
         if (Chance(45))
         {
-            lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriarBandagem());
+            lojaConvenienciaPosto.AdicionarItens(ItensDoJogo.CriaBandagem());
         }
         if (Chance(30))
         {
-            patioPosto.AdicionarItens(ItensDoJogo.CriarSpray());
+            patioPosto.AdicionarItens(ItensDoJogo.CriaSpray());
         }
         if (Chance(50))
         {
-            garagemPosto.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+            garagemPosto.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
         }        
 
         //hospital
-        recepcaoHospital.AdicionarItens(ItensDoJogo.CriarChaveEstoqueHospital());
-        estoqueHospital.AdicionarItens(ItensDoJogo.CriarCaixaBandagens());
-        utiHospital.AdicionarItens(ItensDoJogo.CriarBandagem());
+        recepcaoHospital.AdicionarItens(ItensDoJogo.CriaChaveEstoqueHospital());
+        estoqueHospital.AdicionarItens(ItensDoJogo.CriaCaixaBandagens());
+        utiHospital.AdicionarItens(ItensDoJogo.CriaBandagem());
 
         if (Chance(65))
         {
-            utiHospital.AdicionarItens(ItensDoJogo.CriarSpray());
+            utiHospital.AdicionarItens(ItensDoJogo.CriaSpray());
         }
         if (Chance(45))
         {
-            necroterioHospital.AdicionarItens(ItensDoJogo.CriarSpray());
+            necroterioHospital.AdicionarItens(ItensDoJogo.CriaSpray());
         }
         if (Chance(40))
         {
-            utiHospital.AdicionarItens(ItensDoJogo.CriarAgua());
+            utiHospital.AdicionarItens(ItensDoJogo.CriaAgua());
         }
         if (Chance(35))
         {
-            utiHospital.AdicionarItens(ItensDoJogo.CriarMunicaoShotgun());
+            utiHospital.AdicionarItens(ItensDoJogo.CriaMunicaoShotgun());
         }
         if (Chance(40))
         {
-            recepcaoHospital.AdicionarItens(ItensDoJogo.CriarMunicaoPistola());
+            recepcaoHospital.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
         } 
     }
     public void LiberarDiarioMissaoCientista()
     {
         if (!salaDeArquivosBiblioteca.Itens.Any(i => i.tipoItem == rpgTipoItem.TipoItem.Diario))
         {
-            salaDeArquivosBiblioteca.AdicionarItens(ItensDoJogo.CriarDiario());
+            salaDeArquivosBiblioteca.AdicionarItens(ItensDoJogo.CriaDiario());
         }
     }
     private void AdicionarZombies()
@@ -586,10 +586,9 @@ public class SalasDoJogo
         }        
 
         //mercado
-        // corredoresMercado.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
-        // corredoresMercado.AdicionarZombie(ZombiesDoJogo.CriaZombieComumForte());
-        // corredoresMercado.AdicionarZombie(ZombiesDoJogo.CriaZombieJumper());
-        corredoresMercado.AdicionarZombie(ZombiesDoJogo.CriaZombieTank());
+        corredoresMercado.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
+        corredoresMercado.AdicionarZombie(ZombiesDoJogo.CriaZombieComumForte());
+        corredoresMercado.AdicionarZombie(ZombiesDoJogo.CriaZombieJumper());
 
         if(Chance(40))
         {

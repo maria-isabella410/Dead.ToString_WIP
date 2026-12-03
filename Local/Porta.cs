@@ -7,11 +7,11 @@ namespace rpgPorta;
 
 public class Porta
 {
-    public Local? LocalPertencente;
+    public Local? LocalPertencente {get; private set;}
     public Sala? SalaPertencente {get; private set;}
-    public Chave? ChaveNecessaria {get; set;}
-    public Item? ItemNecessario;
-    public Boolean Aberta {get; set;}
+    public Chave? ChaveNecessaria {get; private set;}
+    public Item? ItemNecessario {get; private set;}
+    public bool Aberta {get; private set;} = false;
 
     public Porta(Local? localpertencente, Sala? salapertencente, Chave? chavenecessaria, Item? itemnecessario)
     {
@@ -21,7 +21,7 @@ public class Porta
         this.ItemNecessario = itemnecessario;
     }
     
-    public Boolean Abrir(Chave chave)
+    public bool Abrir(Chave chave)
     {
         if(ChaveNecessaria != null)
         {
@@ -30,5 +30,9 @@ public class Porta
         }
 
         return false;
+    }
+    public void MarcarPortaAberta()
+    {
+        this.Aberta = true;
     }
 }

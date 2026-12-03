@@ -8,15 +8,15 @@ namespace rpgSala;
 
 public class Sala
 {
-    public String Nome {get; private set;}
-    public String Descricao {get; private set;}
+    public string Nome {get; private set;}
+    public string Descricao {get; private set;}
     public Local LocalPertencente {get; private set;}
     public Porta? PortaTrancada {get; private set;}
     public List<Item> Itens {get; private set;}
     public List<Npc> Npcs {get; private set;}
     public List<Zombie> Zombies {get; private set;}    
 
-    public Sala(String nome, String descricao, Local localpertencente, Porta? portatrancada)
+    public Sala(string nome, string descricao, Local localpertencente, Porta? portatrancada)
     {
         this.Nome = nome;
         this.Descricao = descricao;

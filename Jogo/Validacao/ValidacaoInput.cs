@@ -2,7 +2,7 @@ namespace rpgValidacaoInput;
 
 public class ValidacaoInput
 {
-    private Boolean ValidarInputInt(string input)
+    private bool ValidarInputInt(string input)
     {
         return int.TryParse(input, out int _);       
     }      
@@ -11,7 +11,7 @@ public class ValidacaoInput
         int.TryParse(input, out int inputTransformado);
         return inputTransformado;
     }     
-    private Boolean ValidarOpcaoEscolhida(int opcaoEscolhida, int qtdOpcoes)
+    private bool ValidarOpcaoEscolhida(int opcaoEscolhida, int qtdOpcoes)
     {
         return opcaoEscolhida >= 0 && opcaoEscolhida <= qtdOpcoes;
     }

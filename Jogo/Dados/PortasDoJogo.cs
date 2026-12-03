@@ -11,29 +11,29 @@ namespace rpgPortasDoJogo;
 
 public class PortasDoJogo
 {
-    public static Porta CriarPortaSalaDeArmas(Sala sala)
+    public static Porta CriaPortaSalaDeArmas(Sala sala)
     {
-        return new Porta(null, sala, ItensDoJogo.CriarChaveSalaDeArmas(), null);
+        return new Porta(null, sala, ItensDoJogo.CriaChaveSalaDeArmas(), null);
     }
-    public static Porta CriarPortaSalaDeAula(Sala sala)
+    public static Porta CriaPortaSalaDeAula(Sala sala)
     {
-        return new Porta(null, sala, ItensDoJogo.CriarChaveSalaDeAula(), null);
+        return new Porta(null, sala, ItensDoJogo.CriaChaveSalaDeAula(), null);
     }
-    public static Porta CriarPortaSalaArquivos(Sala sala)
+    public static Porta CriaPortaSalaArquivos(Sala sala)
     {
-        return new Porta(null, sala, ItensDoJogo.CriarChaveSalaBiblioteca(), null);
+        return new Porta(null, sala, ItensDoJogo.CriaChaveSalaBiblioteca(), null);
     }
-    public static Porta CriarPortaEstoqueHospital(Sala sala)
+    public static Porta CriaPortaEstoqueHospital(Sala sala)
     {
-        return new Porta(null, sala, ItensDoJogo.CriarChaveEstoqueHospital(), null);
+        return new Porta(null, sala, ItensDoJogo.CriaChaveEstoqueHospital(), null);
     }
-    public static Porta CriarPortaAreaExperimentos(Sala sala)
+    public static Porta CriaPortaAreaExperimentos(Sala sala)
     {
-        return new Porta(null, sala, ItensDoJogo.CriarChaveAreaExperimentos(), null);
+        return new Porta(null, sala, ItensDoJogo.CriaChaveAreaExperimentos(), null);
     }
-    public static Porta CriarPortaCasaAbandonada(Local local)
+    public static Porta CriaPortaCasaAbandonada(Local local)
     {
-        return new Porta(local, null, null, ItensDoJogo.CriarPeDeCabra());
+        return new Porta(local, null, null, ItensDoJogo.CriaPeDeCabra());
     }
 
 }

@@ -10,23 +10,23 @@ namespace rpgCombate;
 
 public class Combate
 {   
-    private Jogador Jogador {get; set;}
-    private Zombie Zombie {get; set;}
-    private Random random {get; set;}
-    private ValidacaoInput validacaoInput = new ValidacaoInput();
+    private readonly Jogador _jogador;
+    private readonly Zombie _zombie;
+    private readonly Random _random;
+    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     private InteracaoInventario interacaoInventario = null!;
 
     public Combate(Jogador jogador, Zombie zombie, Random random)
     {
-        this.Jogador = jogador;
-        this.Zombie = zombie;
-        this.random = random;
+        this._jogador = jogador;
+        this._zombie = zombie;
+        this._random = random;
     }
-    public Boolean IniciarCombate()
+    public bool IniciarCombate()
     {
-        interacaoInventario = new InteracaoInventario(Jogador);
+        this.interacaoInventario = new InteracaoInventario(_jogador);
 
-        while(Jogador.EstaVivo() && Zombie.EstaVivo())
+        while(_jogador.EstaVivo() && _zombie.EstaVivo())
         {
             bool fugiu = TurnoJogador();
 
@@ -38,11 +38,11 @@ public class Combate
 
             Thread.Sleep(300);
 
-            if (!Zombie.EstaVivo())
+            if (!_zombie.EstaVivo())
             {
-                if(Zombie.ClasseZombie == TipoZombie.Final)
+                if(_zombie.ClasseZombie == TipoZombie.Final)
                 {
-                    Jogador.MatouBoss = true;
+                    _jogador.MarcarBossDerrotado();
                     
                     Console.WriteLine("Você matou o Zombie Final!");
 
@@ -53,7 +53,7 @@ public class Combate
                 return true;
             }
 
-            TurnoZombie(Zombie);
+            TurnoZombie(_zombie);
         }
 
         return false;
@@ -68,15 +68,15 @@ public class Combate
 
     private void StatusGeral()
     {
-        Console.WriteLine($"\nJogador: [{Jogador.Vida} / {Jogador.VidaMaxima}] HP");
-        Console.WriteLine($"Zombie: [{Zombie.Vida} / {Zombie.VidaMaxima}] HP");
-        if(Jogador.ArmaEquipada != null)
+        Console.WriteLine($"\nJogador: [{_jogador.Vida} / {_jogador.VidaMaxima}] HP");
+        Console.WriteLine($"Zombie: [{_zombie.Vida} / {_zombie.VidaMaxima}] HP");
+        if(_jogador.ArmaEquipada != null)
         {
-            Console.WriteLine($"Arma equipada: {Jogador.ArmaEquipada.Nome}");
+            Console.WriteLine($"Arma equipada: {_jogador.ArmaEquipada.Nome}");
 
-            if (Jogador.ArmaEquipada.PodeRecarregar())
+            if (_jogador.ArmaEquipada.PodeRecarregar())
             {
-                Console.WriteLine($"Munição: [{Jogador.ArmaEquipada.Municao} / {Jogador.ArmaEquipada.CapacidadeMunicao}]");    
+                Console.WriteLine($"Munição: [{_jogador.ArmaEquipada.Municao} / {_jogador.ArmaEquipada.CapacidadeMunicao}]");    
             }
         }
         
@@ -86,7 +86,7 @@ public class Combate
         Console.WriteLine("\nO que quer fazer? (0 para Fugir)\n");
         Console.WriteLine("[1] Atacar");
         Console.WriteLine("[2] Abrir inventário");
-        if(Jogador.ArmaEquipada != null)
+        if(_jogador.ArmaEquipada != null)
         {
             Console.WriteLine("[3] Equipar outra arma");
             Console.WriteLine("[4] Recarregar");            
@@ -98,7 +98,7 @@ public class Combate
         Console.WriteLine("[0] Tentar fugir");
        
     }
-    private Boolean TurnoJogador()
+    private bool TurnoJogador()
     {
         bool acaoValida = false;
 
@@ -110,13 +110,13 @@ public class Combate
 
             int escolhaCombate = -1;
 
-            if(Jogador.ArmaEquipada != null)
+            if(_jogador.ArmaEquipada != null)
             {
-                escolhaCombate = validacaoInput.OpcaoValidada(4);
+                escolhaCombate = _validacaoInput.OpcaoValidada(4);
             }
             else
             {
-                escolhaCombate = validacaoInput.OpcaoValidada(3);
+                escolhaCombate = _validacaoInput.OpcaoValidada(3);
             }                        
 
             if(escolhaCombate == 0)
@@ -138,35 +138,32 @@ public class Combate
             switch(escolha)
             {
                 case opcoesMenu.Atacar:
-                    if(Jogador.ArmaEquipada == null)
+                    if(_jogador.ArmaEquipada == null)
                     {
                         Console.WriteLine("Você está sem armas equipadas! Escolha 'Equipar Arma' primeiro.");
 
                         break;
                     }
-                    if(Jogador.ArmaEquipada.PodeRecarregar() && !Jogador.ArmaEquipada.TemMunicao())
+                    if(_jogador.ArmaEquipada.PodeRecarregar() && !_jogador.ArmaEquipada.TemMunicao())
                     {
                         Console.WriteLine("A arma está sem munição! Você precisa recarregar.");
 
                         break;
                     }
 
-                    if (Jogador.ArmaEquipada.PodeRecarregar())
-                    {
-                        Jogador.ArmaEquipada.GastarMunicao();
-                    }                    
+                    if (_jogador.ArmaEquipada.PodeRecarregar()) _jogador.ArmaEquipada.GastarMunicao();              
 
-                    int danoCausado = CalcularDano(Jogador.ArmaEquipada, Jogador, Zombie);
+                    int danoCausado = CalcularDano(_jogador.ArmaEquipada, _jogador, _zombie);
 
-                    Zombie.TomarDano(danoCausado);
+                    _zombie.TomarDano(danoCausado);
 
-                    Console.WriteLine(Jogador.ArmaEquipada.ObterDescAtaque(random) + $", causando {danoCausado} de dano!\n");
+                    Console.WriteLine(_jogador.ArmaEquipada.ObterDescAtaque(_random) + $", causando {danoCausado} de dano!\n");
                     
                     acaoValida = true;
 
                     break;
                 case opcoesMenu.EquiparArma:
-                    Boolean jaTinhaArma = Jogador.ArmaEquipada != null;
+                    bool jaTinhaArma = _jogador.ArmaEquipada != null;
 
                     if(interacaoInventario.EquiparArma())
                     {
@@ -175,9 +172,9 @@ public class Combate
 
                     break;
                 case opcoesMenu.Recarregar:
-                    if(Jogador.ArmaEquipada != null && Jogador.ArmaEquipada.PodeRecarregar())
+                    if(_jogador.ArmaEquipada != null && _jogador.ArmaEquipada.PodeRecarregar())
                     {
-                        if(Jogador.ArmaEquipada.Recarregar(Jogador.Inventario)){
+                        if(_jogador.ArmaEquipada.Recarregar(_jogador.Inventario)){
                             acaoValida = true;
                         }
                     }
@@ -188,11 +185,11 @@ public class Combate
 
                     break;
                 case opcoesMenu.AbrirInventario:
-                    Boolean tinhaArmaAntesDoInventario = Jogador.ArmaEquipada != null;
+                    bool tinhaArmaAntesDoInventario = _jogador.ArmaEquipada != null;
 
                     if (interacaoInventario.AbrirInventario())
                     {
-                        Boolean equipouPrimeiraArma = !tinhaArmaAntesDoInventario && Jogador.ArmaEquipada != null;
+                        bool equipouPrimeiraArma = !tinhaArmaAntesDoInventario && _jogador.ArmaEquipada != null;
 
                         if(!equipouPrimeiraArma) acaoValida = true;
                     } 
@@ -207,11 +204,11 @@ public class Combate
     {
         int danoTomado = 0;
 
-        danoTomado = CalcularDano(null, Zombie, Jogador);
+        danoTomado = CalcularDano(null, _zombie, _jogador);
 
-        Jogador.TomarDano(danoTomado);
+        _jogador.TomarDano(danoTomado);
 
-        Console.WriteLine(zombie.ObterDescAtaque(random) + $", causando {danoTomado} de dano!");
+        Console.WriteLine(zombie.ObterDescAtaque(_random) + $", causando {danoTomado} de dano!");
     }
     private int CalcularDano(Arma? arma, SerVivo atacante, SerVivo defensor)
     {
@@ -219,13 +216,13 @@ public class Combate
 
         if(arma != null)
         {
-            int danoDaArma = random.Next(arma.Dano / 2, arma.Dano + 1);
+            int danoDaArma = _random.Next(arma.Dano / 2, arma.Dano + 1);
 
             danoBase += danoDaArma; 
         }
 
         //variabilidade de dano para nao ficar estatico
-        danoBase += random.Next(-3, 5);
+        danoBase += _random.Next(-3, 5);
         danoBase = Math.Max(1, danoBase);
 
         double reducaoPercentual = Math.Min(0.50, defensor.Defesa * 0.02);
@@ -241,9 +238,9 @@ public class Combate
     }
     private bool TentarFugir()
     {
-        int chance = 50 + Jogador.Agilidade - Zombie.Agilidade;
+        int chance = 50 + _jogador.Agilidade - _zombie.Agilidade;
         chance = Math.Clamp(chance, 10, 90);
 
-        return random.Next(100) < chance;
+        return _random.Next(100) < chance;
     }    
 }

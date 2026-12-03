@@ -1,4 +1,3 @@
-using System.Diagnostics.Metrics;
 using rpgItem;
 using rpgTipoArma;
 using rpgTipoMunicao;
@@ -16,7 +15,7 @@ public class Arma : Item
     public int? Municao {get; private set;} = null;
     private readonly List<string> DescricoesAtaque = new List<string>();
 
-    public Arma(String nome, String descricao, int dano, TipoArma tipo, TipoMunicao? tipomunicao, int? capacidademunicao, int? municao, List<string> descricoesataque) : base(nome, descricao, TipoItem.Arma)
+    public Arma(string nome, string descricao, int dano, TipoArma tipo, TipoMunicao? tipomunicao, int? capacidademunicao, int? municao, List<string> descricoesataque) : base(nome, descricao, TipoItem.Arma)
     {
         this.Dano = dano;
         this.Tipo = tipo;
@@ -31,7 +30,7 @@ public class Arma : Item
         
         return DescricoesAtaque[random.Next(DescricoesAtaque.Count)];
     }
-    public Boolean TemMunicao()
+    public bool TemMunicao()
     {
         if(Municao == 0) return false;
         else return true;
@@ -42,7 +41,7 @@ public class Arma : Item
 
         if(Municao < 0) Municao = 0;
     }
-    public Boolean Recarregar(Inventario inventario)
+    public bool Recarregar(Inventario inventario)
     {
         if(CapacidadeMunicao != null && Municao != null && TipoMunicao != null)
         {
@@ -76,7 +75,7 @@ public class Arma : Item
         }
         return false;
     }
-    public Boolean PodeRecarregar()
+    public bool PodeRecarregar()
     {
         return Tipo != TipoArma.Faca;
     }

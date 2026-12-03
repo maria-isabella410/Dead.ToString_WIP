@@ -4,7 +4,7 @@ using rpgValidacaoInput;
 
 namespace rpgMenuPrincipal;
 
-public enum opcoesMenu
+public enum OpcoesMenu
 {
     Explorar = 1,
     AbrirMapa = 2,
@@ -15,14 +15,14 @@ public enum opcoesMenu
 }
 public class MenuPrincipal
 {
-    private Jogador jogador;
-    private Mapa mapa;
-    private ValidacaoInput validacaoInput = new ValidacaoInput();
+    private readonly Jogador _jogador;
+    private readonly Mapa _mapa;
+    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     
     public MenuPrincipal(Jogador jogador, Mapa mapa)
     {
-        this.jogador = jogador;
-        this.mapa = mapa;
+        this._jogador = jogador;
+        this._mapa = mapa;
     }
     public void MostrarMenuPrincipal()
     {
@@ -34,16 +34,16 @@ public class MenuPrincipal
         Console.WriteLine("[5] Ir para outro local");
         Console.WriteLine("[0] Encerrar jogo (GAME OVER)");
     }
-    public opcoesMenu ReceberOpcao()
+    public OpcoesMenu ReceberOpcao()
     {
-        int opcao = validacaoInput.OpcaoValidada(5);
+        int opcao = _validacaoInput.OpcaoValidada(5);
 
-        return (opcoesMenu)opcao;
+        return (OpcoesMenu)opcao;
     }
     public void AbrirMapa()
     {
-        if (!jogador.ContemMapa) Console.WriteLine("Você não tem o mapa da cidade!");
-        else mapa.MostrarMapa();
+        if (!_jogador.ContemMapa) Console.WriteLine("Você não tem o mapa da cidade!");
+        else _mapa.MostrarMapa();
 
     }
 }

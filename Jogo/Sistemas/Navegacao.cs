@@ -12,21 +12,21 @@ namespace rpgNavegacao;
 
 public class Navegacao
 {
-    private Jogador jogador;
-    private Random random;
-    private ValidacaoInput validacaoInput = new ValidacaoInput();
+    private readonly Jogador _jogador;
+    private readonly Random _random;
+    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     private Exploracao exploracao = null!;
     
     public Navegacao(Jogador jogador, Random random)
     {
-        this.jogador = jogador;
-        this.random = random;
+        this._jogador = jogador;
+        this._random = random;
     }
     public void DefinirExploracao(Exploracao exploracao)
     {
         this.exploracao = exploracao;
     }
-    private enum opcoesDirecao
+    private enum OpcoesDirecao
     {
         Norte = 'N',
         Leste = 'L',
@@ -36,9 +36,9 @@ public class Navegacao
     }
     public void MostrarDirecoes(Local local)
     {
-        Console.WriteLine($"Para onde deseja ir? (Local atual: {jogador.LocalAtual.Nome})\n");
+        Console.WriteLine($"Para onde deseja ir? (Local atual: {_jogador.LocalAtual.Nome})\n");
 
-        Boolean temMapa = jogador.ContemMapa;
+        bool temMapa = _jogador.ContemMapa;
 
         if(local.Norte != null)
         {
@@ -62,9 +62,9 @@ public class Navegacao
         }
         Console.WriteLine($"[V] Voltar");
     }    
-    public Boolean IrParaOutroLocal()
+    public bool IrParaOutroLocal()
     {
-        MostrarDirecoes(jogador.LocalAtual);
+        MostrarDirecoes(_jogador.LocalAtual);
 
         while (true)
         {
@@ -87,65 +87,65 @@ public class Navegacao
                 continue;
             }
 
-            opcoesDirecao escolhaDirecao = (opcoesDirecao)direcaoEscolhida;
+            OpcoesDirecao escolhaDirecao = (OpcoesDirecao)direcaoEscolhida;
 
             switch (escolhaDirecao)
             {
-                case opcoesDirecao.Norte:
-                    if(jogador.LocalAtual.Norte != null)
+                case OpcoesDirecao.Norte:
+                    if(_jogador.LocalAtual.Norte != null)
                     {
-                        return TentarEntrarNoLocal(jogador.LocalAtual.Norte);
+                        return TentarEntrarNoLocal(_jogador.LocalAtual.Norte);
                     }
 
                     Console.WriteLine("Não há caminho ao Norte.\n");
 
                     break;
-                case opcoesDirecao.Leste:
-                    if(jogador.LocalAtual.Leste != null)
+                case OpcoesDirecao.Leste:
+                    if(_jogador.LocalAtual.Leste != null)
                     {
-                        return TentarEntrarNoLocal(jogador.LocalAtual.Leste);
+                        return TentarEntrarNoLocal(_jogador.LocalAtual.Leste);
                     }
 
                     Console.WriteLine("Não há caminho ao Leste.\n");
 
                     break;                    
-                case opcoesDirecao.Oeste:
-                    if(jogador.LocalAtual.Oeste != null)
+                case OpcoesDirecao.Oeste:
+                    if(_jogador.LocalAtual.Oeste != null)
                     {
-                        return TentarEntrarNoLocal(jogador.LocalAtual.Oeste);
+                        return TentarEntrarNoLocal(_jogador.LocalAtual.Oeste);
                     }
                     Console.WriteLine("Não há caminho ao Oeste.\n");
 
                     break;
-                case opcoesDirecao.Sul:
-                    if(jogador.LocalAtual.Sul != null)
+                case OpcoesDirecao.Sul:
+                    if(_jogador.LocalAtual.Sul != null)
                     {
-                        return TentarEntrarNoLocal(jogador.LocalAtual.Sul);
+                        return TentarEntrarNoLocal(_jogador.LocalAtual.Sul);
                     }
                     Console.WriteLine("Não há caminho ao Sul.\n");
 
                     break;                
-                case opcoesDirecao.Voltar:
+                case OpcoesDirecao.Voltar:
                     Console.WriteLine("Você decidiu permanecer no local atual.");
                     return true;
             }
         }
     } 
-    private Boolean TentarEntrarNoLocal(Local destino)
+    private bool TentarEntrarNoLocal(Local destino)
     {
         Porta? portaDoLocal = destino.PortaTrancada;
 
         if (portaDoLocal != null && portaDoLocal.ItemNecessario != null && !portaDoLocal.Aberta)
         {
-            var itens = jogador.Inventario.ListarItens();
-            Boolean abriu = false;
+            var itens = _jogador.Inventario.ListarItens();
+            bool abriu = false;
 
             foreach(Item item in itens)
             {
                 if(item.tipoItem == portaDoLocal.ItemNecessario.tipoItem)
                 {
-                    portaDoLocal.Aberta = true;
-                    destino.PortaAberta = true;
+                    portaDoLocal.MarcarPortaAberta();
+                    destino.MarcarPortaAberta();
                     abriu = true;
 
                     Console.WriteLine($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}.\n");
@@ -162,16 +162,16 @@ public class Navegacao
             }
         }
 
-        jogador.LocalAtual = destino;
+        _jogador.LocalAtual = destino;
 
-        jogador.SalaAtual = null;
+        _jogador.SalaAtual = null;
 
-        jogador.LocalAtual.FoiVisitado = true;
+        _jogador.LocalAtual.MarcarLocalVisitado();
 
-        Console.WriteLine($"Agora, você está em: < {jogador.LocalAtual.Nome} >");
-        Console.WriteLine($"< {jogador.LocalAtual.Descricao} >");
+        Console.WriteLine($"Agora, você está em: < {_jogador.LocalAtual.Nome} >");
+        Console.WriteLine($"< {_jogador.LocalAtual.Descricao} >");
 
-        if (jogador.LocalAtual.Salas.Count > 0)
+        if (_jogador.LocalAtual.Salas.Count > 0)
         {
             return exploracao.Explorar();
         }
@@ -180,15 +180,15 @@ public class Navegacao
     }
     public void EscolherSala()
     {
-        if(jogador.SalaAtual != null)
+        if(_jogador.SalaAtual != null)
         {
-            Console.WriteLine($"Sala atual: {jogador.SalaAtual.Nome}");
-            Console.WriteLine($"< {jogador.SalaAtual.Descricao} >");
+            Console.WriteLine($"Sala atual: {_jogador.SalaAtual.Nome}");
+            Console.WriteLine($"< {_jogador.SalaAtual.Descricao} >");
         } 
 
         Console.WriteLine("\nPara onde deseja ir?\n");
 
-        List<Sala> salasDisponiveis = jogador.LocalAtual.Salas.Where(sala => sala != jogador.SalaAtual).ToList();
+        List<Sala> salasDisponiveis = _jogador.LocalAtual.Salas.Where(sala => sala != _jogador.SalaAtual).ToList();
 
         while (true)
         {        
@@ -207,7 +207,7 @@ public class Navegacao
             }
             Console.WriteLine("[0] Voltar");            
 
-            int escolhaSala = validacaoInput.OpcaoValidada(salasDisponiveis.Count);            
+            int escolhaSala = _validacaoInput.OpcaoValidada(salasDisponiveis.Count);            
 
             if(escolhaSala == 0)
             {
@@ -222,7 +222,7 @@ public class Navegacao
 
                 bool ehPortaSalaDeArmas = salaEscolhida.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase) || (portaAtual.SalaPertencente?.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase) ?? false);
 
-                if (ehPortaSalaDeArmas && jogador.MissaoAtual?.Id == rpgMissao.IdMissao.Policial)
+                if (ehPortaSalaDeArmas && _jogador.MissaoAtual?.Id == rpgMissao.IdMissao.Policial)
                 {
                     Console.WriteLine("Você não pode abrir essa porta, pois a chave deve ser entregue ao policial Ethan.\n");
 
@@ -235,9 +235,9 @@ public class Navegacao
                     continue;
                 }
 
-                List<Chave> chaves = jogador.Inventario.ListarChaves();
+                List<Chave> chaves = _jogador.Inventario.ListarChaves();
 
-                Boolean abriuPorta = false;
+                bool abriuPorta = false;
 
                 foreach(Chave chave in chaves)
                 {
@@ -247,9 +247,9 @@ public class Navegacao
 
                         Console.WriteLine($"Agora, você tem acesso a {salaEscolhida.Nome}.\n");
 
-                        portaAtual.Aberta = true;
+                        portaAtual.MarcarPortaAberta();
 
-                        jogador.Inventario.DescartarItem(chave);
+                        _jogador.Inventario.DescartarItem(chave);
 
                         Console.WriteLine($"{chave.Nome} foi descartada.\n");
 
@@ -267,22 +267,22 @@ public class Navegacao
                 }
             }
 
-            Boolean temChefe = salaEscolhida.Zombies.Any(z => z.ClasseZombie == TipoZombie.Final);
+            bool temChefe = salaEscolhida.Zombies.Any(z => z.ClasseZombie == TipoZombie.Final);
 
-            if (temChefe && !jogador.ConseguiuCura)
+            if (temChefe && !_jogador.TomouAntidoto)
             {
                 Console.WriteLine("Você sente que esse é o confronto final, e você ainda não possui a cura.");
                 Console.WriteLine("Se derrotar o chefão agora, a história termina aqui.\n");
                 Console.WriteLine("[1] Entrar mesmo assim");
                 Console.WriteLine("[0] Voltar");
 
-                if (validacaoInput.OpcaoValidada(1) == 0) continue;
+                if (_validacaoInput.OpcaoValidada(1) == 0) continue;
             }
 
-            jogador.SalaAtual = salaEscolhida;
+            _jogador.SalaAtual = salaEscolhida;
 
-            Console.WriteLine($"Agora, você está em: < {jogador.SalaAtual.Nome} >");
-            Console.WriteLine($"< {jogador.SalaAtual.Descricao} >");                
+            Console.WriteLine($"Agora, você está em: < {_jogador.SalaAtual.Nome} >");
+            Console.WriteLine($"< {_jogador.SalaAtual.Descricao} >");                
         
             break;
         }                 

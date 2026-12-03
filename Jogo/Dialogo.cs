@@ -2,18 +2,18 @@ namespace rpgDialogo;
 
 public class Dialogo
 {
-    public String Saudacao {get; private set;}
-    public String Cumprimento {get; private set;}
-    public String? Introducao {get; private set;}
-    public String Historia {get; private set;}
-    public String? HistoriaContinuacao {get; private set;}
-    public String? Missao {get; private set;}
-    public String? DespedidaMissaoAceitada {get; private set;}
-    public String? DespedidaMissaoRecusada {get; private set;}
-    public String? AgradecimentoMissao {get; private set;}
-    public String? MissaoConcluida {get; private set;}
+    public string Saudacao {get; private set;}
+    public string Cumprimento {get; private set;}
+    public string? Introducao {get; private set;}
+    public string Historia {get; private set;}
+    public string? HistoriaContinuacao {get; private set;}
+    public string? Missao {get; private set;}
+    public string? DespedidaMissaoAceitada {get; private set;}
+    public string? DespedidaMissaoRecusada {get; private set;}
+    public string? AgradecimentoMissao {get; private set;}
+    public string? MissaoConcluida {get; private set;}
 
-    public Dialogo(String saudacao, String cumprimento, String? introducao, String historia, String? historiacontinuacao, String? missao, String? despedidamissaoaceitada, String? despedidamissaorecusada, String? agrecimentomissao, String? missaococluida)
+    public Dialogo(string saudacao, string cumprimento, string? introducao, string historia, string? historiacontinuacao, string? missao, string? despedidamissaoaceitada, string? despedidamissaorecusada, string? agrecimentomissao, string? missaococluida)
     {
         this.Saudacao = saudacao;
         this.Cumprimento = cumprimento;

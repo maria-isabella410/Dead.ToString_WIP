@@ -8,9 +8,9 @@ namespace rpgLocal;
 
 public class Local
 {
-    public String Nome {get; private set;}
-    public String Descricao {get; private set;}
-    public Boolean FoiVisitado { get; set; } = false;
+    public string Nome {get; private set;}
+    public string Descricao {get; private set;}
+    public bool FoiVisitado { get; private set; } = false;
     public Local? Norte {get; set;}
     public Local? Sul {get; set;}
     public Local? Leste {get; set;}
@@ -19,10 +19,10 @@ public class Local
     public List<Item> Itens {get; private set;}
     public List<Npc> Npcs {get; private set;}
     public List<Zombie> Zombies {get; private set;}
-    public Porta? PortaTrancada;
-    public Boolean PortaAberta = false;
+    public Porta? PortaTrancada {get; private set;}
+    public bool PortaAberta {get; private set;} = false;
 
-    public Local(String nome, String descricao, Porta? portatrancada)
+    public Local(string nome, string descricao, Porta? portatrancada)
     {
         this.Nome = nome;
         this.Descricao = descricao;
@@ -33,7 +33,18 @@ public class Local
         Zombies = new List<Zombie>();
         Salas = new List<Sala>();
     }
-
+    public void MarcarLocalVisitado()
+    {
+        this.FoiVisitado = true;
+    }
+    public void AdicionarPortaTrancada(Porta porta)
+    {
+        this.PortaTrancada = porta;
+    }
+    public void MarcarPortaAberta()
+    {
+        this.PortaAberta = true;
+    }
     public void AdicionarItens(Item item)
     {
         Itens.Add(item);

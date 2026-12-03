@@ -6,27 +6,27 @@ namespace rpgGerenciadorMissoes;
 
 public class GerenciadorMissoes
 {
-    private Jogador jogador;
+    private readonly Jogador _jogador;
 
     public GerenciadorMissoes(Jogador jogador)
     {
-        this.jogador = jogador;
+        this._jogador = jogador;
     }
-    public Boolean AtualizarMissao()
+    public bool AtualizarMissao()
     {
-        if(jogador.MissaoAtual == null) return false;
+        if(_jogador.MissaoAtual == null) return false;
 
-        if (!Missao.MissaoConcluida(jogador)) return false;
+        if (!Missao.MissaoConcluida(_jogador)) return false;
 
-        Missao missao = jogador.MissaoAtual;
+        Missao missao = _jogador.MissaoAtual;
 
-        Boolean missaoPossuiItemNecessario = missao.ItemNecessario != null;
+        bool missaoPossuiItemNecessario = missao.ItemNecessario != null;
 
-        Boolean possuiItemNecessario = missaoPossuiItemNecessario && jogador.Inventario.ListarItens().Any(item => item.Nome == missao.ItemNecessario!.Nome);
+        bool possuiItemNecessario = missaoPossuiItemNecessario && _jogador.Inventario.ListarItens().Any(item => item.Nome == missao.ItemNecessario!.Nome);
 
         if(missao.Recompensa != null)
         {
-            Boolean inventarioCheio = jogador.Inventario.EspacosOcupados >= jogador.Inventario.Capacidade;
+            bool inventarioCheio = _jogador.Inventario.EspacosOcupados >= _jogador.Inventario.Capacidade;
 
             if(inventarioCheio && !possuiItemNecessario)
             {
@@ -38,7 +38,7 @@ public class GerenciadorMissoes
 
         if (possuiItemNecessario)
         {
-            jogador.Inventario.DescartarItemPorNome(missao.ItemNecessario!.Nome);
+            _jogador.Inventario.DescartarItemPorNome(missao.ItemNecessario!.Nome);
         }
 
         return true;
@@ -48,7 +48,7 @@ public class GerenciadorMissoes
     {
         if(missao.Recompensa != null)
         {
-            jogador.Inventario.GuardarItem(missao.Recompensa, jogador);
+            _jogador.Inventario.GuardarItem(missao.Recompensa, _jogador);
 
             if(missao.Recompensa.tipoItem == TipoItem.ConsumivelAntidoto)
             {
@@ -63,11 +63,11 @@ public class GerenciadorMissoes
         {
             Console.WriteLine("\nMissão concluída! A Enfermeira Grace irá tratar seus ferimentos.");
 
-            jogador.Vida = jogador.VidaMaxima;
+            _jogador.MaximizarVida();
 
             Console.WriteLine("\nApós uma sessão de cuidados, você se sente muito melhor.");
             
-            Console.WriteLine($"\nHP: [{jogador.Vida} / {jogador.VidaMaxima}]");
+            Console.WriteLine($"\nHP: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
         }
     }
 }

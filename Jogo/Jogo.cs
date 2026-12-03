@@ -11,7 +11,7 @@ namespace rpgJogo;
 public class Jogo
 {
     private Jogador Jogador = null!;
-    private Boolean emExecucao; 
+    private bool emExecucao; 
     private Mapa Mapa = null!;
     private Random random = new Random();
     private MenuPrincipal menuPrincipal = null!;
@@ -25,7 +25,7 @@ public class Jogo
 
         Mapa = new Mapa(random);
 
-        Console.WriteLine("\nOlá, jogador! Seja bem-vindo(a) ao << Dead.ToString() >> !");
+        Console.WriteLine("\nOlá, jogador! Seja bem-vindo(a) ao << Dead.Tostring() >> !");
         Console.WriteLine("Durante essa jornada, qual será seu nome?\n");
 
         string nomeJogador;
@@ -80,34 +80,34 @@ public class Jogo
 
             menuPrincipal.MostrarMenuPrincipal();
 
-            opcoesMenu escolha = menuPrincipal.ReceberOpcao();
+            OpcoesMenu escolha = menuPrincipal.ReceberOpcao();
 
             switch (escolha)
             {
-                case opcoesMenu.Explorar:
-                    Boolean jogadorVivo = exploracao.Explorar();
+                case OpcoesMenu.Explorar:
+                    bool jogadorVivo = exploracao.Explorar();
 
                     if (!jogadorVivo || Jogador.MatouBoss) emExecucao = false;
     
                 break;
 
-                case opcoesMenu.AbrirMapa:
+                case OpcoesMenu.AbrirMapa:
                     menuPrincipal.AbrirMapa();
                 break;
                     
-                case opcoesMenu.AbrirInventario:
+                case OpcoesMenu.AbrirInventario:
                     interacaoInventario.AbrirInventario();
                 break;
 
-                case opcoesMenu.VerificarStatus:
-                    statusDisplay.MostrarStatus(Jogador);
+                case OpcoesMenu.VerificarStatus:
+                    statusDisplay.MostrarStatus();
                 break;
 
-                case opcoesMenu.IrParaOutroLocal:
+                case OpcoesMenu.IrParaOutroLocal:
                     if (!navegacao.IrParaOutroLocal() || Jogador.MatouBoss) emExecucao = false;
                 break;
 
-                case opcoesMenu.EncerrarJogo:
+                case OpcoesMenu.EncerrarJogo:
                     emExecucao = false;
                 break;         
             }
@@ -135,13 +135,13 @@ public class Jogo
             Console.WriteLine("\nVocê não sobreviveu...\n");
             Console.WriteLine("[ GAME OVER ]");
         }
-        else if(Jogador.MatouBoss && Jogador.ConseguiuCura)
+        else if(Jogador.MatouBoss && Jogador.TomouAntidoto)
         {
-            Console.WriteLine("\nParabéns! Você concluiu o jogo pelo final bom.\n\nVocê conseguiu a cura e tem uma nova expectativa de vida.\n\nAos poucos, conforme o mundo vai se ajeitando, você estará presente para testemunhar a humanidade se reerguer.\n\nVocê foi bem! Obrigada por jogar << Dead.ToString() >>!!");
+            Console.WriteLine("\nParabéns! Você concluiu o jogo pelo final bom.\n\nVocê conseguiu a cura e tem uma nova expectativa de vida.\n\nAos poucos, conforme o mundo vai se ajeitando, você estará presente para testemunhar a humanidade se reerguer.\n\nVocê foi bem! Obrigada por jogar << Dead.Tostring() >>!!");
         }
-        else if(Jogador.MatouBoss && !Jogador.ConseguiuCura)
+        else if(Jogador.MatouBoss && !Jogador.TomouAntidoto)
         {
-            Console.WriteLine("\nVocê conseguiu derrotar o chefão... mas será que foi o suficiente?\n\nSem uma cura, não há esperança de dias melhores.\n\nEspero que você sobreviva ao menos mais alguns dias.\n\nÉ como dizem, certo? Um dia após o outro...\n\nObrigada por jogar << Dead.ToString() >>!!");
+            Console.WriteLine("\nVocê conseguiu derrotar o chefão... mas será que foi o suficiente?\n\nSem uma cura, não há esperança de dias melhores.\n\nEspero que você sobreviva ao menos mais alguns dias.\n\nÉ como dizem, certo? Um dia após o outro...\n\nObrigada por jogar << Dead.Tostring() >>!!");
         }
 
         Console.WriteLine("\nJogo finalizado...\n");

@@ -9,20 +9,20 @@ namespace rpgInteracaoInventario;
 
 public class InteracaoInventario
 {
-    private Jogador jogador;
+    private readonly Jogador _jogador;
     private MenuInventario menuInventario;
-    private ValidacaoInput validacaoInput = new ValidacaoInput();
+    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
 
     public InteracaoInventario(Jogador jogador)
     {
-        this.jogador = jogador;
+        this._jogador = jogador;
         menuInventario = new MenuInventario(jogador);
     }
-    public Boolean EquiparArma()
+    public bool EquiparArma()
     {
         while (true)
         {                                   
-            List<Arma> armas = jogador.Inventario.ListarArmas();
+            List<Arma> armas = _jogador.Inventario.ListarArmas();
 
             if(armas.Count == 0)
             {
@@ -31,9 +31,9 @@ public class InteracaoInventario
                 return false;
             }
 
-            if(jogador.ArmaEquipada != null)
+            if(_jogador.ArmaEquipada != null)
             {
-                Boolean mesmaArmaEquipada = armas.Contains(jogador.ArmaEquipada);
+                bool mesmaArmaEquipada = armas.Contains(_jogador.ArmaEquipada);
                 if(mesmaArmaEquipada && armas.Count == 1)
                 {
                     Console.WriteLine("Sua única arma já está equipada!");
@@ -49,16 +49,16 @@ public class InteracaoInventario
 
             Console.WriteLine("\nQual arma deseja equipar? (0 para Voltar)");
 
-            int opcaoArma = validacaoInput.OpcaoValidada(armas.Count);
+            int opcaoArma = _validacaoInput.OpcaoValidada(armas.Count);
 
             if(opcaoArma == 0)
             {
                 return false;
             }
 
-            if(jogador.ArmaEquipada != null)
+            if(_jogador.ArmaEquipada != null)
             {
-                if(armas[opcaoArma - 1] == jogador.ArmaEquipada)
+                if(armas[opcaoArma - 1] == _jogador.ArmaEquipada)
                 {
                     Console.WriteLine("Essa arma já está equipada!");
 
@@ -66,22 +66,22 @@ public class InteracaoInventario
                 }
             }            
 
-            jogador.Inventario.EquiparArma(armas[opcaoArma - 1], jogador);
+            _jogador.Inventario.EquiparArma(armas[opcaoArma - 1], _jogador);
 
-            if(jogador.ArmaEquipada != null)
+            if(_jogador.ArmaEquipada != null)
             {
                 return true;
             }             
         }
 
     }
-    public Boolean AbrirInventario()
+    public bool AbrirInventario()
     {
         while (true)
         {   
-            var itens = jogador.Inventario.ListarItens(); 
+            var itens = _jogador.Inventario.ListarItens(); 
 
-            Console.WriteLine($"Inventário: [{jogador.Inventario.EspacosOcupados} / {jogador.Inventario.Capacidade}]\n");
+            Console.WriteLine($"Inventário: [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]\n");
 
             if(itens.Count == 0)
             {
@@ -97,7 +97,7 @@ public class InteracaoInventario
 
             menuInventario.MostrarMenuInventario();
 
-            opcoesInventario escolha = menuInventario.ReceberOpcao();
+            OpcoesInventario escolha = menuInventario.ReceberOpcao();
             
             if(escolha == 0)
             {
@@ -106,7 +106,7 @@ public class InteracaoInventario
 
             switch (escolha)
             {
-                case opcoesInventario.InspecionarItem:
+                case OpcoesInventario.InspecionarItem:
                     for(int i = 0; i < itens.Count; i++)
                     {
                         Console.WriteLine($"— {i + 1} — {itens[i].Nome}");
@@ -114,18 +114,18 @@ public class InteracaoInventario
 
                     Console.WriteLine("\nQual item deseja inspecionar? (0 para Voltar)");
 
-                    int idInspecao = validacaoInput.OpcaoValidada(itens.Count);
+                    int idInspecao = _validacaoInput.OpcaoValidada(itens.Count);
 
                     if(idInspecao == 0)
                     {
                         break;
                     }
 
-                    jogador.Inventario.InspecionarItem(itens[idInspecao - 1]);
+                    _jogador.Inventario.InspecionarItem(itens[idInspecao - 1]);
 
                     break;
-                case opcoesInventario.ConsumirItem:
-                    List<Consumivel> consumiveis = jogador.Inventario.ListarConsumiveis();
+                case OpcoesInventario.ConsumirItem:
+                    List<Consumivel> consumiveis = _jogador.Inventario.ListarConsumiveis();
                     
                     if(consumiveis.Count == 0)
                     {
@@ -134,7 +134,7 @@ public class InteracaoInventario
                         break;
                     }
                     
-                    Boolean contemAntidoto = false;
+                    bool contemAntidoto = false;
 
                     foreach(Consumivel consumivel in consumiveis)
                     {
@@ -144,14 +144,14 @@ public class InteracaoInventario
                         }
                     }
 
-                    if (jogador.Vida.Equals(jogador.VidaMaxima) && !contemAntidoto)
+                    if (_jogador.Vida == _jogador.VidaMaxima && !contemAntidoto)
                     {
                         Console.WriteLine("\nSua vida está cheia, você não precisa consumir nenhum item.");
 
                         break;
                     }
                     
-                    if (jogador.Vida.Equals(jogador.VidaMaxima) && contemAntidoto)
+                    if (_jogador.Vida == _jogador.VidaMaxima && contemAntidoto)
                     {
                         Console.WriteLine("\nSua vida está cheia, mas você ainda pode usar o antidoto.");
                     }
@@ -163,7 +163,7 @@ public class InteracaoInventario
 
                     Console.WriteLine("\nQual item deseja consumir? (0 para Voltar)");
 
-                    int escolhaConsumivel = validacaoInput.OpcaoValidada(consumiveis.Count);
+                    int escolhaConsumivel = _validacaoInput.OpcaoValidada(consumiveis.Count);
 
                     if(escolhaConsumivel == 0)
                     {
@@ -171,9 +171,9 @@ public class InteracaoInventario
                     }
 
                     Consumivel consumivelEscolhido = consumiveis[escolhaConsumivel - 1];
-                    Boolean ehAntidoto = consumivelEscolhido.tipoItem == rpgTipoItem.TipoItem.ConsumivelAntidoto;
+                    bool ehAntidoto = consumivelEscolhido.tipoItem == rpgTipoItem.TipoItem.ConsumivelAntidoto;
 
-                    if (!ehAntidoto && jogador.Vida == jogador.VidaMaxima)
+                    if (!ehAntidoto && _jogador.Vida == _jogador.VidaMaxima)
                     {
                         Console.WriteLine("\nSua vida está cheia, você não precisa consumir esse item agora.");
                         break;
@@ -181,24 +181,24 @@ public class InteracaoInventario
 
                     if (ehAntidoto)
                     {
-                        jogador.ConseguiuCura = true;
-                        jogador.VidaMaxima = 100;
-                        jogador.Vida = jogador.VidaMaxima;
+                        // _jogador.MarcarConseguiuCura();
+                        _jogador.TomarAntidoto();
+                        _jogador.MaximizarVida();
 
                         Console.WriteLine($"Você usou o {consumivelEscolhido.Nome}!");
-                        Console.WriteLine($"\nVida atual: [{jogador.Vida} / {jogador.VidaMaxima}]");
+                        Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
 
                         return true;          
                     }
 
-                    int vidaRecuperada = jogador.SeCurar(consumivelEscolhido);
-                    jogador.Inventario.DescartarItem(consumivelEscolhido);
+                    int vidaRecuperada = _jogador.SeCurar(consumivelEscolhido);
+                    _jogador.Inventario.DescartarItem(consumivelEscolhido);
 
                     Console.WriteLine($"Você consumiu: {consumivelEscolhido.Nome} (+{vidaRecuperada} HP!)");
-                    Console.WriteLine($"\nVida atual: [{jogador.Vida} / {jogador.VidaMaxima}]");
+                    Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
 
                     return true;
-                case opcoesInventario.DescartarItem:
+                case OpcoesInventario.DescartarItem:
                     for(int i = 0; i < itens.Count; i++)
                     {
                         Console.WriteLine($"— {i + 1} — {itens[i].Nome}");
@@ -206,7 +206,7 @@ public class InteracaoInventario
 
                     Console.WriteLine("\nQual item deseja descartar? (0 para Voltar)");
 
-                    int idDescarte = validacaoInput.OpcaoValidada(itens.Count);
+                    int idDescarte = _validacaoInput.OpcaoValidada(itens.Count);
 
                     if(idDescarte == 0)
                     {
@@ -215,14 +215,14 @@ public class InteracaoInventario
 
                     Item item = itens[idDescarte - 1];
 
-                    jogador.Inventario.DescartarItem(item);
+                    _jogador.Inventario.DescartarItem(item);
 
                     Console.WriteLine($"O item {item.Nome} foi descartado!");
                     
-                    Console.WriteLine($"\nInventário: [{jogador.Inventario.EspacosOcupados} / {jogador.Inventario.Capacidade}]\n");
+                    Console.WriteLine($"\nInventário: [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]\n");
 
                     return false;
-                case opcoesInventario.EquiparArma:
+                case OpcoesInventario.EquiparArma:
                     if (EquiparArma())
                     {
                         return true;
@@ -230,14 +230,14 @@ public class InteracaoInventario
 
                     break;
                     
-                case opcoesInventario.DesequiparArma:
-                    if(jogador.ArmaEquipada == null)
+                case OpcoesInventario.DesequiparArma:
+                    if(_jogador.ArmaEquipada == null)
                     {
                         Console.WriteLine("Não é possível desequipar uma arma, pois você não está empunhando nenhuma.");
 
                         return false;
                     }
-                    jogador.ArmaEquipada = null;
+                    _jogador.DesequiparArma();
 
                     Console.WriteLine("Você desequipou sua arma.");
                     return true;

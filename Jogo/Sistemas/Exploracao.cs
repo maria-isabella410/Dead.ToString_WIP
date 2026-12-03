@@ -16,67 +16,64 @@ namespace rpgExploracao;
 
 public class Exploracao
 {
-    private Jogador jogador;
-    private MenuExploracao menuExploracao;
+    private readonly Jogador _jogador;
+    private readonly MenuExploracao _menuExploracao = new MenuExploracao();
     private Navegacao navegacao = null!;
-    private ValidacaoInput validacaoInput;
-    private Random random;
-    private Mapa mapa;
+    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
+    private readonly Random _random;
+    private readonly Mapa _mapa;
 
     public Exploracao(Jogador jogador, Random random, Mapa mapa)
     {
-        this.jogador = jogador;
-        this.random = random;
-        this.mapa = mapa;
-
-        menuExploracao = new MenuExploracao();
-        validacaoInput = new ValidacaoInput();
+        this._jogador = jogador;
+        this._random = random;
+        this._mapa = mapa;
     }
     public void DefinirNavegacao(Navegacao navegacao)
     {
         this.navegacao = navegacao;
     }
-    public Boolean Explorar()
+    public bool Explorar()
     {
         while (true)
         {
-            List<Item> itensLocal = jogador.LocalAtual.Itens;
-            List<Zombie> zombiesLocal = jogador.LocalAtual.Zombies;
-            List<Npc> npcsLocal = jogador.LocalAtual.Npcs;
+            List<Item> itensLocal = _jogador.LocalAtual.Itens;
+            List<Zombie> zombiesLocal = _jogador.LocalAtual.Zombies;
+            List<Npc> npcsLocal = _jogador.LocalAtual.Npcs;
 
-            if (jogador.SalaAtual != null) Console.WriteLine($"Sala atual: {jogador.SalaAtual.Nome}");
-            else Console.WriteLine($"Local atual: {jogador.LocalAtual.Nome}");
+            if (_jogador.SalaAtual != null) Console.WriteLine($"Sala atual: {_jogador.SalaAtual.Nome}");
+            else Console.WriteLine($"Local atual: {_jogador.LocalAtual.Nome}");
             
-            if(jogador.LocalAtual.Salas.Count != 0)
+            if(_jogador.LocalAtual.Salas.Count != 0)
             {
-                if(jogador.SalaAtual == null)
+                if(_jogador.SalaAtual == null)
                 {
-                    if (jogador.MatouBoss) return true;
+                    if (_jogador.MatouBoss) return true;
                     
                     navegacao.EscolherSala();
 
-                    if (jogador.SalaAtual == null) return true;
+                    if (_jogador.SalaAtual == null) return true;
                 }            
 
-                if(jogador.SalaAtual != null)
+                if(_jogador.SalaAtual != null)
                 {          
-                    itensLocal = jogador.SalaAtual.Itens;
-                    zombiesLocal = jogador.SalaAtual.Zombies;
-                    npcsLocal = jogador.SalaAtual.Npcs;
+                    itensLocal = _jogador.SalaAtual.Itens;
+                    zombiesLocal = _jogador.SalaAtual.Zombies;
+                    npcsLocal = _jogador.SalaAtual.Npcs;
                 }
             }    
 
             while (true)
             {           
-                menuExploracao.MostrarMenuExploracao();
+                _menuExploracao.MostrarMenuExploracao();
 
-                opcoesExplorar escolha = menuExploracao.ReceberOpcao();
+                OpcoesExplorar escolha = _menuExploracao.ReceberOpcao();
 
                 if(escolha == 0)
                 {
-                    if(jogador.LocalAtual.Salas.Count > 0)
+                    if(_jogador.LocalAtual.Salas.Count > 0)
                     {
-                        jogador.SalaAtual = null;
+                        _jogador.SalaAtual = null;
 
                         break;
                     }
@@ -85,19 +82,19 @@ public class Exploracao
                 }
                 switch (escolha)
                 {
-                    case opcoesExplorar.ProcurarItens:
+                    case OpcoesExplorar.ProcurarItens:
                         ProcurarItens(itensLocal); 
 
                         break;
-                    case opcoesExplorar.ChecarArredores:
-                        Boolean jogadorVivo = ExplorarArredores(zombiesLocal);
+                    case OpcoesExplorar.ChecarArredores:
+                        bool jogadorVivo = ExplorarArredores(zombiesLocal);
 
-                        if(jogador.MatouBoss) return true;
+                        if(_jogador.MatouBoss) return true;
 
                         if(!jogadorVivo) return false;
 
                         break;
-                    case opcoesExplorar.ProcurarSobreviventes:
+                    case OpcoesExplorar.ProcurarSobreviventes:
                         ProcurarSobreviventes(npcsLocal);
                         break;
                 }                                      
@@ -119,7 +116,7 @@ public class Exploracao
             {
                 Console.WriteLine("\nDigite o item que deseja coletar ou [0] para Voltar.");
 
-                int escolhaItemColetar = validacaoInput.OpcaoValidada(itensLocal.Count);
+                int escolhaItemColetar = _validacaoInput.OpcaoValidada(itensLocal.Count);
 
                 if(escolhaItemColetar == 0)
                 {
@@ -130,7 +127,7 @@ public class Exploracao
 
                 if(item.tipoItem == TipoItem.Mochila || item.tipoItem == TipoItem.Colete)
                 {
-                    jogador.Inventario.EquiparItem(item, jogador);
+                    _jogador.Inventario.EquiparItem(item, _jogador);
 
                     itensLocal.RemoveAt(escolhaItemColetar - 1);
 
@@ -139,14 +136,14 @@ public class Exploracao
 
                 if(item.tipoItem == TipoItem.Mapa)
                 {
-                    jogador.Inventario.EquiparItem(item, jogador);
+                    _jogador.Inventario.EquiparItem(item, _jogador);
 
                     itensLocal.RemoveAt(escolhaItemColetar - 1);
 
                     return;
                 }
 
-                bool conseguiuGuardar = jogador.Inventario.GuardarItem(item, jogador);
+                bool conseguiuGuardar = _jogador.Inventario.GuardarItem(item, _jogador);
 
                 if(conseguiuGuardar)
                 {
@@ -167,14 +164,14 @@ public class Exploracao
             Console.WriteLine("Você não encontrou nenhum item.");
         }
     }    
-    public Boolean ExplorarArredores(List<Zombie> zombiesLocal)
+    public bool ExplorarArredores(List<Zombie> zombiesLocal)
     {
         while(zombiesLocal.Count > 0)
         {
             if(zombiesLocal.Count > 0)
             {
                 var zombieNoLocal = zombiesLocal[0];
-                Boolean ehChefe = zombieNoLocal.ClasseZombie == TipoZombie.Final;
+                bool ehChefe = zombieNoLocal.ClasseZombie == TipoZombie.Final;
 
                 if(zombiesLocal.Count == 1)
                 {
@@ -190,7 +187,7 @@ public class Exploracao
                 Console.WriteLine("[1] Lutar");
                 Console.WriteLine("[0] Ignorar");
 
-                int escolhaCombate = validacaoInput.OpcaoValidada(1);
+                int escolhaCombate = _validacaoInput.OpcaoValidada(1);
 
                 if(escolhaCombate == 0)
                 {
@@ -206,10 +203,10 @@ public class Exploracao
                     return true; 
                 }
 
-                Combate combate = new Combate(jogador, zombieNoLocal, random);
-                Boolean jogadorVivo = combate.IniciarCombate();
+                Combate combate = new Combate(_jogador, zombieNoLocal, _random);
+                bool jogadorVivo = combate.IniciarCombate();
 
-                if(jogador.MatouBoss)
+                if(_jogador.MatouBoss)
                 {
                     return true;
                 }
@@ -240,9 +237,9 @@ public class Exploracao
             return;
         }
         var npcNoLocal = npcsLocal[0];
-        var metodosDialogo = new MetodosDialogo(jogador, npcNoLocal, mapa);
+        var metodosDialogo = new MetodosDialogo(_jogador, npcNoLocal, _mapa);
 
-        Boolean ehCachorro = npcsLocal[0].Nome == NpcsDoJogo.CriaCachorro().Nome;
+        bool ehCachorro = npcsLocal[0].Nome == NpcsDoJogo.CriaCachorro().Nome;
 
         Console.WriteLine(npcNoLocal.DescricaoFisica);
 
@@ -251,7 +248,7 @@ public class Exploracao
             Console.WriteLine("[1] Sim");
             Console.WriteLine("[0] Não");
 
-            int escolhaConversa = validacaoInput.OpcaoValidada(1);
+            int escolhaConversa = _validacaoInput.OpcaoValidada(1);
 
             if(escolhaConversa == 0) return;
             
@@ -261,7 +258,7 @@ public class Exploracao
         }   
         else
         {
-            Boolean pegouCachorro = metodosDialogo.DialogoComCachorro();
+            bool pegouCachorro = metodosDialogo.DialogoComCachorro();
 
             if (pegouCachorro)
             {

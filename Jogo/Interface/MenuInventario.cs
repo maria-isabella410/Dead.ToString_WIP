@@ -3,7 +3,7 @@ using rpgValidacaoInput;
 
 namespace rpgMenuInventario;
 
-public enum opcoesInventario
+public enum OpcoesInventario
 {
     InspecionarItem = 1,
     ConsumirItem = 2,
@@ -13,12 +13,12 @@ public enum opcoesInventario
 } 
 public class MenuInventario
 {
-    private Jogador jogador;
-    private ValidacaoInput validacaoInput = new ValidacaoInput();
+    private readonly Jogador _jogador;
+    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
 
     public MenuInventario(Jogador jogador)
     {
-        this.jogador = jogador;
+        this._jogador = jogador;
     }
     public void MostrarMenuInventario()
     {      
@@ -26,7 +26,7 @@ public class MenuInventario
         Console.WriteLine("[1] Inspecionar item");
         Console.WriteLine("[2] Consumir item");
         Console.WriteLine("[3] Descartar item");
-        if(jogador.ArmaEquipada == null) Console.WriteLine("[4] Equipar arma");
+        if(_jogador.ArmaEquipada == null) Console.WriteLine("[4] Equipar arma");
         else
         {
             Console.WriteLine("[4] Equipar outra arma");
@@ -34,19 +34,19 @@ public class MenuInventario
         } 
         Console.WriteLine("[0] Voltar");
     }
-    public opcoesInventario ReceberOpcao()
+    public OpcoesInventario ReceberOpcao()
     {
-        if(jogador.ArmaEquipada != null)
+        if(_jogador.ArmaEquipada != null)
         {
-            int opcao = validacaoInput.OpcaoValidada(5);
+            int opcao = _validacaoInput.OpcaoValidada(5);
 
-            return (opcoesInventario)opcao;
+            return (OpcoesInventario)opcao;
         }
         else
         {
-            int opcao = validacaoInput.OpcaoValidada(4);
+            int opcao = _validacaoInput.OpcaoValidada(4);
 
-            return (opcoesInventario)opcao;
+            return (OpcoesInventario)opcao;
         }
     }
 }

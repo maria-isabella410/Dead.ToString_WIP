@@ -4,31 +4,31 @@ namespace rpgStatusDisplay;
 
 public class StatusDisplay
 {
-    private Jogador jogador;
+    private readonly Jogador _jogador;
 
     public StatusDisplay(Jogador jogador)
     {
-        this.jogador = jogador;
+        this._jogador = jogador;
     }
-    public void MostrarStatus(Jogador jogador)
+    public void MostrarStatus()
     {
-        string textoMissoesConcluidas = jogador.MissoesConcluidas.Count == 0 ? "Não há missões concluídas" : string.Join(", ", jogador.MissoesConcluidas.Select(missao => $"< {missao.NomeDaMissao} >"));
+        string textoMissoesConcluidas = _jogador.MissoesConcluidas.Count == 0 ? "Não há missões concluídas" : string.Join(", ", _jogador.MissoesConcluidas.Select(missao => $"< {missao.NomeDaMissao} >"));
 
-        Console.WriteLine($"Jogador: {jogador.Nome}" );
-        Console.WriteLine($"HP: [{jogador.Vida} / {jogador.VidaMaxima}]");
-        Console.WriteLine($"Ataque: {jogador.Ataque}");
-        Console.WriteLine($"Defesa: {jogador.Defesa}");
-        Console.WriteLine($"Agilidade: {jogador.Agilidade}");
-        if(jogador.MissaoAtual != null)
+        Console.WriteLine($"Jogador: {_jogador.Nome}" );
+        Console.WriteLine($"HP: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
+        Console.WriteLine($"Ataque: {_jogador.Ataque}");
+        Console.WriteLine($"Defesa: {_jogador.Defesa}");
+        Console.WriteLine($"Agilidade: {_jogador.Agilidade}");
+        if(_jogador.MissaoAtual != null)
         {
-            Console.WriteLine($"Missão atual: {jogador.MissaoAtual.NomeDaMissao}");
+            Console.WriteLine($"Missão atual: {_jogador.MissaoAtual.NomeDaMissao}");
         }
-        if(jogador.ArmaEquipada != null)
+        if(_jogador.ArmaEquipada != null)
         {
-            Console.WriteLine($"Arma equipada: {jogador.ArmaEquipada.Nome}");
-            if(jogador.ArmaEquipada.PodeRecarregar())
+            Console.WriteLine($"Arma equipada: {_jogador.ArmaEquipada.Nome}");
+            if(_jogador.ArmaEquipada.PodeRecarregar())
             {
-                Console.WriteLine($"Munição: [{jogador.ArmaEquipada.Municao} / {jogador.ArmaEquipada.CapacidadeMunicao}]"); 
+                Console.WriteLine($"Munição: [{_jogador.ArmaEquipada.Municao} / {_jogador.ArmaEquipada.CapacidadeMunicao}]"); 
             }
         }
         Console.WriteLine($"Missões concluidas: {textoMissoesConcluidas}");  
