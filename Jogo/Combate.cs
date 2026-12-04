@@ -32,7 +32,7 @@ public class Combate
 
         if(emboscada && _jogador.EstaVivo() && _zombie.EstaVivo())
         {
-            Console.WriteLine("\nVocê não percebeu a tempo — o zombie partiu para cima primeiro!");
+            Console.WriteLine("\nVocê não percebeu a tempo — o zombie partiu para cima primeiro!\n");
 
             TurnoZombie(_zombie);
         }
@@ -67,10 +67,10 @@ public class Combate
                 {
                     bool guardou = _jogador.Inventario.GuardarItem(loot, _jogador);
 
-                    if(guardou) Console.WriteLine($"O zombie deixou cair: [{loot.Nome}] (adicionado ao inventário)");
+                    if(guardou) Console.WriteLine($"\nO zombie deixou cair: [{loot.Nome}] (adicionado ao inventário)");
                     else
                     {
-                        Console.WriteLine($"O zombie deixou cair [{loot.Nome}], mas seu inventário está cheio. O item continua no chão.");
+                        Console.WriteLine($"\nO zombie deixou cair [{loot.Nome}], mas seu inventário está cheio. O item continua no chão.");
 
                         if(_jogador.SalaAtual != null) _mapa.AdicionarLootNaSala(loot, _jogador.SalaAtual);
                         else _mapa.AdicionarLootNoLocal(loot, _jogador.LocalAtual);
@@ -95,7 +95,7 @@ public class Combate
 
     private void StatusGeral()
     {
-        Console.WriteLine($"\nJogador: [{_jogador.Vida} / {_jogador.VidaMaxima}] HP");
+        Console.WriteLine($"Jogador: [{_jogador.Vida} / {_jogador.VidaMaxima}] HP");
         Console.WriteLine($"Zombie: [{_zombie.Vida} / {_zombie.VidaMaxima}] HP");
         if(_jogador.ArmaEquipada != null)
         {
@@ -167,13 +167,13 @@ public class Combate
                 case opcoesMenu.Atacar:
                     if(_jogador.ArmaEquipada == null)
                     {
-                        Console.WriteLine("Você está sem armas equipadas! Escolha 'Equipar Arma' primeiro.");
+                        Console.WriteLine("Você está sem armas equipadas! Escolha 'Equipar Arma' primeiro.\n");
 
                         break;
                     }
                     if(_jogador.ArmaEquipada.PodeRecarregar() && !_jogador.ArmaEquipada.TemMunicao())
                     {
-                        Console.WriteLine("A arma está sem munição! Você precisa recarregar.");
+                        Console.WriteLine("A arma está sem munição! Você precisa recarregar.\n");
 
                         break;
                     }
@@ -207,7 +207,7 @@ public class Combate
                     }
                     else
                     {
-                        Console.WriteLine("Não é possível recarregar!");
+                        Console.WriteLine("Não é possível recarregar!\n");
                     }
 
                     break;
@@ -235,7 +235,7 @@ public class Combate
 
         _jogador.TomarDano(danoTomado);
 
-        Console.WriteLine(zombie.ObterDescAtaque(_random) + $", causando {danoTomado} de dano!");
+        Console.WriteLine(zombie.ObterDescAtaque(_random) + $", causando {danoTomado} de dano!\n");
     }
     private int CalcularDano(Arma? arma, SerVivo atacante, SerVivo defensor)
     {

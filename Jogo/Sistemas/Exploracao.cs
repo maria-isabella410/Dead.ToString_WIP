@@ -192,6 +192,8 @@ public class Exploracao
                 {
                     Console.WriteLine(zombieNoLocal.DescricaoFisica);
 
+                    Console.WriteLine("\nO que você quer fazer?\n");
+
                     Console.WriteLine("[1] Lutar");
                     Console.WriteLine("[0] Ignorar");
 
@@ -206,7 +208,7 @@ public class Exploracao
                 }
                 else
                 {
-                    Console.WriteLine("EMBOSCADA!\n");
+                    Console.WriteLine("[ EMBOSCADA! ]\n");
                     Console.WriteLine(zombieNoLocal.DescricaoFisica);
                 }
 

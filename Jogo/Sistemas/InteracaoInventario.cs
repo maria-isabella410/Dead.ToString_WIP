@@ -36,7 +36,7 @@ public class InteracaoInventario
                 bool mesmaArmaEquipada = armas.Contains(_jogador.ArmaEquipada);
                 if(mesmaArmaEquipada && armas.Count == 1)
                 {
-                    Console.WriteLine("Sua única arma já está equipada!");
+                    Console.WriteLine("Sua única arma já está equipada!\n");
 
                     return false;
                 }
@@ -60,7 +60,7 @@ public class InteracaoInventario
             {
                 if(armas[opcaoArma - 1] == _jogador.ArmaEquipada)
                 {
-                    Console.WriteLine("Essa arma já está equipada!");
+                    Console.WriteLine("Essa arma já está equipada!\n");
 
                     return false;
                 }
@@ -85,7 +85,7 @@ public class InteracaoInventario
 
             if(itens.Count == 0)
             {
-                Console.WriteLine("Você não possui itens em seu inventário.");
+                Console.WriteLine("Você não possui itens em seu inventário.\n");
 
                 return false;
             }
@@ -129,7 +129,7 @@ public class InteracaoInventario
                     
                     if(consumiveis.Count == 0)
                     {
-                        Console.WriteLine("\nVocê não possui nenhum consumível em seu inventário.");
+                        Console.WriteLine("\nVocê não possui nenhum consumível em seu inventário.\n");
                         
                         break;
                     }
@@ -146,14 +146,14 @@ public class InteracaoInventario
 
                     if (_jogador.Vida == _jogador.VidaMaxima && !contemAntidoto)
                     {
-                        Console.WriteLine("\nSua vida está cheia, você não precisa consumir nenhum item.");
+                        Console.WriteLine("\nSua vida está cheia, você não precisa consumir nenhum item.\n");
 
                         break;
                     }
                     
                     if (_jogador.Vida == _jogador.VidaMaxima && contemAntidoto)
                     {
-                        Console.WriteLine("\nSua vida está cheia, mas você ainda pode usar o antidoto.");
+                        Console.WriteLine("\nSua vida está cheia, mas você ainda pode usar o antidoto.\n");
                     }
 
                     for(int i = 0; i < consumiveis.Count; i++)
@@ -175,7 +175,7 @@ public class InteracaoInventario
 
                     if (!ehAntidoto && _jogador.Vida == _jogador.VidaMaxima)
                     {
-                        Console.WriteLine("\nSua vida está cheia, você não precisa consumir esse item agora.");
+                        Console.WriteLine("\nSua vida está cheia, você não precisa consumir esse item agora.\n");
                         break;
                     }
 
@@ -186,7 +186,7 @@ public class InteracaoInventario
                         _jogador.MaximizarVida();
 
                         Console.WriteLine($"Você usou o {consumivelEscolhido.Nome}!");
-                        Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
+                        Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
 
                         return true;          
                     }
@@ -195,7 +195,7 @@ public class InteracaoInventario
                     _jogador.Inventario.DescartarItem(consumivelEscolhido);
 
                     Console.WriteLine($"Você consumiu: {consumivelEscolhido.Nome} (+{vidaRecuperada} HP!)");
-                    Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
+                    Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
 
                     return true;
                 case OpcoesInventario.DescartarItem:
@@ -233,13 +233,13 @@ public class InteracaoInventario
                 case OpcoesInventario.DesequiparArma:
                     if(_jogador.ArmaEquipada == null)
                     {
-                        Console.WriteLine("Não é possível desequipar uma arma, pois você não está empunhando nenhuma.");
+                        Console.WriteLine("Não é possível desequipar uma arma, pois você não está empunhando nenhuma.\n");
 
                         return false;
                     }
                     _jogador.DesequiparArma();
 
-                    Console.WriteLine("Você desequipou sua arma.");
+                    Console.WriteLine("Você desequipou sua arma.\n");
                     return true;
             }           
         }

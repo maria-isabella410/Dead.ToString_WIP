@@ -83,7 +83,7 @@ public class Inventario
     {
         _jogador.EquiparArma(arma);
 
-        Console.WriteLine($"Você equipou: {arma.Nome}");
+        Console.WriteLine($"Você equipou: {arma.Nome}\n");
     }
     public void DescartarItem(Item item)
     {

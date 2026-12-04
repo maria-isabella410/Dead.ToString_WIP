@@ -132,7 +132,7 @@ public class Jogo
     {
         if (!Jogador.EstaVivo())
         {
-            Console.WriteLine("\nVocê não sobreviveu...\n");
+            Console.WriteLine("Você não sobreviveu...\n");
             Console.WriteLine("[ GAME OVER ]");
         }
         else if(Jogador.MatouBoss && Jogador.TomouAntidoto)

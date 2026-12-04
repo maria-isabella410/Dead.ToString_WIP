@@ -52,7 +52,7 @@ public class Arma : Item
 
             if (Municao == CapacidadeMunicao)
             {
-                Console.WriteLine("\nSua arma já está cheia!");
+                Console.WriteLine("\nSua arma já está cheia!\n");
                 
                 return false;
             }
@@ -63,13 +63,13 @@ public class Arma : Item
 
             if (quantidadeObtida == 0)
             {
-                Console.WriteLine("\nVocê não possui munição compatível!");
+                Console.WriteLine("\nVocê não possui munição compatível!\n");
                 return false;
             }
             
             Municao += quantidadeObtida;
 
-            Console.WriteLine($"\nVocê recarregou sua arma! (+{quantidadeObtida} balas)");
+            Console.WriteLine($"\nVocê recarregou sua arma! (+{quantidadeObtida} balas)\n");
 
             return true;            
         }
