@@ -5,6 +5,8 @@ using rpgZombiesDoJogo;
 using rpgJogador;
 using rpgSalasDoJogo;
 using rpgPortasDoJogo;
+using rpgItem;
+using rpgSala;
 
 namespace rpgMapa;
 
@@ -201,5 +203,13 @@ public class Mapa
     public void LiberarDiarioCientista()
     {
         salasDoJogo?.LiberarDiarioMissaoCientista();
+    }
+    public void AdicionarLootNoLocal(Item item, Local local)
+    {
+        local.AdicionarItens(item);
+    }
+    public void AdicionarLootNaSala(Item item, Sala sala)
+    {
+        sala.AdicionarItens(item);
     }
 }

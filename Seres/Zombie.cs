@@ -1,3 +1,5 @@
+using rpgItem;
+using rpgItensDoJogo;
 using rpgSerVivo;
 using rpgTipoZombie;
 
@@ -14,6 +16,20 @@ public class Zombie : SerVivo
         this.ClasseZombie = classezombie;
         this.Tipo = tipo;
         this.DescricoesAtaque = descricoesataque;
+    }
+
+    public Item? GerarLoot(Random random)
+    {
+        int rolagem = random.Next(100);
+
+        return ClasseZombie switch
+        {
+            TipoZombie.ComumFraco => rolagem < 60 ? ItensDoJogo.CriaAgua() : null,
+            TipoZombie.ComumForte => rolagem < 60 ? ItensDoJogo.CriaBandagem() : null,
+            TipoZombie.Jumper => rolagem < 60 ? ItensDoJogo.CriaMunicaoPistola() : null,
+            TipoZombie.Tank => rolagem < 60 ? ItensDoJogo.CriaMunicaoShotgun() : null,
+            _ => null
+        };
     }
 
     public string ObterDescAtaque(Random random)

@@ -5,6 +5,8 @@ using rpgZombie;
 using rpgInteracaoInventario;
 using rpgValidacaoInput;
 using rpgTipoZombie;
+using rpgItem;
+using rpgMapa;
 
 namespace rpgCombate;
 
@@ -13,18 +15,27 @@ public class Combate
     private readonly Jogador _jogador;
     private readonly Zombie _zombie;
     private readonly Random _random;
+    private readonly Mapa _mapa;
     private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     private InteracaoInventario interacaoInventario = null!;
 
-    public Combate(Jogador jogador, Zombie zombie, Random random)
+    public Combate(Jogador jogador, Zombie zombie, Random random, Mapa mapa)
     {
         this._jogador = jogador;
         this._zombie = zombie;
         this._random = random;
+        this._mapa = mapa;
     }
-    public bool IniciarCombate()
+    public bool IniciarCombate(bool emboscada = false)
     {
         this.interacaoInventario = new InteracaoInventario(_jogador);
+
+        if(emboscada && _jogador.EstaVivo() && _zombie.EstaVivo())
+        {
+            Console.WriteLine("\nVocê não percebeu a tempo — o zombie partiu para cima primeiro!");
+
+            TurnoZombie(_zombie);
+        }
 
         while(_jogador.EstaVivo() && _zombie.EstaVivo())
         {
@@ -49,6 +60,22 @@ public class Combate
                     return true;                
                 }
                 Console.WriteLine("Você matou o zombie!");
+
+                Item? loot = _zombie.GerarLoot(_random);
+
+                if(loot != null)
+                {
+                    bool guardou = _jogador.Inventario.GuardarItem(loot, _jogador);
+
+                    if(guardou) Console.WriteLine($"O zombie deixou cair: [{loot.Nome}] (adicionado ao inventário)");
+                    else
+                    {
+                        Console.WriteLine($"O zombie deixou cair [{loot.Nome}], mas seu inventário está cheio. O item continua no chão.");
+
+                        if(_jogador.SalaAtual != null) _mapa.AdicionarLootNaSala(loot, _jogador.SalaAtual);
+                        else _mapa.AdicionarLootNoLocal(loot, _jogador.LocalAtual);
+                    }
+                }
 
                 return true;
             }

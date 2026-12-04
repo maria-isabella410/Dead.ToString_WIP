@@ -163,7 +163,18 @@ public class Exploracao
         {
             Console.WriteLine("Você não encontrou nenhum item.");
         }
-    }    
+    }
+    private bool HouveEmboscada(Zombie zombie)
+    {
+        if(zombie.ClasseZombie == TipoZombie.Final) return false;
+
+        int diferencaAgilidade = zombie.Agilidade - _jogador.Agilidade;
+
+        //minimo 10% de chance e no maximo 45%
+        int chanceEmboscada = Math.Clamp(20 + diferencaAgilidade, 10, 45);
+
+        return _random.Next(100) < chanceEmboscada;
+    }
     public bool ExplorarArredores(List<Zombie> zombiesLocal)
     {
         while(zombiesLocal.Count > 0)
@@ -172,39 +183,35 @@ public class Exploracao
             {
                 var zombieNoLocal = zombiesLocal[0];
                 bool ehChefe = zombieNoLocal.ClasseZombie == TipoZombie.Final;
+                
+                Console.WriteLine(zombiesLocal.Count == 1 ? "Há 1 zombie aqui.\n" : $"Há {zombiesLocal.Count} zombies aqui.\n");
 
-                if(zombiesLocal.Count == 1)
+                bool emboscada = HouveEmboscada(zombieNoLocal);
+
+                if (!emboscada)
                 {
-                    Console.WriteLine("Há 1 zombie aqui.\n");
+                    Console.WriteLine(zombieNoLocal.DescricaoFisica);
+
+                    Console.WriteLine("[1] Lutar");
+                    Console.WriteLine("[0] Ignorar");
+
+                    int escolhaCombate = _validacaoInput.OpcaoValidada(1);
+
+                    if(escolhaCombate == 0)
+                    {
+                        Console.WriteLine(zombiesLocal.Count == 1 ? "Você ignorou o zombie." : "Você ignorou os zombies.");
+
+                        return true; 
+                    }                    
                 }
                 else
                 {
-                    Console.WriteLine($"Há {zombiesLocal.Count} zombies aqui.\n");
-                }            
-
-                Console.WriteLine(zombieNoLocal.DescricaoFisica);
-
-                Console.WriteLine("[1] Lutar");
-                Console.WriteLine("[0] Ignorar");
-
-                int escolhaCombate = _validacaoInput.OpcaoValidada(1);
-
-                if(escolhaCombate == 0)
-                {
-                    if(zombiesLocal.Count == 1)
-                    {
-                        Console.WriteLine("Você ignorou o zombie.");
-                    }
-                    else
-                    {
-                        Console.WriteLine("Você ignorou os zombies.");
-                    }
-
-                    return true; 
+                    Console.WriteLine("EMBOSCADA!\n");
+                    Console.WriteLine(zombieNoLocal.DescricaoFisica);
                 }
 
-                Combate combate = new Combate(_jogador, zombieNoLocal, _random);
-                bool jogadorVivo = combate.IniciarCombate();
+                Combate combate = new Combate(_jogador, zombieNoLocal, _random, _mapa);
+                bool jogadorVivo = combate.IniciarCombate(emboscada);
 
                 if(_jogador.MatouBoss)
                 {
