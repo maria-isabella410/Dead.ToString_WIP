@@ -214,6 +214,11 @@ public class MetodosDialogo
 
                             _jogador.MissoesConcluidas.Add(_jogador.MissaoAtual);
 
+                            if (gerenciadorMissoes.EhPossivelFazerAntidoto(_jogador.MissaoAtual))
+                            {
+                                Console.WriteLine("Com o diário aberto sobre a bancada, Freddie lê as anotações de Mark às pressas e aponta exatamente o que você precisa fazer.\n\nSeguindo as instruções passo a passo, você ajuda a separar os reagentes, controla o tempo de reação e ajusta as medidas exatas para evitar que a mistura se torne instável. A cada etapa concluída, o composto vai mudando de cor até finalmente se estabilizar dentro do frasco.\n\nO antídoto está pronto. Agora cabe a você decidir a hora certa de usá-lo e enfrentar o que resta lá dentro.");
+                            }
+
                             _jogador.MissaoAtual = null;
                         }
                         

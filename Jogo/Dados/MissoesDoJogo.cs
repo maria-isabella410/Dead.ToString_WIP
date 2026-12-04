@@ -7,7 +7,7 @@ public class MissoesDoJogo
 {
     public static Missao CriaMissaoPolicial()
     {
-        return new Missao(IdMissao.Policial, "'Abra a sala de armas'", "Você deve encontrar a chave da sala de armas. Provavelmente está na sala dos armários.\nEncontre a chave, traga-a para o policial Ethan e você ganhará uma arma como agradecimento.\n(Recompensa: Shotgun)", ItensDoJogo.CriaChaveSalaDeArmas(), ItensDoJogo.CriaShotgun());
+        return new Missao(IdMissao.Policial, "'Abra a sala de armas'", "Você deve encontrar a chave da sala de armas. Provavelmente está na sala dos armários. Encontre a chave, traga-a para o policial Ethan e você ganhará uma arma como agradecimento.\n(Recompensa: Shotgun)", ItensDoJogo.CriaChaveSalaDeArmas(), ItensDoJogo.CriaShotgun());
     }
     public static Missao CriaMissaoEnfermeira()
     {
@@ -15,11 +15,11 @@ public class MissoesDoJogo
     }
     public static Missao CriaMissaoCientista()
     {
-        return new Missao(IdMissao.Cientista, "'Encontre documentos perdidos'", "Você deve ir até a biblioteca e encontrar uma pasta de documentos deixada pelo cientista Freddie.\nSe trouxer o que ele precisa, ele poderá finalizar a criação do antídoto.\n(Recompensa: Imunidade ao vírus - Final bom)", ItensDoJogo.CriaDiario(), ItensDoJogo.CriaAntidoto());
+        return new Missao(IdMissao.Cientista, "'Encontre documentos perdidos'", "Você deve ir até a biblioteca e encontrar o diário de anotações do Mark, colega de Freddie.Se trouxer o que ele precisa, ele poderá finalizar a criação do antídoto.\n(Recompensa: Imunidade ao vírus)", ItensDoJogo.CriaDiario(), ItensDoJogo.CriaAntidoto());
     }
     public static Missao CriaMissaoPadre()
     {
-        return new Missao(IdMissao.Padre, "'Billy está desaparecido'", "Você deve ir até a floresta e encontrar Billy, o cachorrinho do padre John.\nSe conseguir trazê-lo bem, será recompensado com um dos suprimentos que o padre tem guardado.\n(Recompensa: Comida enlatada)", null, ItensDoJogo.CriaComidaEnlatada());
+        return new Missao(IdMissao.Padre, "'Billy está desaparecido'", "Você deve ir até a floresta e encontrar Billy, o cachorrinho do padre John. Se conseguir trazê-lo bem, será recompensado com um dos suprimentos que o padre tem guardado.\n(Recompensa: Comida enlatada)", null, ItensDoJogo.CriaComidaEnlatada());
     }
     public static Missao CriaMissaoProfessora()
     {

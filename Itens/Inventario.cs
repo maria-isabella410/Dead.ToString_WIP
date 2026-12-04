@@ -23,9 +23,18 @@ public class Inventario
     {        
         return Itens.AsReadOnly();
     }
-    public void InspecionarItem(Item item)
+    public bool InspecionarItem(Item item)
     {
-        Console.WriteLine($"\n[{item.Nome}] — {item.Descricao}\n");
+        if(item.tipoItem == rpgTipoItem.TipoItem.Diario)
+        {
+            return true;
+        } 
+        else
+        {
+            Console.WriteLine($"\n[{item.Nome}] — {item.Descricao}\n");
+            
+            return false;
+        }
     }
     public List<Arma> ListarArmas()
     {

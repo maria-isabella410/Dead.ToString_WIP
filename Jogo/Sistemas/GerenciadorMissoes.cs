@@ -30,7 +30,7 @@ public class GerenciadorMissoes
 
             if(inventarioCheio && !possuiItemNecessario)
             {
-                Console.WriteLine("Seu inventário está cheio! Libere espaço para receber sua recompensa.");
+                Console.WriteLine("\nSeu inventário está cheio! Libere espaço para receber sua recompensa.");
 
                 return false;
             }
@@ -52,7 +52,7 @@ public class GerenciadorMissoes
 
             if(missao.Recompensa.tipoItem == TipoItem.ConsumivelAntidoto)
             {
-                Console.WriteLine($"\nMissão concluída! O antidoto foi adicionado ao seu inventário. Quando se sentir pronto, sabe o que deve fazer.");
+                return;
             }
             else
             {
@@ -69,5 +69,13 @@ public class GerenciadorMissoes
             
             Console.WriteLine($"\nHP: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
         }
+    }
+    public bool EhPossivelFazerAntidoto(Missao missao)
+    {
+        if (missao.Id != IdMissao.Cientista) return false;
+
+        if (!missao.Concluida) return false;
+
+        return true;
     }
 }

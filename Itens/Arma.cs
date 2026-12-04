@@ -15,7 +15,7 @@ public class Arma : Item
     public int? Municao {get; private set;} = null;
     private readonly List<string> DescricoesAtaque = new List<string>();
 
-    public Arma(string nome, string descricao, int dano, TipoArma tipo, TipoMunicao? tipomunicao, int? capacidademunicao, int? municao, List<string> descricoesataque) : base(nome, descricao, TipoItem.Arma)
+    public Arma(string nome, string descricao, int dano, TipoArma tipo, TipoMunicao? tipomunicao, int? capacidademunicao, int? municao, List<string> descricoesataque, string? textodiario) : base(nome, descricao, TipoItem.Arma, textodiario)
     {
         this.Dano = dano;
         this.Tipo = tipo;

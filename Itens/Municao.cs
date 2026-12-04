@@ -9,7 +9,7 @@ public class Municao : Item
     public TipoMunicao TipoMunicao {get; private set;}
     public int Quantidade {get; private set;}
 
-    public Municao(string nome, string descricao, TipoMunicao tipomunicao, int quantidade) : base(nome, descricao, TipoItem.Municao)
+    public Municao(string nome, string descricao, TipoMunicao tipomunicao, int quantidade, string? textodiario) : base(nome, descricao, TipoItem.Municao, textodiario)
     {
         this.TipoMunicao = tipomunicao;
         this.Quantidade = quantidade;

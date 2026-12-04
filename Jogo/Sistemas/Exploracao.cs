@@ -40,9 +40,6 @@ public class Exploracao
             List<Item> itensLocal = _jogador.LocalAtual.Itens;
             List<Zombie> zombiesLocal = _jogador.LocalAtual.Zombies;
             List<Npc> npcsLocal = _jogador.LocalAtual.Npcs;
-
-            if (_jogador.SalaAtual != null) Console.WriteLine($"Sala atual: {_jogador.SalaAtual.Nome}");
-            else Console.WriteLine($"Local atual: {_jogador.LocalAtual.Nome}");
             
             if(_jogador.LocalAtual.Salas.Count != 0)
             {

@@ -91,7 +91,7 @@ public class SalasDoJogo
     }
     private static Sala CriaAreaExperimentosLaboratorio(Mapa mapa)
     {
-        return new Sala("Sala do laboratório", "Tubos de ensaio quebrados, centrífugas ainda ligadas e equipamentos de ponta. É aqui que o antídoto definitivo pode ser finalizado.", mapa.laboratorio, null);
+        return new Sala("Sala do laboratório", "Tubos de ensaio quebrados, centrífugas ainda ligadas e equipamentos de ponta. E ao longe, uma figura assustadora...", mapa.laboratorio, null);
     }
     //salas comuns
 

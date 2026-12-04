@@ -24,10 +24,10 @@ public class Zombie : SerVivo
 
         return ClasseZombie switch
         {
-            TipoZombie.ComumFraco => rolagem < 60 ? ItensDoJogo.CriaAgua() : null,
-            TipoZombie.ComumForte => rolagem < 60 ? ItensDoJogo.CriaBandagem() : null,
-            TipoZombie.Jumper => rolagem < 60 ? ItensDoJogo.CriaMunicaoPistola() : null,
-            TipoZombie.Tank => rolagem < 60 ? ItensDoJogo.CriaMunicaoShotgun() : null,
+            TipoZombie.ComumFraco => rolagem < 30 ? ItensDoJogo.CriaAgua() : null,
+            TipoZombie.ComumForte => rolagem < 45 ? ItensDoJogo.CriaBandagem() : null,
+            TipoZombie.Jumper => rolagem < 50 ? ItensDoJogo.CriaMunicaoPistola() : null,
+            TipoZombie.Tank => rolagem < 65 ? ItensDoJogo.CriaMunicaoShotgun() : null,
             _ => null
         };
     }

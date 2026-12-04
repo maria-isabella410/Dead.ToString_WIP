@@ -85,7 +85,7 @@ public class InteracaoInventario
 
             if(itens.Count == 0)
             {
-                Console.WriteLine("Você não possui itens em seu inventário.\n");
+                Console.WriteLine("Você não possui itens em seu inventário.");
 
                 return false;
             }
@@ -116,12 +116,21 @@ public class InteracaoInventario
 
                     int idInspecao = _validacaoInput.OpcaoValidada(itens.Count);
 
-                    if(idInspecao == 0)
+                    if(idInspecao == 0) break;
+
+                    if(_jogador.Inventario.InspecionarItem(itens[idInspecao - 1]))
                     {
+                        Console.WriteLine("[1] Ler diário");
+                        Console.WriteLine("[0] Voltar");
+
+                        int querLer = _validacaoInput.OpcaoValidada(1);
+
+                        if(querLer == 0) break;
+
+                        Console.WriteLine(itens[idInspecao - 1].TextoDiario);
+
                         break;
                     }
-
-                    _jogador.Inventario.InspecionarItem(itens[idInspecao - 1]);
 
                     break;
                 case OpcoesInventario.ConsumirItem:
@@ -172,6 +181,9 @@ public class InteracaoInventario
 
                     Consumivel consumivelEscolhido = consumiveis[escolhaConsumivel - 1];
                     bool ehAntidoto = consumivelEscolhido.tipoItem == rpgTipoItem.TipoItem.ConsumivelAntidoto;
+                    Item? antidoto = null;
+
+                    if(ehAntidoto) antidoto = consumivelEscolhido;
 
                     if (!ehAntidoto && _jogador.Vida == _jogador.VidaMaxima)
                     {
@@ -179,14 +191,15 @@ public class InteracaoInventario
                         break;
                     }
 
-                    if (ehAntidoto)
+                    if (ehAntidoto && antidoto != null)
                     {
-                        // _jogador.MarcarConseguiuCura();
                         _jogador.TomarAntidoto();
                         _jogador.MaximizarVida();
 
                         Console.WriteLine($"Você usou o {consumivelEscolhido.Nome}!");
                         Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
+
+                        _jogador.Inventario.DescartarItem(antidoto);
 
                         return true;          
                     }
