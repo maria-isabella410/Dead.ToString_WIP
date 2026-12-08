@@ -269,14 +269,19 @@ public class Navegacao
 
             bool temChefe = salaEscolhida.Zombies.Any(z => z.ClasseZombie == TipoZombie.Final);
 
-            if (temChefe && !_jogador.TomouAntidoto)
+            bool temAntidoto = _jogador.Inventario.ListarConsumiveis().Any(consumivel => consumivel.tipoItem == rpgTipoItem.TipoItem.ConsumivelAntidoto);
+
+            if (temChefe)
             {
-                Console.WriteLine("Você sente que esse é o confronto final, e você ainda não possui a cura.");
-                Console.WriteLine("Se derrotar o chefão agora, a história termina aqui.\n");
-                Console.WriteLine("[1] Entrar mesmo assim");
+                Console.WriteLine(temAntidoto ? "Você sente que esse é o confronto final. Você carrega o antídoto, mas ainda não o usou." : "Você sente que esse é o confronto final, e você ainda não possui a cura.");
+                if (!_jogador.ColeteEquipado)
+                {
+                    Console.WriteLine("\nSem um colete, essa luta será muito mais difícil.");
+                }
+                Console.WriteLine("\n[1] Entrar mesmo assim");
                 Console.WriteLine("[0] Voltar");
 
-                if (_validacaoInput.OpcaoValidada(1) == 0) continue;
+                if (_validacaoInput.OpcaoValidada(1) == 0) continue;                
             }
 
             _jogador.SalaAtual = salaEscolhida;

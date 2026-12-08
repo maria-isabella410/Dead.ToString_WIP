@@ -25,7 +25,8 @@ public class Jogo
 
         Mapa = new Mapa(random);
 
-        Console.WriteLine("\nOlá, jogador! Seja bem-vindo(a) ao << Dead.Tostring() >> !");
+        Console.WriteLine("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
+        Console.WriteLine("Olá, jogador! Seja bem-vindo(a) ao << Dead.Tostring() >> !\n");
         Console.WriteLine("Durante essa jornada, qual será seu nome?\n");
 
         string nomeJogador;

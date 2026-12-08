@@ -33,6 +33,10 @@ public class Jogador : Pessoa
         this.LocalAtual = localatual;
         this.SalaAtual = salaatual;
     }
+    public void AumentarVidaMaxima(int valor)
+    {
+        this.VidaMaxima += valor;
+    }
     public void MaximizarVida()
     {
         this.Vida = VidaMaxima;

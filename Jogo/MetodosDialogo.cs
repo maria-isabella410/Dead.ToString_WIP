@@ -35,7 +35,7 @@ public class MetodosDialogo
 
         if(respostaPegarBilly == 0) return false;
 
-        Console.WriteLine("Billy fica feliz ao estar no seu colo.");
+        Console.WriteLine("Billy fica feliz ao estar no seu colo. Você decide levá-lo de volta para o padre John.");
 
         _jogador.MarcarBillyEncontrado();
 

@@ -14,9 +14,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\Dead.ToString().csproj",
-      "projectName": "Dead.ToString()",
-      "projectPath": "C:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\Dead.ToString().csproj",
+      "projectUniqueName": "C:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\Dead.ToString.csproj",
+      "projectName": "Dead.ToString",
+      "projectPath": "C:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\Dead.ToString.csproj",
       "packagesPath": "C:\\Users\\maria.franca\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\maria.franca\\Documents\\GitHub\\WIP--RPG_Zombies\\obj\\",
       "projectStyle": "PackageReference",

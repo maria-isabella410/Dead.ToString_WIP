@@ -194,10 +194,14 @@ public class InteracaoInventario
 
                     if (ehAntidoto && antidoto != null)
                     {
+                        int vidaMaximaAnterior = _jogador.VidaMaxima;
+                        
                         _jogador.TomarAntidoto();
+                        _jogador.AumentarVidaMaxima(30);
                         _jogador.MaximizarVida();
 
-                        Console.WriteLine($"Você usou o {consumivelEscolhido.Nome}!");
+                        Console.WriteLine("Você injeta o antídoto. Um calor percorre seu corpo, a febre some e você sente que agora é imune.");
+                        Console.WriteLine($"\nVida máxima: [{vidaMaximaAnterior}] -> [{_jogador.VidaMaxima}]");
                         Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
 
                         _jogador.Inventario.DescartarItem(antidoto);
@@ -226,8 +230,20 @@ public class InteracaoInventario
                     {
                         break;
                     }
-
+                    
                     Item item = itens[idDescarte - 1];
+
+                    bool ehItemDeMissao = item.tipoItem is rpgTipoItem.TipoItem.Chave
+                    or rpgTipoItem.TipoItem.Diario
+                    or rpgTipoItem.TipoItem.ConsumivelAntidoto
+                    or rpgTipoItem.TipoItem.CaixaBandagem
+                    or rpgTipoItem.TipoItem.PeDeCabra;
+
+                    if (ehItemDeMissao)
+                    {
+                        Console.WriteLine("Esse item é importante demais para ser descartado.\n");
+                        break;
+                    }
 
                     _jogador.Inventario.DescartarItem(item);
 
