@@ -52,7 +52,7 @@ public class Inventario
     {
         if(Itens.Count >= Capacidade)
         {
-            Console.WriteLine($"Seu inventário está cheio. Descarte um item para coletar o outro. [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]");
+            Console.WriteLine($"Seu inventário está cheio. Descarte um item para coletar o outro. [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]\n");
 
             return false;
         }
@@ -67,7 +67,7 @@ public class Inventario
         {
             _jogador.GuardarMapa();
 
-            Console.WriteLine("Agora, você possui o mapa da cidade.");
+            Console.WriteLine("Agora, você possui o mapa da cidade.\n");
         }
 
         if(item.tipoItem == rpgTipoItem.TipoItem.Mochila)
@@ -76,7 +76,7 @@ public class Inventario
 
             this.Capacidade = 15;
 
-            Console.WriteLine("Agora, você possui uma mochila. (Inventário capacidade: [10] -> [15])");
+            Console.WriteLine("Agora, você possui uma mochila. (Inventário capacidade: [10] -> [15])\n");
         }
 
         if(item.tipoItem == rpgTipoItem.TipoItem.Colete)
@@ -85,7 +85,7 @@ public class Inventario
 
             _jogador.EquiparColete();
 
-            Console.WriteLine($"Agora, você possui um colete. (Defesa: [{defesaAnterior}] -> [{_jogador.Defesa}])");
+            Console.WriteLine($"Agora, você possui um colete. (Defesa: [{defesaAnterior}] -> [{_jogador.Defesa}])\n");
         }
     }
     public void EquiparArma(Arma arma, Jogador _jogador)

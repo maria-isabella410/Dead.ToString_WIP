@@ -26,7 +26,7 @@ public class MenuPrincipal
     }
     public void MostrarMenuPrincipal()
     {
-        Console.WriteLine("\nO que quer fazer?\n");
+        Console.WriteLine("O que quer fazer?\n");
         Console.WriteLine("[1] Explorar");
         Console.WriteLine("[2] Abrir mapa");
         Console.WriteLine("[3] Abrir inventário");
@@ -42,7 +42,7 @@ public class MenuPrincipal
     }
     public void AbrirMapa()
     {
-        if (!_jogador.ContemMapa) Console.WriteLine("Você não tem o mapa da cidade!");
+        if (!_jogador.ContemMapa) Console.WriteLine("Você não tem o mapa da cidade!\n");
         else _mapa.MostrarMapa();
 
     }

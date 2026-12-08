@@ -311,9 +311,21 @@ public class MetodosDialogo
 
         switch (_validacaoInput.OpcaoValidada(2))
         {
-            case 1: return AceitarMissao(ehCrianca);
-            case 2: return RecusarMissao();
-            default: return false;
+            case 1:
+                if (AceitarMissao(ehCrianca))
+                {
+                    return true;
+                }
+                else
+                {
+
+
+                    return false;
+                }
+            case 2:
+                return RecusarMissao();
+            default:
+                return false;
         }
     }
 
@@ -323,7 +335,13 @@ public class MetodosDialogo
                 
         if(!ehCrianca && _jogador.MissaoAtual != null)
         {
-            Console.WriteLine("Você não pode aceitar outra missão enquanto a atual ainda não foi concluída.");
+            Console.WriteLine("[ Você não pode aceitar outra missão enquanto a atual ainda não foi concluída ]\n");
+
+            Console.WriteLine($"{_jogador.Nome}:");
+            Console.WriteLine("— No momento, estou cuidando de outra coisa, então não posso ajudar.");
+
+            Console.WriteLine($"\n{npc.Nome}:");
+            Console.WriteLine("— Ah, entendo...");
 
             return false;
         }

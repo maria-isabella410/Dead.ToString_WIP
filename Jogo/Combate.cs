@@ -7,6 +7,7 @@ using rpgValidacaoInput;
 using rpgTipoZombie;
 using rpgItem;
 using rpgMapa;
+using rpgMenuCombate;
 
 namespace rpgCombate;
 
@@ -18,6 +19,7 @@ public class Combate
     private readonly Mapa _mapa;
     private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     private InteracaoInventario interacaoInventario = null!;
+    private MenuCombate menuCombate = null!;
 
     public Combate(Jogador jogador, Zombie zombie, Random random, Mapa mapa)
     {
@@ -28,11 +30,13 @@ public class Combate
     }
     public bool IniciarCombate(bool emboscada = false)
     {
+        this.menuCombate = new MenuCombate(_jogador);
+
         this.interacaoInventario = new InteracaoInventario(_jogador);
 
         if(emboscada && _jogador.EstaVivo() && _zombie.EstaVivo())
         {
-            Console.WriteLine("\nVocê não percebeu a tempo — o zombie partiu para cima primeiro!\n");
+            Console.WriteLine("Você não percebeu a tempo — o zombie partiu para cima primeiro!\n");
 
             TurnoZombie(_zombie);
         }
@@ -43,7 +47,7 @@ public class Combate
 
             if(fugiu)
             {
-                Console.WriteLine("\nVocê fugiu do combate!");
+                Console.WriteLine("\nVocê fugiu do combate!\n");
                 return true;
             }
 
@@ -67,10 +71,10 @@ public class Combate
                 {
                     bool guardou = _jogador.Inventario.GuardarItem(loot, _jogador);
 
-                    if(guardou) Console.WriteLine($"\nO zombie deixou cair: [{loot.Nome}] (adicionado ao inventário)");
+                    if(guardou) Console.WriteLine($"\nO zombie deixou cair: [{loot.Nome}] (adicionado ao inventário)\n");
                     else
                     {
-                        Console.WriteLine($"\nO zombie deixou cair [{loot.Nome}], mas seu inventário está cheio. O item continua no chão.");
+                        Console.WriteLine($"\nO zombie deixou cair [{loot.Nome}], mas seu inventário está cheio. O item continua no chão.\n");
 
                         if(_jogador.SalaAtual != null) _mapa.AdicionarLootNaSala(loot, _jogador.SalaAtual);
                         else _mapa.AdicionarLootNoLocal(loot, _jogador.LocalAtual);
@@ -85,16 +89,10 @@ public class Combate
 
         return false;
     }
-    private enum opcoesMenu
-    {
-        Atacar = 1,
-        AbrirInventario = 2,
-        EquiparArma = 3,
-        Recarregar = 4,
-    }
 
     private void StatusGeral()
     {
+        Console.WriteLine("= = = = = = = = = = = = = = = = =\n");
         Console.WriteLine($"Jogador: [{_jogador.Vida} / {_jogador.VidaMaxima}] HP");
         Console.WriteLine($"Zombie: [{_zombie.Vida} / {_zombie.VidaMaxima}] HP");
         if(_jogador.ArmaEquipada != null)
@@ -106,24 +104,8 @@ public class Combate
                 Console.WriteLine($"Munição: [{_jogador.ArmaEquipada.Municao} / {_jogador.ArmaEquipada.CapacidadeMunicao}]");    
             }
         }
+        Console.WriteLine("\n= = = = = = = = = = = = = = = = =\n");
         
-    }
-    private void Menu()
-    {
-        Console.WriteLine("\nO que quer fazer? (0 para Fugir)\n");
-        Console.WriteLine("[1] Atacar");
-        Console.WriteLine("[2] Abrir inventário");
-        if(_jogador.ArmaEquipada != null)
-        {
-            Console.WriteLine("[3] Equipar outra arma");
-            Console.WriteLine("[4] Recarregar");            
-        }
-        else
-        {
-            Console.WriteLine("[3] Equipar arma");
-        }
-        Console.WriteLine("[0] Tentar fugir");
-       
     }
     private bool TurnoJogador()
     {
@@ -133,18 +115,9 @@ public class Combate
         {
             StatusGeral();
 
-            Menu();
+            menuCombate.MostrarMenuCombate();
 
-            int escolhaCombate = -1;
-
-            if(_jogador.ArmaEquipada != null)
-            {
-                escolhaCombate = _validacaoInput.OpcaoValidada(4);
-            }
-            else
-            {
-                escolhaCombate = _validacaoInput.OpcaoValidada(3);
-            }                        
+            OpcoesCombate escolhaCombate = menuCombate.ReceberOpcao();
 
             if(escolhaCombate == 0)
             {
@@ -160,11 +133,9 @@ public class Combate
                 break;
             }
 
-            opcoesMenu escolha = (opcoesMenu)escolhaCombate;
-
-            switch(escolha)
+            switch(escolhaCombate)
             {
-                case opcoesMenu.Atacar:
+                case OpcoesCombate.Atacar:
                     if(_jogador.ArmaEquipada == null)
                     {
                         Console.WriteLine("Você está sem armas equipadas! Escolha 'Equipar Arma' primeiro.\n");
@@ -189,7 +160,7 @@ public class Combate
                     acaoValida = true;
 
                     break;
-                case opcoesMenu.EquiparArma:
+                case OpcoesCombate.EquiparArma:
                     bool jaTinhaArma = _jogador.ArmaEquipada != null;
 
                     if(interacaoInventario.EquiparArma())
@@ -198,7 +169,7 @@ public class Combate
                     }
 
                     break;
-                case opcoesMenu.Recarregar:
+                case OpcoesCombate.Recarregar:
                     if(_jogador.ArmaEquipada != null && _jogador.ArmaEquipada.PodeRecarregar())
                     {
                         if(_jogador.ArmaEquipada.Recarregar(_jogador.Inventario)){
@@ -211,7 +182,7 @@ public class Combate
                     }
 
                     break;
-                case opcoesMenu.AbrirInventario:
+                case OpcoesCombate.AbrirInventario:
                     bool tinhaArmaAntesDoInventario = _jogador.ArmaEquipada != null;
 
                     if (interacaoInventario.AbrirInventario())

@@ -168,8 +168,8 @@ public class Navegacao
 
         _jogador.LocalAtual.MarcarLocalVisitado();
 
-        Console.WriteLine($"Agora, você está em: < {_jogador.LocalAtual.Nome} >");
-        Console.WriteLine($"< {_jogador.LocalAtual.Descricao} >");
+        Console.WriteLine($"\nAtualmente, você está em:\n\n[ {_jogador.LocalAtual.Nome} ]\n");
+        Console.WriteLine($"— {_jogador.LocalAtual.Descricao} —\n");
 
         if (_jogador.LocalAtual.Salas.Count > 0)
         {
@@ -182,16 +182,16 @@ public class Navegacao
     {
         if(_jogador.SalaAtual != null)
         {
-            Console.WriteLine($"Sala atual: {_jogador.SalaAtual.Nome}");
-            Console.WriteLine($"< {_jogador.SalaAtual.Descricao} >");
-        } 
-
-        Console.WriteLine("\nPara onde deseja ir?\n");
+            Console.WriteLine($"Sala atual: [ {_jogador.SalaAtual.Nome} ]");
+            Console.WriteLine($"— {_jogador.SalaAtual.Descricao} —");
+        }
 
         List<Sala> salasDisponiveis = _jogador.LocalAtual.Salas.Where(sala => sala != _jogador.SalaAtual).ToList();
 
         while (true)
-        {        
+        {   
+            Console.WriteLine("Para onde deseja ir?\n"); 
+
             for(int i = 0; i < salasDisponiveis.Count; i++)
             {
                 Sala sala = salasDisponiveis[i];
@@ -280,9 +280,9 @@ public class Navegacao
             }
 
             _jogador.SalaAtual = salaEscolhida;
-
-            Console.WriteLine($"Agora, você está em: < {_jogador.SalaAtual.Nome} >");
-            Console.WriteLine($"< {_jogador.SalaAtual.Descricao} >");                
+            
+            Console.WriteLine($"Atualmente, você está em:\n\n[ {_jogador.LocalAtual.Nome} — {_jogador.SalaAtual.Nome} ]\n");
+            Console.WriteLine($"— {_jogador.SalaAtual.Descricao} —\n");         
         
             break;
         }                 

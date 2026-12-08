@@ -144,7 +144,7 @@ public class Exploracao
 
                 if(conseguiuGuardar)
                 {
-                    Console.WriteLine($"Você coletou o item: {itensLocal[escolhaItemColetar - 1].Nome}");
+                    Console.WriteLine($"Você coletou o item: {itensLocal[escolhaItemColetar - 1].Nome}\n");
 
                     itensLocal.RemoveAt(escolhaItemColetar - 1);
 
@@ -158,7 +158,7 @@ public class Exploracao
         }
         else
         {
-            Console.WriteLine("Você não encontrou nenhum item.");
+            Console.WriteLine("Você não encontrou nenhum item.\n");
         }
     }
     private bool HouveEmboscada(Zombie zombie)
@@ -189,7 +189,7 @@ public class Exploracao
                 {
                     Console.WriteLine(zombieNoLocal.DescricaoFisica);
 
-                    Console.WriteLine("\nO que você quer fazer?\n");
+                    Console.WriteLine("O que você quer fazer?\n");
 
                     Console.WriteLine("[1] Lutar");
                     Console.WriteLine("[0] Ignorar");
@@ -198,7 +198,7 @@ public class Exploracao
 
                     if(escolhaCombate == 0)
                     {
-                        Console.WriteLine(zombiesLocal.Count == 1 ? "Você ignorou o zombie." : "Você ignorou os zombies.");
+                        Console.WriteLine(zombiesLocal.Count == 1 ? "Você ignorou o zombie.\n" : "Você ignorou os zombies.\n");
 
                         return true; 
                     }                    
@@ -231,7 +231,7 @@ public class Exploracao
             }            
         }
 
-        Console.WriteLine("Não há zombies aqui.");
+        Console.WriteLine("Não há zombies aqui.\n");
         
         return true;
     }
@@ -239,7 +239,7 @@ public class Exploracao
     {
         if(npcsLocal.Count == 0)
         {
-            Console.WriteLine("Não há ninguém aqui.");
+            Console.WriteLine("Não há ninguém aqui.\n");
             return;
         }
         var npcNoLocal = npcsLocal[0];

@@ -48,9 +48,11 @@ public class Missao
     {
         if(jogador.MissaoAtual != null)
         {
-            Console.WriteLine("\n\n< Você aceitou uma missão! >\n");
-            Console.WriteLine($"Missão: [ {jogador.MissaoAtual.NomeDaMissao} ]\n");
-            Console.Write($"Objetivo: {jogador.MissaoAtual.Descricao}\n");
+            Console.WriteLine("\n\n- - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
+            Console.WriteLine("[ Você aceitou uma missão! ]\n");
+            Console.WriteLine($"Missão: {jogador.MissaoAtual.NomeDaMissao}\n");
+            Console.Write($"Objetivo: {jogador.MissaoAtual.Descricao}\n\n");
+            Console.WriteLine("- - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
         }
         
     }

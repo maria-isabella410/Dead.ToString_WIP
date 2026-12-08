@@ -85,7 +85,7 @@ public class InteracaoInventario
 
             if(itens.Count == 0)
             {
-                Console.WriteLine("Você não possui itens em seu inventário.");
+                Console.WriteLine("Você não possui itens em seu inventário.\n");
 
                 return false;
             }
@@ -94,6 +94,7 @@ public class InteracaoInventario
             {
                 Console.WriteLine($"— {i + 1} — {itens[i].Nome}");
             }
+            Console.Write("\n");
 
             menuInventario.MostrarMenuInventario();
 
@@ -155,7 +156,7 @@ public class InteracaoInventario
 
                     if (_jogador.Vida == _jogador.VidaMaxima && !contemAntidoto)
                     {
-                        Console.WriteLine("\nSua vida está cheia, você não precisa consumir nenhum item.\n");
+                        Console.WriteLine("Sua vida está cheia, você não precisa consumir nenhum item.\n");
 
                         break;
                     }

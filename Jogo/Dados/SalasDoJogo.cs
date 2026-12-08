@@ -75,19 +75,19 @@ public class SalasDoJogo
     //salas trancadas
     private static Sala CriaSalaDeArmas(Mapa mapa)
     {
-        return new Sala("Sala de armas", "Uma porta reforçada dá acesso a suportes de metal com escopetas, munições e coletes táticos. O arsenal que o policial Ethan precisava para resistir.", mapa.delegacia, null);
+        return new Sala("Sala de armas", "Uma porta reforçada dá acesso a suportes de metal com escopetas, munições e coletes táticos. O arsenal que o policial Ethan precisava para resistir", mapa.delegacia, null);
     }
     private static Sala CriaSalaDeAula(Mapa mapa)
     {
-        return new Sala("Sala de aula", "Carteiras empilhadas contra a porta e desenhos infantis na parede. No fundo do cômodo, a pequena Mary se esconde encolhida, assustada com o barulho dos infectados.", mapa.escola, null);
+        return new Sala("Sala de aula", "Carteiras empilhadas contra a porta e desenhos infantis na parede. No fundo do cômodo, a pequena Mary se esconde encolhida, assustada com o barulho dos infectados", mapa.escola, null);
     }
     private static Sala CriaSalaDeArquivosBiblioteca(Mapa mapa)
     {
-        return new Sala("Sala de arquivos", "Prateleiras altas repletas de pastas confidenciais e documentos antigos. Em uma das mesas, há arquivos cruciais para as pesquisas do cientista Freddie.", mapa.biblioteca, null);
+        return new Sala("Sala de arquivos", "Prateleiras altas repletas de pastas confidenciais e documentos antigos. Em uma das mesas, há arquivos cruciais para as pesquisas do cientista Freddie", mapa.biblioteca, null);
     }
     private static Sala CriaEstoqueHospital(Mapa mapa)
     {
-        return new Sala("Estoque do hospital", "Prateleiras organizadas e caixas lacradas contendo antissépticos, gazes, seringas e itens de cura essenciais para socorrer os feridos.", mapa.hospital, null);
+        return new Sala("Estoque do hospital", "Prateleiras organizadas e caixas lacradas contendo antissépticos, gazes, seringas e itens de cura essenciais para socorrer os feridos", mapa.hospital, null);
     }
     private static Sala CriaAreaExperimentosLaboratorio(Mapa mapa)
     {
@@ -102,115 +102,115 @@ public class SalasDoJogo
     }      
     private static Sala CriaVestiarioDelegacia(Mapa mapa)
     {
-        return new Sala("Vestiário", "Armários de metal arrombados e fardamentos rasgados pelo chão. Um forte cheiro de suor e mofo impregna o ar.", mapa.delegacia, null);
+        return new Sala("Vestiário", "Armários de metal arrombados e fardamentos rasgados pelo chão. Um forte cheiro de suor e mofo impregna o ar", mapa.delegacia, null);
     } 
 
     //biblioteca
     private static Sala CriaRecepcaoBiblioteca(Mapa mapa)
     {
-        return new Sala("Recepção", "Apesar do sangue manchando as paredes, a recepção antiquada ainda tem seu charme.", mapa.biblioteca, null);
+        return new Sala("Recepção", "Apesar do sangue manchando as paredes, a recepção antiquada ainda tem seu charme", mapa.biblioteca, null);
     } 
     private static Sala CriaSalaEstudosBiblioteca(Mapa mapa)
     {
-        return new Sala("Sala de estudos", "Feita para estudantes aproveitarem melhor o silêncio da biblioteca.", mapa.biblioteca, null);
+        return new Sala("Sala de estudos", "Feita para estudantes aproveitarem melhor o silêncio da biblioteca", mapa.biblioteca, null);
     } 
 
     //mercado
     private static Sala CriaCorredoresMercado(Mapa mapa)
     {
-        return new Sala("Corredores", "Prateleiras tombadas e embalagens rasgadas cobrem o chão. O cheiro de comida estragada é insuportável.", mapa.mercado, null);
+        return new Sala("Corredores", "Prateleiras tombadas e embalagens rasgadas cobrem o chão. O cheiro de comida estragada é insuportável", mapa.mercado, null);
     }      
     private static Sala CriaEstoqueMercado(Mapa mapa)
     {
-        return new Sala("Estoque", "Caixas de papelão rasgadas e pallets vazios. Quem passou por aqui levou quase tudo.", mapa.mercado, null);
+        return new Sala("Estoque", "Caixas de papelão rasgadas e pallets vazios. Quem passou por aqui levou quase tudo", mapa.mercado, null);
     }     
     private static Sala CriaEscritorioGerenteMercado(Mapa mapa)
     {
-        return new Sala("Escritório do gerente", "Documentos espalhados sobre a mesa de madeira e monitores quebrados.", mapa.mercado, null);
+        return new Sala("Escritório do gerente", "Documentos espalhados sobre a mesa de madeira e monitores quebrados", mapa.mercado, null);
     }     
 
     //escola
     private static Sala CriaPatioEscola(Mapa mapa)
     {
-        return new Sala("Pátio", "Mochilas infantis e brinquedos espalhados no gramado cinzento, manchado por poças de sangue seco.", mapa.escola, null);
+        return new Sala("Pátio", "Mochilas infantis e brinquedos espalhados no gramado cinzento, manchado por poças de sangue seco", mapa.escola, null);
     }     
     private static Sala CriaCorredoresEscola(Mapa mapa)
     {
-        return new Sala("Corredores", "Armários amassados e pichações de socorro nas paredes.", mapa.escola, null);
+        return new Sala("Corredores", "Armários amassados e pichações de socorro nas paredes", mapa.escola, null);
     }     
     private static Sala CriaRefeitorioEscola(Mapa mapa)
     {
-        return new Sala("Refeitório", "Mesas compridas viradas como barricadas improvisadas.", mapa.escola, null);
+        return new Sala("Refeitório", "Mesas compridas viradas como barricadas improvisadas", mapa.escola, null);
     }     
     private static Sala CriaEnfermariaEscola(Mapa mapa)
     {
-        return new Sala("Enfermaria", "Macas dobráveis com lençóis manchados e frascos de antisséptico vazios espalhados pelo piso de linóleo.", mapa.escola, null);
+        return new Sala("Enfermaria", "Macas dobráveis com lençóis manchados e frascos de antisséptico vazios espalhados pelo piso de linóleo", mapa.escola, null);
     }     
 
     //laboratorio
     private static Sala CriaHallEntradaLaboratorio(Mapa mapa)
     {
-        return new Sala("Hall de entrada", "Luzes de emergência piscando em vermelho. O vidro da catraca de acesso está completamente estilhaçado.", mapa.laboratorio, null);
+        return new Sala("Hall de entrada", "Luzes de emergência piscando em vermelho. O vidro da catraca de acesso está completamente estilhaçado", mapa.laboratorio, null);
     }     
     private static Sala CriaSalaDeSegurancaLaboratorio(Mapa mapa)
     {
-        return new Sala("Sala de segurança", "Múltiplos monitores exibindo estática e botões de alarme piscando.", mapa.laboratorio, null);
+        return new Sala("Sala de segurança", "Múltiplos monitores exibindo estática e botões de alarme piscando", mapa.laboratorio, null);
     }      
 
     //casa abandonada
     private static Sala CriaSalaCasa(Mapa mapa)
     {
-        return new Sala("Sala", "Móveis cobertos por lençóis encardidos e uma camada espessa de poeira. Fotos de família continuam na parede.", mapa.casaAbandonada, null);
+        return new Sala("Sala", "Móveis cobertos por lençóis encardidos e uma camada espessa de poeira. Fotos de família continuam na parede", mapa.casaAbandonada, null);
     }     
     private static Sala CriaQuartoCasa(Mapa mapa)
     {
-        return new Sala("Quarto", "A cama está desarrumada e as gavetas das cômodas foram arrancadas e viradas no chão.", mapa.casaAbandonada, null);
+        return new Sala("Quarto", "A cama está desarrumada e as gavetas das cômodas foram arrancadas e viradas no chão", mapa.casaAbandonada, null);
     }     
     private static Sala CriaCozinhaCasa(Mapa mapa)
     {
-        return new Sala("Cozinha", "Pratos quebrados na pia e moscas sobre os restos da última refeição que nunca foi terminada.", mapa.casaAbandonada, null);
+        return new Sala("Cozinha", "Pratos quebrados na pia e moscas sobre os restos da última refeição que nunca foi terminada", mapa.casaAbandonada, null);
     }     
     private static Sala CriaPoraoCasa(Mapa mapa)
     {
-        return new Sala("Porão", "Um cômodo escuro e úmido, abarrotado de caixas velhas. A luz que vem da escada mal consegue iluminar os cantos.", mapa.casaAbandonada, null);
+        return new Sala("Porão", "Um cômodo escuro e úmido, abarrotado de caixas velhas. A luz que vem da escada mal consegue iluminar os cantos", mapa.casaAbandonada, null);
     }     
 
     //igreja
     private static Sala CriaPresbiterioIgreja(Mapa mapa)
     {
-        return new Sala("Presbitério", "Bancos de madeira alinhados em direção ao altar, com velas queimadas até o fim e bíblias rasgadas.", mapa.igreja, null);
+        return new Sala("Presbitério", "Bancos de madeira alinhados em direção ao altar, com velas queimadas até o fim e bíblias rasgadas", mapa.igreja, null);
     }     
     private static Sala CriaSacristiaIgreja(Mapa mapa)
     {
-        return new Sala("Sacristia", "Armários de madeira nobre abertos, com túnicas sagradas jogadas no chão e cálices de metal amassados.", mapa.igreja, null);
+        return new Sala("Sacristia", "Armários de madeira nobre abertos, com túnicas sagradas jogadas no chão e cálices de metal amassados", mapa.igreja, null);
     }      
 
     //posto de gasolina
     private static Sala CriaLojaConvenienciaPosto(Mapa mapa)
     {
-        return new Sala("Loja de conveniência", "Geladeiras abertas e prateleiras vazias. O balcão do caixa está manchado de sangue.", mapa.postoDeGasolina, null);
+        return new Sala("Loja de conveniência", "Geladeiras abertas e prateleiras vazias. O balcão do caixa está manchado de sangue", mapa.postoDeGasolina, null);
     }     
     private static Sala CriaPatioPosto(Mapa mapa)
     {
-        return new Sala("Pátio", "Bombas de combustível desligadas e veículos abandonados com as portas abertas.", mapa.postoDeGasolina, null);
+        return new Sala("Pátio", "Bombas de combustível desligadas e veículos abandonados com as portas abertas", mapa.postoDeGasolina, null);
     }     
     private static Sala CriaGaragemPosto(Mapa mapa)
     {
-        return new Sala("Garagem", "Carros erguidos nos elevadores hidráulicos e ferramentas espalhadas pela bancada. Manchas recentes de óleo cobrem o chão.", mapa.postoDeGasolina, null);
+        return new Sala("Garagem", "Carros erguidos nos elevadores hidráulicos e ferramentas espalhadas pela bancada. Manchas recentes de óleo cobrem o chão", mapa.postoDeGasolina, null);
     }     
 
     //hospital
     private static Sala CriaRecepcaoHospital(Mapa mapa)
     {
-        return new Sala("Recepção", "Cadeiras de rodas abandonadas e fichas médicas espalhadas. A fita de isolamento ainda cerca o balcão.", mapa.hospital, null);
+        return new Sala("Recepção", "Cadeiras de rodas abandonadas e fichas médicas espalhadas. A fita de isolamento ainda cerca o balcão", mapa.hospital, null);
     }     
     private static Sala CriaUTIHospital(Mapa mapa)
     {
-        return new Sala("UTI", "Monitores desligados e macas cobertas de sangue seco. O cheiro de produtos químicos ainda é forte.", mapa.hospital, null);
+        return new Sala("UTI", "Monitores desligados e macas cobertas de sangue seco. O cheiro de produtos químicos ainda é forte", mapa.hospital, null);
     }     
     private static Sala CriaNecroterioHospital(Mapa mapa)
     {
-        return new Sala("Necrotério", "Gavetas de aço inoxidável abertas e fétidas. A temperatura ambiente subiu bastante desde que a energia caiu.", mapa.hospital, null);
+        return new Sala("Necrotério", "Gavetas de aço inoxidável abertas e fétidas. A temperatura ambiente subiu bastante desde que a energia caiu", mapa.hospital, null);
     }      
 
     private bool Chance(int porcentagem)

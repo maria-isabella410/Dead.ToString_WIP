@@ -119,12 +119,14 @@ public class Jogo
     }
 
     public void Introducao(Jogador Jogador)
-    {        
+    {       
+        Console.WriteLine("\n= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = ="); 
         Console.WriteLine("\nO mundo como conhecíamos acabou...");
         Console.WriteLine("Mortos-vivos tomaram as ruas da cidade, devorando todas as pessoas que encontravam!");
         Console.WriteLine("Algumas pessoas conseguiram escapar e se esconderam em abrigos improvisados, mas os recursos são escassos e as ruas são perigosas...");
         Console.WriteLine($"Você, {Jogador.Nome}, é uma dessas pessoas. Você sobreviveu até aqui, porém, mais do que sobreviver, você quer descobrir o que causou tudo isso e como resolver!");
         Console.WriteLine("Busque recursos, ajude outros sobreviventes, encontre respostas e, claro, sobreviva.");
+        Console.WriteLine("\n= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =");
 
         Mapa.MostrarLocalAtual(Jogador);
     }
@@ -133,17 +135,19 @@ public class Jogo
         if (!Jogador.EstaVivo())
         {
             Console.WriteLine("Você não sobreviveu...\n");
-            Console.WriteLine("[ GAME OVER ]");
+            Console.WriteLine("- - - - - - - -\n");
+            Console.WriteLine("[ GAME OVER ]\n");
+            Console.WriteLine("- - - - - - - -\n");
         }
         else if(Jogador.MatouBoss && Jogador.TomouAntidoto)
         {
-            Console.WriteLine("\nParabéns! Você concluiu o jogo pelo final bom.\n\nVocê conseguiu a cura e tem uma nova expectativa de vida.\n\nAos poucos, conforme o mundo vai se ajeitando, você estará presente para testemunhar a humanidade se reerguer.\n\nVocê foi bem! Obrigada por jogar << Dead.Tostring() >>!!");
+            Console.WriteLine("\nParabéns! Você concluiu o jogo pelo final bom.\n\nVocê conseguiu a cura e tem uma nova expectativa de vida.\n\nAos poucos, conforme o mundo vai se ajeitando, você estará presente para testemunhar a humanidade se reerguer.\n\nVocê foi bem! Obrigada por jogar << Dead.Tostring() >>!!\n");
         }
         else if(Jogador.MatouBoss && !Jogador.TomouAntidoto)
         {
-            Console.WriteLine("\nVocê conseguiu derrotar o chefão... mas será que foi o suficiente?\n\nSem uma cura, não há esperança de dias melhores.\n\nEspero que você sobreviva ao menos mais alguns dias.\n\nÉ como dizem, certo? Um dia após o outro...\n\nObrigada por jogar << Dead.Tostring() >>!!");
+            Console.WriteLine("\nVocê conseguiu derrotar o chefão... mas será que foi o suficiente?\n\nSem uma cura, não há esperança de dias melhores.\n\nEspero que você sobreviva ao menos mais alguns dias.\n\nÉ como dizem, certo? Um dia após o outro...\n\nObrigada por jogar << Dead.Tostring() >>!!\n");
         }
 
-        Console.WriteLine("\nJogo finalizado...\n");
+        Console.WriteLine("Jogo finalizado...\n");
     }
 }
