@@ -56,7 +56,7 @@ public class GerenciadorMissoes
             }
             else
             {
-                Console.WriteLine($"\nMissão concluída! O item de recompensa [{missao.Recompensa.Nome}] foi adicionado ao seu inventário.");
+                Console.WriteLine($"\nMissão concluída! O item de recompensa [{missao.Recompensa.Nome}] foi adicionado ao seu inventário.\n");
             }
         }
         else if(missao.Recompensa == null && missao.Id == IdMissao.Enfermeira)

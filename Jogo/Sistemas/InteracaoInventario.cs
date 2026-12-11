@@ -139,7 +139,7 @@ public class InteracaoInventario
                     
                     if(consumiveis.Count == 0)
                     {
-                        Console.WriteLine("\nVocê não possui nenhum consumível em seu inventário.\n");
+                        Console.WriteLine("Você não possui nenhum consumível em seu inventário.\n");
                         
                         break;
                     }
@@ -163,8 +163,10 @@ public class InteracaoInventario
                     
                     if (_jogador.Vida == _jogador.VidaMaxima && contemAntidoto)
                     {
-                        Console.WriteLine("\nSua vida está cheia, mas você ainda pode usar o antidoto.\n");
+                        Console.WriteLine("Sua vida está cheia, mas você ainda pode usar o antidoto.\n");
                     }
+
+                    Console.WriteLine($"Vida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
 
                     for(int i = 0; i < consumiveis.Count; i++)
                     {
@@ -233,13 +235,13 @@ public class InteracaoInventario
                     
                     Item item = itens[idDescarte - 1];
 
-                    bool ehItemDeMissao = item.tipoItem is rpgTipoItem.TipoItem.Chave
+                    bool ehItemImportante = item.tipoItem is rpgTipoItem.TipoItem.Chave
                     or rpgTipoItem.TipoItem.Diario
                     or rpgTipoItem.TipoItem.ConsumivelAntidoto
                     or rpgTipoItem.TipoItem.CaixaBandagem
                     or rpgTipoItem.TipoItem.PeDeCabra;
 
-                    if (ehItemDeMissao)
+                    if (ehItemImportante)
                     {
                         Console.WriteLine("Esse item é importante demais para ser descartado.\n");
                         break;

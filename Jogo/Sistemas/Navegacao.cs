@@ -148,7 +148,9 @@ public class Navegacao
                     destino.MarcarPortaAberta();
                     abriu = true;
 
-                    Console.WriteLine($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}.\n");
+                    Console.WriteLine($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}.");
+
+                    _jogador.Inventario.DescartarItem(item);
 
                     break;
                 }
@@ -156,7 +158,7 @@ public class Navegacao
 
             if (!abriu)
             {
-                Console.WriteLine($"A porta da {destino.Nome} está bloqueada. Você precisa do {portaDoLocal.ItemNecessario.Nome} para abrir.\nVocê voltou para o local em que estava anteriormente...");
+                Console.WriteLine($"A porta da {destino.Nome} está bloqueada. Você precisa do {portaDoLocal.ItemNecessario.Nome} para abrir.\n\nVocê voltou para o local em que estava anteriormente...\n");
                 
                 return true;
             }
@@ -271,7 +273,9 @@ public class Navegacao
 
             bool temAntidoto = _jogador.Inventario.ListarConsumiveis().Any(consumivel => consumivel.tipoItem == rpgTipoItem.TipoItem.ConsumivelAntidoto);
 
-            if (temChefe)
+            bool tomouAntidoto = _jogador.TomouAntidoto;
+
+            if (temChefe && !tomouAntidoto)
             {
                 Console.WriteLine(temAntidoto ? "Você sente que esse é o confronto final. Você carrega o antídoto, mas ainda não o usou." : "Você sente que esse é o confronto final, e você ainda não possui a cura.");
                 if (!_jogador.ColeteEquipado)

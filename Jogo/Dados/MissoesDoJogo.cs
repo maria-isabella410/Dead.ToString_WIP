@@ -15,7 +15,7 @@ public class MissoesDoJogo
     }
     public static Missao CriaMissaoCientista()
     {
-        return new Missao(IdMissao.Cientista, "'Encontre documentos perdidos'", "Você deve ir até a biblioteca e encontrar o diário de anotações do Mark, colega de Freddie.Se trouxer o que ele precisa, ele poderá finalizar a criação do antídoto.\n\n[ Recompensa: Antídoto (+30 de vida máxima) ]", ItensDoJogo.CriaDiario(), ItensDoJogo.CriaAntidoto());
+        return new Missao(IdMissao.Cientista, "'Encontre o diário perdido'", "Você deve ir até a biblioteca e encontrar o diário de anotações do Mark, colega de Freddie. Se trouxer o que ele precisa, ele poderá finalizar a criação do antídoto.\n\n[ Recompensa: Antídoto (+30 de vida máxima) ]", ItensDoJogo.CriaDiario(), ItensDoJogo.CriaAntidoto());
     }
     public static Missao CriaMissaoPadre()
     {

@@ -63,7 +63,7 @@ public class Combate
 
                     return true;                
                 }
-                Console.WriteLine("Você matou o zombie!");
+                Console.WriteLine("Você matou o zombie!\n");
 
                 Item? loot = _zombie.GerarLoot(_random);
 
@@ -71,10 +71,10 @@ public class Combate
                 {
                     bool guardou = _jogador.Inventario.GuardarItem(loot, _jogador);
 
-                    if(guardou) Console.WriteLine($"\nO zombie deixou cair: [{loot.Nome}] (adicionado ao inventário)\n");
+                    if(guardou) Console.WriteLine($"O zombie deixou cair: [{loot.Nome}] (adicionado ao inventário)\n");
                     else
                     {
-                        Console.WriteLine($"\nO zombie deixou cair [{loot.Nome}], mas seu inventário está cheio. O item continua no chão.\n");
+                        Console.WriteLine($"O zombie deixou cair [{loot.Nome}], mas seu inventário está cheio. O item continua no chão.\n");
 
                         if(_jogador.SalaAtual != null) _mapa.AdicionarLootNaSala(loot, _jogador.SalaAtual);
                         else _mapa.AdicionarLootNoLocal(loot, _jogador.LocalAtual);
